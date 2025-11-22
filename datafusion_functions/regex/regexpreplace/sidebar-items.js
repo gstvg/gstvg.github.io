@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["_regexp_replace_early_abort","_regexp_replace_static_pattern_replace","regex_replace_posix_groups","regexp_replace","regexp_replace_func","specialize_regexp_replace"],"macro":["fetch_string_arg"],"struct":["RegexpReplaceFunc"]};

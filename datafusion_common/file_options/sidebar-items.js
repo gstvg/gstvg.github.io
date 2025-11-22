@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["arrow_writer","avro_writer","csv_writer","file_type","json_writer","parquet_writer"]};

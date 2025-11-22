@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BloomFilterFppOpt","BloomFilterNdvOpt","CoerceInt96Opt","ColumnIndexTruncateLengthOpt","CompressionOpt","DictionaryEnabledOpt","EncodingOpt","MaxPredicateCacheSizeOpt","MetadataSizeHintOpt","StatisticsEnabledOpt","StatisticsTruncateLengthOpt"]};

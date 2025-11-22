@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["evaluates_to_null","is_restrict_null_predicate","log_plan"],"struct":["NamePreserver"]};

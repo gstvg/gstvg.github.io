@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["overlay","string_overlay","string_view_overlay"],"macro":["process_overlay"],"struct":["OverlayFunc"]};

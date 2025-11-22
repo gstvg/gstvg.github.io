@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compute_hive_style_file_path","compute_partition_keys_by_row","compute_take_arrays","create_new_file_stream","generate_file_path","hive_style_partitions_demuxer","remove_partition_by_columns","row_count_demuxer","start_demuxer_task"],"type":["DemuxedStreamReceiver","RecordBatchReceiver"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_CACHE_SIZE"],"fn":["get_array_caches","get_or_create_cached_key_array","get_or_create_cached_null_array"],"static":["ARRAY_CACHES"],"struct":["ArrayCaches","KeyArrayCache","NullArrayCache"]};

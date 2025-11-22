@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_be_evaluated_for_partition_pruning","get_files_with_limit"],"struct":["ListingTable"]};

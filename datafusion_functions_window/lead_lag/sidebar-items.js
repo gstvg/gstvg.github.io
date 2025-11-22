@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["WindowShiftKind"],"fn":["evaluate_all_with_ignore_null","get_lag_doc","get_lead_doc","lag","lag_udwf","lead","lead_udwf","parse_default_value","parse_expr","parse_expr_field","shift_with_default_value"],"static":["LAG_DOCUMENTATION","LEAD_DOCUMENTATION","NULL_FIELD"],"struct":["WindowShift","WindowShiftEvaluator"]};

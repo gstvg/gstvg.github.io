@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["date_add","date_sub","functions","last_day","make_dt_interval","make_interval","next_day"],"mod":["date_add","date_sub","expr_fn","last_day","make_dt_interval","make_interval","next_day"]};

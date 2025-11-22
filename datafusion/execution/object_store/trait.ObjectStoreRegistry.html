@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`ObjectStoreRegistry` maps a URL to an `ObjectStore` instance, and allows DataFusion to read from different `ObjectStore` instances. For example DataFusion might be configured so that"><title>ObjectStoreRegistry in datafusion::execution::object_store - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">ObjectStoreRegistry</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Object<wbr>Store<wbr>Registry</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.get_store" title="get_store">get_store</a></li><li><a href="#tymethod.register_store" title="register_store">register_store</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.deregister_store" title="deregister_store">deregister_store</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>execution::<wbr>object_<wbr>store</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion</a>::<wbr><a href="../index.html">execution</a>::<wbr><a href="index.html">object_store</a></div><h1>Trait <span class="trait">Object<wbr>Store<wbr>Registry</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_execution/object_store.rs.html#151">Source</a> </span></div><pre class="rust item-decl"><code>pub trait ObjectStoreRegistry:
+    <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a>
+    + 'static {
+    // Required methods
+    fn <a href="#tymethod.register_store" class="fn">register_store</a>(
+        &amp;self,
+        url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>,
+        store: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;,
+    ) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.get_store" class="fn">get_store</a>(
+        &amp;self,
+        url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>,
+    ) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;, <a class="enum" href="../../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;;
+
+    // Provided method
+    fn <a href="#method.deregister_store" class="fn">deregister_store</a>(
+        &amp;self,
+        url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>,
+    ) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;, <a class="enum" href="../../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt; { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><a href="../../datasource/object_store/trait.ObjectStoreRegistry.html" title="trait datafusion::datasource::object_store::ObjectStoreRegistry"><code>ObjectStoreRegistry</code></a> maps a URL to an <a href="object_store::ObjectStore"><code>ObjectStore</code></a> instance,
+and allows DataFusion to read from different <a href="object_store::ObjectStore"><code>ObjectStore</code></a>
+instances. For example DataFusion might be configured so that</p>
+<ol>
+<li>
+<p><code>s3://my_bucket/lineitem/</code> mapped to the <code>/lineitem</code> path on an
+AWS S3 object store bound to <code>my_bucket</code></p>
+</li>
+<li>
+<p><code>s3://my_other_bucket/lineitem/</code> mapped to the (same)
+<code>/lineitem</code> path on a <em>different</em> AWS S3 object store bound to
+<code>my_other_bucket</code></p>
+</li>
+</ol>
+<p>When given a <a href="https://docs.rs/datafusion/latest/datafusion/datasource/listing/struct.ListingTableUrl.html"><code>ListingTableUrl</code></a>, DataFusion tries to find an
+appropriate <a href="object_store::ObjectStore"><code>ObjectStore</code></a>. For example</p>
+<div class="example-wrap"><pre class="language-sql"><code>create external table unicorns stored as parquet location &#39;s3://my_bucket/lineitem/&#39;;</code></pre></div>
+<p>In this particular case, the url <code>s3://my_bucket/lineitem/</code> will be provided to
+<a href="../../datasource/object_store/trait.ObjectStoreRegistry.html#tymethod.get_store" title="method datafusion::datasource::object_store::ObjectStoreRegistry::get_store"><code>ObjectStoreRegistry::get_store</code></a> and one of three things will happen:</p>
+<ul>
+<li>
+<p>If an <a href="object_store::ObjectStore"><code>ObjectStore</code></a> has been registered with <a href="../../datasource/object_store/trait.ObjectStoreRegistry.html#tymethod.register_store" title="method datafusion::datasource::object_store::ObjectStoreRegistry::register_store"><code>ObjectStoreRegistry::register_store</code></a> with
+<code>s3://my_bucket</code>, that <a href="object_store::ObjectStore"><code>ObjectStore</code></a> will be returned</p>
+</li>
+<li>
+<p>If an AWS S3 object store can be ad-hoc discovered by the url <code>s3://my_bucket/lineitem/</code>, this
+object store will be registered with key <code>s3://my_bucket</code> and returned.</p>
+</li>
+<li>
+<p>Otherwise an error will be returned, indicating that no suitable <a href="object_store::ObjectStore"><code>ObjectStore</code></a> could
+be found</p>
+</li>
+</ul>
+<p>This allows for two different use-cases:</p>
+<ol>
+<li>
+<p>Systems where object store buckets are explicitly created using DDL, can register these
+buckets using <a href="../../datasource/object_store/trait.ObjectStoreRegistry.html#tymethod.register_store" title="method datafusion::datasource::object_store::ObjectStoreRegistry::register_store"><code>ObjectStoreRegistry::register_store</code></a></p>
+</li>
+<li>
+<p>Systems relying on ad-hoc discovery, without corresponding DDL, can create <a href="object_store::ObjectStore"><code>ObjectStore</code></a>
+lazily by providing a custom implementation of <a href="../../datasource/object_store/trait.ObjectStoreRegistry.html" title="trait datafusion::datasource::object_store::ObjectStoreRegistry"><code>ObjectStoreRegistry</code></a></p>
+</li>
+</ol>
+<!-- is in a different crate so normal rustdoc links don't work -->
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.register_store" class="method"><a class="src rightside" href="../../../src/datafusion_execution/object_store.rs.html#153-157">Source</a><h4 class="code-header">fn <a href="#tymethod.register_store" class="fn">register_store</a>(
+    &amp;self,
+    url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>,
+    store: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;,
+) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;&gt;</h4></section></summary><div class="docblock"><p>If a store with the same key existed before, it is replaced and returned</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.get_store" class="method"><a class="src rightside" href="../../../src/datafusion_execution/object_store.rs.html#175">Source</a><h4 class="code-header">fn <a href="#tymethod.get_store" class="fn">get_store</a>(&amp;self, url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;, <a class="enum" href="../../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;</h4></section></summary><div class="docblock"><p>Get a suitable store for the provided URL. For example:</p>
+<ul>
+<li>URL with scheme <code>file:///</code> or no scheme will return the default LocalFS store</li>
+<li>URL with scheme <code>s3://bucket/</code> will return the S3 store</li>
+<li>URL with scheme <code>hdfs://hostname:port/</code> will return the hdfs store</li>
+</ul>
+<p>If no [<code>ObjectStore</code>] found for the <code>url</code>, ad-hoc discovery may be executed depending on
+the <code>url</code> and <a href="../../datasource/object_store/trait.ObjectStoreRegistry.html" title="trait datafusion::datasource::object_store::ObjectStoreRegistry"><code>ObjectStoreRegistry</code></a> implementation. An [<code>ObjectStore</code>] may be lazily
+created and registered.</p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.deregister_store" class="method"><a class="src rightside" href="../../../src/datafusion_execution/object_store.rs.html#162">Source</a><h4 class="code-header">fn <a href="#method.deregister_store" class="fn">deregister_store</a>(
+    &amp;self,
+    url: &amp;<a class="struct" href="https://docs.rs/url/2.5.7/url/struct.Url.html" title="struct url::Url">Url</a>,
+) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn ObjectStore&gt;, <a class="enum" href="../../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;</h4></section></summary><div class="docblock"><p>Deregister the store previously registered with the same key. Returns the
+deregistered store if it existed.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-ObjectStoreRegistry-for-DefaultObjectStoreRegistry" class="impl"><a class="src rightside" href="../../../src/datafusion_execution/object_store.rs.html#232">Source</a><a href="#impl-ObjectStoreRegistry-for-DefaultObjectStoreRegistry" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../../datasource/object_store/trait.ObjectStoreRegistry.html" title="trait datafusion::datasource::object_store::ObjectStoreRegistry">ObjectStoreRegistry</a> for <a class="struct" href="../../datasource/object_store/struct.DefaultObjectStoreRegistry.html" title="struct datafusion::datasource::object_store::DefaultObjectStoreRegistry">DefaultObjectStoreRegistry</a></h3><div class="docblock"><p>Stores are registered based on the scheme, host and port of the provided URL
+with a [<code>LocalFileSystem::new</code>] automatically registered for <code>file://</code> (if the
+target arch is not <code>wasm32</code>).</p>
+</div></section><div class="docblock"><p>For example:</p>
+<ul>
+<li><code>file:///my_path</code> will return the default LocalFS store</li>
+<li><code>s3://bucket/path</code> will return a store registered with <code>s3://bucket</code> if any</li>
+<li><code>hdfs://host:port/path</code> will return a store registered with <code>hdfs://host:port</code> if any</li>
+</ul>
+</div></div><script src="../../../trait.impl/datafusion_execution/object_store/trait.ObjectStoreRegistry.js" data-ignore-extern-crates="datafusion_execution" async></script></section></div></main></body></html>

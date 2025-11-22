@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Hint"],"struct":["AccumulatorArgs","ExpressionArgs","PartitionEvaluatorArgs","StateFieldsArgs","WindowUDFFieldArgs"],"type":["AccumulatorFactoryFunction","AggregateFunctionSimplification","PartitionEvaluatorFactory","ReturnTypeFunction","ScalarFunctionImplementation","StateTypeFunction","WindowFunctionSimplification"]};

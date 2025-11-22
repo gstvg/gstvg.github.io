@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AggregateMode"],"fn":["aggregate_expressions","concat_slices","create_accumulators","evaluate_group_by","evaluate_many","finalize_aggregation","get_finer_aggregate_exprs_requirement"],"mod":["group_values","order"],"struct":["AggregateExec","PhysicalGroupBy"],"type":["AccumulatorItem"]};

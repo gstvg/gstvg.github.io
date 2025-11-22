@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["decimal","numeric"],"struct":["DecimalDistinctAvgAccumulator","Float64DistinctAvgAccumulator"]};

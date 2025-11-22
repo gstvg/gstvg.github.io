@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_length","array_length_inner","array_length_udf","compute_array_length","fixed_size_array_length","general_array_length"],"macro":["array_length_impl"],"struct":["ArrayLength"]};

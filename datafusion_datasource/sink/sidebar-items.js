@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["make_count_batch","make_count_schema"],"struct":["DataSinkExec"],"trait":["DataSink"]};

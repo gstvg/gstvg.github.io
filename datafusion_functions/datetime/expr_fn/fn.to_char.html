@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Returns a string representation of a date, time, timestamp or duration based on a Chrono pattern."><title>to_char in datafusion_functions::datetime::expr_fn - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion_functions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">to_char</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion_functions/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion_functions/index.html">datafusion_<wbr>functions</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">to_char</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#examples" title="Examples">Examples</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>functions::<wbr>datetime::<wbr>expr_<wbr>fn</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion_functions</a>::<wbr><a href="../index.html">datetime</a>::<wbr><a href="index.html">expr_fn</a></div><h1>Function <span class="fn">to_char</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_functions/datetime/mod.rs.html#204-206">Source</a> </span></div><pre class="rust item-decl"><code>pub fn to_char(datetime: <a class="enum" href="../../../datafusion_expr/expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>, format: <a class="enum" href="../../../datafusion_expr/expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>) -&gt; <a class="enum" href="../../../datafusion_expr/expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a></code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Returns a string representation of a date, time, timestamp or duration based
+on a Chrono pattern.</p>
+<p>The syntax for the patterns can be found at
+<a href="https://docs.rs/chrono/latest/chrono/format/strftime/index.html">https://docs.rs/chrono/latest/chrono/format/strftime/index.html</a></p>
+<h2 id="examples"><a class="doc-anchor" href="#examples">§</a>Examples</h2>
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">let </span>schema = Arc::new(Schema::new(<span class="macro">vec!</span>[
+    Field::new(<span class="string">"values"</span>, DataType::Date32, <span class="bool-val">false</span>),
+    Field::new(<span class="string">"patterns"</span>, DataType::Utf8, <span class="bool-val">false</span>),
+]));
+
+<span class="kw">let </span>batch = RecordBatch::try_new(
+    schema,
+    <span class="macro">vec!</span>[
+        Arc::new(Date32Array::from(<span class="macro">vec!</span>[
+            <span class="number">18506</span>,
+            <span class="number">18507</span>,
+            <span class="number">18508</span>,
+            <span class="number">18509</span>,
+        ])),
+        Arc::new(StringArray::from(<span class="macro">vec!</span>[
+            <span class="string">"%Y-%m-%d"</span>,
+            <span class="string">"%Y:%m:%d"</span>,
+            <span class="string">"%Y%m%d"</span>,
+            <span class="string">"%d-%m-%Y"</span>,
+        ])),
+    ],
+)<span class="question-mark">?</span>;
+
+<span class="kw">let </span>ctx = SessionContext::new();
+ctx.register_batch(<span class="string">"t"</span>, batch)<span class="question-mark">?</span>;
+<span class="kw">let </span>df = ctx.table(<span class="string">"t"</span>).<span class="kw">await</span><span class="question-mark">?</span>;
+
+<span class="comment">// use the to_char function to convert col 'values',
+// to strings using patterns in col 'patterns'
+</span><span class="kw">let </span>df = df.with_column(
+    <span class="string">"date_str"</span>,
+    to_char(col(<span class="string">"values"</span>), col(<span class="string">"patterns"</span>))
+)<span class="question-mark">?</span>;
+<span class="comment">// Note that providing a scalar value for the pattern
+// is more performant
+</span><span class="kw">let </span>df = df.with_column(
+    <span class="string">"date_str2"</span>,
+    to_char(col(<span class="string">"values"</span>), lit(<span class="string">"%d-%m-%Y"</span>))
+)<span class="question-mark">?</span>;
+<span class="comment">// literals can be used as well with dataframe calls
+</span><span class="kw">let </span>timestamp = <span class="string">"2026-07-08T09:10:11"
+    </span>.parse::&lt;NaiveDateTime&gt;()
+    .unwrap()
+    .with_nanosecond(<span class="number">56789</span>)
+    .unwrap()
+    .timestamp_nanos_opt()
+    .unwrap();
+<span class="kw">let </span>df = df.with_column(
+    <span class="string">"timestamp_str"</span>,
+    to_char(lit(TimestampNanosecond(<span class="prelude-val">Some</span>(timestamp), <span class="prelude-val">None</span>)), lit(<span class="string">"%d-%m-%Y %H:%M:%S"</span>))
+)<span class="question-mark">?</span>;
+
+df.show().<span class="kw">await</span><span class="question-mark">?</span>;
+</code></pre></div></div></details></section></div></main></body></html>

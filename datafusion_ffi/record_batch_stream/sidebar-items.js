@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["maybe_record_batch_to_wrapped_stream","maybe_wrapped_array_to_record_batch","poll_next_fn_wrapper","record_batch_to_wrapped_array","release_fn_wrapper","schema_fn_wrapper","wrapped_array_to_record_batch"],"struct":["FFI_RecordBatchStream","RecordBatchStreamPrivateData"]};

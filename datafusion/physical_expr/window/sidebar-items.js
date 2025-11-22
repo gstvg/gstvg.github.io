@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["PlainAggregateWindowExpr","SlidingAggregateWindowExpr","StandardWindowExpr","WindowState"],"trait":["StandardWindowFunctionExpr","WindowExpr"],"type":["PartitionBatches","PartitionKey","PartitionWindowAggStates"]};

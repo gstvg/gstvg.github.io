@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["construct_simple_table_provider","create_record_batch","get_simple_memory_table"],"static":["_1as_0lib_1header_0root_bmodule_bloader"]};

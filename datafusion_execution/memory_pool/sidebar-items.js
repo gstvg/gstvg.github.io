@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["MemoryLimit"],"fn":["human_readable_size"],"mod":["pool","proxy","units"],"struct":["FairSpillPool","GreedyMemoryPool","MemoryConsumer","MemoryReservation","SharedRegistration","TrackConsumersPool","UnboundedMemoryPool"],"trait":["MemoryPool"]};

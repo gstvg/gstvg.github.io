@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["expr_to_sql","plan_to_sql"],"mod":["ast","dialect","expr","extension_unparser","plan","rewrite","utils"],"struct":["Unparser"]};

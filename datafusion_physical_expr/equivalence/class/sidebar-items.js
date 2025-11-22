@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AcrossPartitions"],"struct":["ConstExpr","EquivalenceClass","EquivalenceGroup"],"type":["AugmentedMapping"]};

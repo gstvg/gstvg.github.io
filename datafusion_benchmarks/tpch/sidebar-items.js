@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["QUERY_LIMIT","TPCH_QUERY_END_ID","TPCH_QUERY_START_ID","TPCH_TABLES"],"fn":["get_query_sql","get_tbl_tpch_table_schema","get_tpch_table_schema"],"mod":["convert","run"],"struct":["ConvertOpt","RunOpt"]};

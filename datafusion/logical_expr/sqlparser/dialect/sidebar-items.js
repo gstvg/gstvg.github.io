@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Precedence"],"fn":["dialect_from_str"],"mod":["keywords"],"struct":["AnsiDialect","BigQueryDialect","ClickHouseDialect","DatabricksDialect","DuckDbDialect","GenericDialect","HiveDialect","MsSqlDialect","MySqlDialect","PostgreSqlDialect","RedshiftSqlDialect","SQLiteDialect","SnowflakeDialect"],"trait":["Dialect"]};

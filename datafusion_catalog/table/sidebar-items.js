@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["ScanArgs","ScanResult","TableFunction"],"trait":["TableFunctionImpl","TableProvider","TableProviderFactory"]};

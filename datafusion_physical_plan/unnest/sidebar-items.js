@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_batch","create_take_indices","find_longest_length","flatten_struct_cols","list_unnest_at_level","repeat_arrs_from_indices","unnest_list_array","unnest_list_arrays"],"struct":["ListUnnest","UnnestExec","UnnestMetrics","UnnestStream","UnnestingResult"],"trait":["ListArrayType"]};

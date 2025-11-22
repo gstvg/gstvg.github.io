@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["OrderingRequirements"],"fn":["format_physical_sort_requirement_list","options_compatible"],"struct":["LexOrdering","LexRequirement","PhysicalSortExpr","PhysicalSortRequirement"]};

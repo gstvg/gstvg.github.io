@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_aggregate_function","to_substrait_sort_field"]};

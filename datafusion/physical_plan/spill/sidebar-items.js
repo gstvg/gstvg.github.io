@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_record_batch_memory_size","spill_record_batch_by_size"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ESTIMATED_BYTES_PER_ROW"],"fn":["build_sort_fields"],"struct":["RecordBatchEntry","RecordBatchStore","TopK","TopKDynamicFilters","TopKHeap","TopKMetrics","TopKRow"]};

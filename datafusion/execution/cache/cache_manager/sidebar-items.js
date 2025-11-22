@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["CacheManager","CacheManagerConfig","FileMetadataCacheEntry"],"trait":["FileMetadata","FileMetadataCache"],"type":["FileStatisticsCache","ListFilesCache"]};

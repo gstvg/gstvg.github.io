@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["substr_index_general"],"struct":["SubstrIndexFunc"]};

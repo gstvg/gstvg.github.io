@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_element_type","get_list_offsets","get_list_values","map_deduplicate_keys","map_from_keys_values_offsets_nulls","map_type_from_key_value_types"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AddedOrdering"],"fn":["advance_if_match","advance_if_matches_constant","calculate_union","calculate_union_binary"],"struct":["UnionEquivalentOrderingBuilder"]};

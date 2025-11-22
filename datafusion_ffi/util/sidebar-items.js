@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["rvec_wrapped_to_vec_datatype","rvec_wrapped_to_vec_fieldref","vec_datatype_to_rvec_wrapped","vec_fieldref_to_rvec_wrapped"]};

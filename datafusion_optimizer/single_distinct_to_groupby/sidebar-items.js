@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SINGLE_DISTINCT_ALIAS"],"fn":["contains_grouping_set","is_single_distinct_agg"],"struct":["SingleDistinctToGroupBy"]};

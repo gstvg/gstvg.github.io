@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["check_support","convert_duration_bound_to_interval","convert_duration_type_to_interval","convert_interval_bound_to_duration","convert_interval_type_to_duration","get_inverse_op","interval_dt_to_duration_ms","interval_mdn_to_duration_ns","is_datatype_supported","is_operator_supported"]};

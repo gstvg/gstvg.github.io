@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="A table which can be queried and modified."><title>TableProvider in datafusion::catalog - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">TableProvider</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Table<wbr>Provider</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.as_any" title="as_any">as_any</a></li><li><a href="#tymethod.scan" title="scan">scan</a></li><li><a href="#tymethod.schema" title="schema">schema</a></li><li><a href="#tymethod.table_type" title="table_type">table_type</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.constraints" title="constraints">constraints</a></li><li><a href="#method.get_column_default" title="get_column_default">get_column_default</a></li><li><a href="#method.get_logical_plan" title="get_logical_plan">get_logical_plan</a></li><li><a href="#method.get_table_definition" title="get_table_definition">get_table_definition</a></li><li><a href="#method.insert_into" title="insert_into">insert_into</a></li><li><a href="#method.scan_with_args" title="scan_with_args">scan_with_args</a></li><li><a href="#method.statistics" title="statistics">statistics</a></li><li><a href="#method.supports_filters_pushdown" title="supports_filters_pushdown">supports_filters_pushdown</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>catalog</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion</a>::<wbr><a href="index.html">catalog</a></div><h1>Trait <span class="trait">Table<wbr>Provider</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_catalog/table.rs.html#51">Source</a> </span></div><pre class="rust item-decl"><code>pub trait TableProvider:
+    <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> {
+    // Required methods
+    fn <a href="#tymethod.as_any" class="fn">as_any</a>(&amp;self) -&gt; &amp;(dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any">Any</a> + 'static);
+<span class="item-spacer"></span>    fn <a href="#tymethod.schema" class="fn">schema</a>(&amp;self) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;<a class="struct" href="../common/arrow/datatypes/struct.Schema.html" title="struct datafusion::common::arrow::datatypes::Schema">Schema</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.table_type" class="fn">table_type</a>(&amp;self) -&gt; <a class="enum" href="../datasource/enum.TableType.html" title="enum datafusion::datasource::TableType">TableType</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.scan" class="fn">scan</a>&lt;'life0, 'life1, 'life2, 'life3, 'async_trait&gt;(
+        &amp;'life0 self,
+        state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+        projection: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;'life2 <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;&gt;,
+        filters: &amp;'life3 [<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>],
+        limit: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where 'life0: 'async_trait,
+             'life1: 'async_trait,
+             'life2: 'async_trait,
+             'life3: 'async_trait,
+             Self: 'async_trait</span>;
+
+    // Provided methods
+    fn <a href="#method.constraints" class="fn">constraints</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="../common/struct.Constraints.html" title="struct datafusion::common::Constraints">Constraints</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.get_table_definition" class="fn">get_table_definition</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.get_logical_plan" class="fn">get_logical_plan</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/alloc/borrow/enum.Cow.html" title="enum alloc::borrow::Cow">Cow</a>&lt;'_, <a class="enum" href="../logical_expr/enum.LogicalPlan.html" title="enum datafusion::logical_expr::LogicalPlan">LogicalPlan</a>&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.get_column_default" class="fn">get_column_default</a>(&amp;self, _column: &amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.scan_with_args" class="fn">scan_with_args</a>&lt;'a, 'life0, 'life1, 'async_trait&gt;(
+        &amp;'life0 self,
+        state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+        args: <a class="struct" href="struct.ScanArgs.html" title="struct datafusion::catalog::ScanArgs">ScanArgs</a>&lt;'a&gt;,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="struct.ScanResult.html" title="struct datafusion::catalog::ScanResult">ScanResult</a>, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where 'a: 'async_trait,
+             'life0: 'async_trait,
+             'life1: 'async_trait,
+             Self: 'async_trait</span> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.supports_filters_pushdown" class="fn">supports_filters_pushdown</a>(
+        &amp;self,
+        filters: &amp;[&amp;<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>],
+    ) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="../logical_expr/enum.TableProviderFilterPushDown.html" title="enum datafusion::logical_expr::TableProviderFilterPushDown">TableProviderFilterPushDown</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.statistics" class="fn">statistics</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="../common/struct.Statistics.html" title="struct datafusion::common::Statistics">Statistics</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.insert_into" class="fn">insert_into</a>&lt;'life0, 'life1, 'async_trait&gt;(
+        &amp;'life0 self,
+        _state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+        _input: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;,
+        _insert_op: <a class="enum" href="../logical_expr/logical_plan/dml/enum.InsertOp.html" title="enum datafusion::logical_expr::logical_plan::dml::InsertOp">InsertOp</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where 'life0: 'async_trait,
+             'life1: 'async_trait,
+             Self: 'async_trait</span> { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>A table which can be queried and modified.</p>
+<p>Please see <a href="trait.CatalogProvider.html" title="trait datafusion::catalog::CatalogProvider"><code>CatalogProvider</code></a> for details of implementing a custom catalog.</p>
+<p><a href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider"><code>TableProvider</code></a> represents a source of data which can provide data as
+Apache Arrow <a href="https://docs.rs/arrow/latest/arrow/record_batch/struct.RecordBatch.html"><code>RecordBatch</code></a>es. Implementations of this trait provide
+important information for planning such as:</p>
+<ol>
+<li><a href="../datasource/trait.TableProvider.html#tymethod.schema" title="method datafusion_catalog::table::TableProvider::schema::schema"><code>Self::schema</code></a>: The schema (columns and their types) of the table</li>
+<li><a href="../datasource/trait.TableProvider.html#method.supports_filters_pushdown" title="method datafusion_catalog::table::TableProvider::supports_filters_pushdown::supports_filters_pushdown"><code>Self::supports_filters_pushdown</code></a>: Should filters be pushed into this scan</li>
+<li><a href="../datasource/trait.TableProvider.html#tymethod.scan" title="method datafusion_catalog::table::TableProvider::scan::scan"><code>Self::scan</code></a>: An <a href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan"><code>ExecutionPlan</code></a> that can read data</li>
+</ol>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.as_any" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#54">Source</a><h4 class="code-header">fn <a href="#tymethod.as_any" class="fn">as_any</a>(&amp;self) -&gt; &amp;(dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any">Any</a> + 'static)</h4></section></summary><div class="docblock"><p>Returns the table provider as <a href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any"><code>Any</code></a> so that it can be
+downcast to a specific implementation.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.schema" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#57">Source</a><h4 class="code-header">fn <a href="#tymethod.schema" class="fn">schema</a>(&amp;self) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;<a class="struct" href="../common/arrow/datatypes/struct.Schema.html" title="struct datafusion::common::arrow::datatypes::Schema">Schema</a>&gt;</h4></section></summary><div class="docblock"><p>Get a reference to the schema for this table</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.table_type" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#70">Source</a><h4 class="code-header">fn <a href="#tymethod.table_type" class="fn">table_type</a>(&amp;self) -&gt; <a class="enum" href="../datasource/enum.TableType.html" title="enum datafusion::datasource::TableType">TableType</a></h4></section></summary><div class="docblock"><p>Get the type of this table for metadata/catalog purposes.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.scan" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#166-172">Source</a><h4 class="code-header">fn <a href="#tymethod.scan" class="fn">scan</a>&lt;'life0, 'life1, 'life2, 'life3, 'async_trait&gt;(
+    &amp;'life0 self,
+    state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+    projection: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;'life2 <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;&gt;,
+    filters: &amp;'life3 [<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>],
+    limit: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    'life0: 'async_trait,
+    'life1: 'async_trait,
+    'life2: 'async_trait,
+    'life3: 'async_trait,
+    Self: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Create an <a href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan"><code>ExecutionPlan</code></a> for scanning the table with optionally
+specified <code>projection</code>, <code>filter</code> and <code>limit</code>, described below.</p>
+<p>The <code>ExecutionPlan</code> is responsible scanning the datasource’s
+partitions in a streaming, parallelized fashion.</p>
+<h5 id="projection"><a class="doc-anchor" href="#projection">§</a>Projection</h5>
+<p>If specified, only a subset of columns should be returned, in the order
+specified. The projection is a set of indexes of the fields in
+<a href="../datasource/trait.TableProvider.html#tymethod.schema" title="method datafusion_catalog::table::TableProvider::schema::schema"><code>Self::schema</code></a>.</p>
+<p>DataFusion provides the projection to scan only the columns actually
+used in the query to improve performance, an optimization  called
+“Projection Pushdown”. Some datasources, such as Parquet, can use this
+information to go significantly faster when only a subset of columns is
+required.</p>
+<h5 id="filters"><a class="doc-anchor" href="#filters">§</a>Filters</h5>
+<p>A list of boolean filter <a href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr"><code>Expr</code></a>s to evaluate <em>during</em> the scan, in the
+manner specified by <a href="../datasource/trait.TableProvider.html#method.supports_filters_pushdown" title="method datafusion_catalog::table::TableProvider::supports_filters_pushdown::supports_filters_pushdown"><code>Self::supports_filters_pushdown</code></a>. Only rows for
+which <em>all</em> of the <code>Expr</code>s evaluate to <code>true</code> must be returned (aka the
+expressions are <code>AND</code>ed together).</p>
+<p>To enable filter pushdown you must override
+<a href="../datasource/trait.TableProvider.html#method.supports_filters_pushdown" title="method datafusion_catalog::table::TableProvider::supports_filters_pushdown::supports_filters_pushdown"><code>Self::supports_filters_pushdown</code></a> as the default implementation does
+not and <code>filters</code> will be empty.</p>
+<p>DataFusion pushes filtering into the scans whenever possible
+(“Filter Pushdown”), and depending on the format and the
+implementation of the format, evaluating the predicate during the scan
+can increase performance significantly.</p>
+<h6 id="note-some-columns-may-appear-only-in-filters"><a class="doc-anchor" href="#note-some-columns-may-appear-only-in-filters">§</a>Note: Some columns may appear <em>only</em> in Filters</h6>
+<p>In certain cases, a query may only use a certain column in a Filter that
+has been completely pushed down to the scan. In this case, the
+projection will not contain all the columns found in the filter
+expressions.</p>
+<p>For example, given the query <code>SELECT t.a FROM t WHERE t.b &gt; 5</code>,</p>
+<div class="example-wrap"><pre class="language-text"><code>┌────────────────────┐
+│  Projection(t.a)   │
+└────────────────────┘
+           ▲
+           │
+           │
+┌────────────────────┐     Filter     ┌────────────────────┐   Projection    ┌────────────────────┐
+│  Filter(t.b &gt; 5)   │────Pushdown──▶ │  Projection(t.a)   │ ───Pushdown───▶ │  Projection(t.a)   │
+└────────────────────┘                └────────────────────┘                 └────────────────────┘
+           ▲                                     ▲                                      ▲
+           │                                     │                                      │
+           │                                     │                           ┌────────────────────┐
+┌────────────────────┐                ┌────────────────────┐                 │        Scan        │
+│        Scan        │                │        Scan        │                 │  filter=(t.b &gt; 5)  │
+└────────────────────┘                │  filter=(t.b &gt; 5)  │                 │  projection=(t.a)  │
+                                      └────────────────────┘                 └────────────────────┘
+
+Initial Plan                  If `TableProviderFilterPushDown`           Projection pushdown notes that
+                              returns true, filter pushdown              the scan only needs t.a
+                              pushes the filter into the scan
+                                                                         BUT internally evaluating the
+                                                                         predicate still requires t.b</code></pre></div><h5 id="limit"><a class="doc-anchor" href="#limit">§</a>Limit</h5>
+<p>If <code>limit</code> is specified,  must only produce <em>at least</em> this many rows,
+(though it may return more).  Like Projection Pushdown and Filter
+Pushdown, DataFusion pushes <code>LIMIT</code>s  as far down in the plan as
+possible, called “Limit Pushdown” as some sources can use this
+information to improve their performance. Note that if there are any
+Inexact filters pushed down, the LIMIT cannot be pushed down. This is
+because inexact filters do not guarantee that every filtered row is
+removed, so applying the limit could lead to too few rows being available
+to return as a final result.</p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.constraints" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#65">Source</a><h4 class="code-header">fn <a href="#method.constraints" class="fn">constraints</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="../common/struct.Constraints.html" title="struct datafusion::common::Constraints">Constraints</a>&gt;</h4></section></summary><div class="docblock"><p>Get a reference to the constraints of the table.
+Returns:</p>
+<ul>
+<li><code>None</code> for tables that do not support constraints.</li>
+<li><code>Some(&amp;Constraints)</code> for tables supporting constraints.
+Therefore, a <code>Some(&amp;Constraints::empty())</code> return value indicates that
+this table supports constraints, but there are no constraints.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.get_table_definition" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#73">Source</a><h4 class="code-header">fn <a href="#method.get_table_definition" class="fn">get_table_definition</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a>&gt;</h4></section></summary><div class="docblock"><p>Get the create statement used to create this table, if available.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.get_logical_plan" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#78">Source</a><h4 class="code-header">fn <a href="#method.get_logical_plan" class="fn">get_logical_plan</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/alloc/borrow/enum.Cow.html" title="enum alloc::borrow::Cow">Cow</a>&lt;'_, <a class="enum" href="../logical_expr/enum.LogicalPlan.html" title="enum datafusion::logical_expr::LogicalPlan">LogicalPlan</a>&gt;&gt;</h4></section></summary><div class="docblock"><p>Get the <a href="../logical_expr/enum.LogicalPlan.html" title="enum datafusion::logical_expr::LogicalPlan"><code>LogicalPlan</code></a> of this table, if available.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.get_column_default" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#83">Source</a><h4 class="code-header">fn <a href="#method.get_column_default" class="fn">get_column_default</a>(&amp;self, _column: &amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>&gt;</h4></section></summary><div class="docblock"><p>Get the default value for a column, if available.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.scan_with_args" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#50">Source</a><h4 class="code-header">fn <a href="#method.scan_with_args" class="fn">scan_with_args</a>&lt;'a, 'life0, 'life1, 'async_trait&gt;(
+    &amp;'life0 self,
+    state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+    args: <a class="struct" href="struct.ScanArgs.html" title="struct datafusion::catalog::ScanArgs">ScanArgs</a>&lt;'a&gt;,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="struct.ScanResult.html" title="struct datafusion::catalog::ScanResult">ScanResult</a>, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    'a: 'async_trait,
+    'life0: 'async_trait,
+    'life1: 'async_trait,
+    Self: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Create an <a href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan"><code>ExecutionPlan</code></a> for scanning the table using structured arguments.</p>
+<p>This method uses <a href="struct.ScanArgs.html" title="struct datafusion::catalog::ScanArgs"><code>ScanArgs</code></a> to pass scan parameters in a structured way
+and returns a <a href="struct.ScanResult.html" title="struct datafusion::catalog::ScanResult"><code>ScanResult</code></a> containing the execution plan.</p>
+<p>Table providers can override this method to take advantage of additional
+parameters like the upcoming <code>preferred_ordering</code> that may not be available through
+other scan methods.</p>
+<h5 id="arguments"><a class="doc-anchor" href="#arguments">§</a>Arguments</h5>
+<ul>
+<li><code>state</code> - The session state containing configuration and context</li>
+<li><code>args</code> - Structured scan arguments including projection, filters, limit, and ordering preferences</li>
+</ul>
+<h5 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h5>
+<p>A <a href="struct.ScanResult.html" title="struct datafusion::catalog::ScanResult"><code>ScanResult</code></a> containing the <a href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan"><code>ExecutionPlan</code></a> for scanning the table</p>
+<p>See <a href="../datasource/trait.TableProvider.html#tymethod.scan" title="method datafusion_catalog::table::TableProvider::scan::scan"><code>Self::scan</code></a> for detailed documentation about projection, filters, and limits.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.supports_filters_pushdown" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#285-288">Source</a><h4 class="code-header">fn <a href="#method.supports_filters_pushdown" class="fn">supports_filters_pushdown</a>(
+    &amp;self,
+    filters: &amp;[&amp;<a class="enum" href="../prelude/enum.Expr.html" title="enum datafusion::prelude::Expr">Expr</a>],
+) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="../logical_expr/enum.TableProviderFilterPushDown.html" title="enum datafusion::logical_expr::TableProviderFilterPushDown">TableProviderFilterPushDown</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;</h4></section></summary><div class="docblock"><p>Specify if DataFusion should provide filter expressions to the
+TableProvider to apply <em>during</em> the scan.</p>
+<p>Some TableProviders can evaluate filters more efficiently than the
+<code>Filter</code> operator in DataFusion, for example by using an index.</p>
+<h5 id="parameters-and-return-value"><a class="doc-anchor" href="#parameters-and-return-value">§</a>Parameters and Return Value</h5>
+<p>The return <code>Vec</code> must have one element for each element of the <code>filters</code>
+argument. The value of each element indicates if the TableProvider can
+apply the corresponding filter during the scan. The position in the return
+value corresponds to the expression in the <code>filters</code> parameter.</p>
+<p>If the length of the resulting <code>Vec</code> does not match the <code>filters</code> input
+an error will be thrown.</p>
+<p>Each element in the resulting <code>Vec</code> is one of the following:</p>
+<ul>
+<li><a href="../logical_expr/enum.TableProviderFilterPushDown.html#variant.Exact" title="variant datafusion::logical_expr::TableProviderFilterPushDown::Exact"><code>Exact</code></a> or <a href="../logical_expr/enum.TableProviderFilterPushDown.html#variant.Inexact" title="variant datafusion::logical_expr::TableProviderFilterPushDown::Inexact"><code>Inexact</code></a>: The TableProvider can apply the filter
+during scan</li>
+<li><a href="../logical_expr/enum.TableProviderFilterPushDown.html#variant.Unsupported" title="variant datafusion::logical_expr::TableProviderFilterPushDown::Unsupported"><code>Unsupported</code></a>: The TableProvider cannot apply the filter during scan</li>
+</ul>
+<p>By default, this function returns <a href="../logical_expr/enum.TableProviderFilterPushDown.html#variant.Unsupported" title="variant datafusion::logical_expr::TableProviderFilterPushDown::Unsupported"><code>Unsupported</code></a> for all filters,
+meaning no filters will be provided to <a href="../datasource/trait.TableProvider.html#tymethod.scan" title="method datafusion_catalog::table::TableProvider::scan::scan"><code>Self::scan</code></a>.</p>
+<h5 id="example"><a class="doc-anchor" href="#example">§</a>Example</h5>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Define a struct that implements the TableProvider trait
+</span><span class="attr">#[derive(Debug)]
+</span><span class="kw">struct </span>TestDataSource {}
+
+<span class="attr">#[async_trait]
+</span><span class="kw">impl </span>TableProvider <span class="kw">for </span>TestDataSource {
+        <span class="macro">todo!</span>()
+    <span class="comment">// Override the supports_filters_pushdown to evaluate which expressions
+    // to accept as pushdown predicates.
+    </span><span class="kw">fn </span>supports_filters_pushdown(<span class="kw-2">&amp;</span><span class="self">self</span>, filters: <span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>Expr]) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;TableProviderFilterPushDown&gt;&gt; {
+        <span class="comment">// Process each filter
+        </span><span class="kw">let </span>support: Vec&lt;<span class="kw">_</span>&gt; = filters.iter().map(|expr| {
+          <span class="kw">match </span>expr {
+            <span class="comment">// This example only supports a between expr with a single column named "c1".
+            </span>Expr::Between(between_expr) =&gt; {
+                between_expr.expr
+                .try_as_col()
+                .map(|column| {
+                    <span class="kw">if </span>column.name == <span class="string">"c1" </span>{
+                        TableProviderFilterPushDown::Exact
+                    } <span class="kw">else </span>{
+                        TableProviderFilterPushDown::Unsupported
+                    }
+                })
+                <span class="comment">// If there is no column in the expr set the filter to unsupported.
+                </span>.unwrap_or(TableProviderFilterPushDown::Unsupported)
+            }
+            <span class="kw">_ </span>=&gt; {
+                <span class="comment">// For all other cases return Unsupported.
+                </span>TableProviderFilterPushDown::Unsupported
+            }
+        }
+    }).collect();
+    <span class="prelude-val">Ok</span>(support)
+    }
+}</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.statistics" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#299">Source</a><h4 class="code-header">fn <a href="#method.statistics" class="fn">statistics</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="../common/struct.Statistics.html" title="struct datafusion::common::Statistics">Statistics</a>&gt;</h4></section></summary><div class="docblock"><p>Get statistics for this table, if available
+Although not presently used in mainline DataFusion, this allows implementation specific
+behavior for downstream repositories, in conjunction with specialized optimizer rules to
+perform operations such as re-ordering of joins.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.insert_into" class="method"><a class="src rightside" href="../../src/datafusion_catalog/table.rs.html#50">Source</a><h4 class="code-header">fn <a href="#method.insert_into" class="fn">insert_into</a>&lt;'life0, 'life1, 'async_trait&gt;(
+    &amp;'life0 self,
+    _state: &amp;'life1 dyn <a class="trait" href="trait.Session.html" title="trait datafusion::catalog::Session">Session</a>,
+    _input: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;,
+    _insert_op: <a class="enum" href="../logical_expr/logical_plan/dml/enum.InsertOp.html" title="enum datafusion::logical_expr::logical_plan::dml::InsertOp">InsertOp</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan">ExecutionPlan</a>&gt;, <a class="enum" href="../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    'life0: 'async_trait,
+    'life1: 'async_trait,
+    Self: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Return an <a href="../physical_plan/trait.ExecutionPlan.html" title="trait datafusion::physical_plan::ExecutionPlan"><code>ExecutionPlan</code></a> to insert data into this table, if
+supported.</p>
+<p>The returned plan should return a single row in a UInt64
+column called “count” such as the following</p>
+<div class="example-wrap"><pre class="language-text"><code>+-------+,
+| count |,
++-------+,
+| 6     |,
++-------+,</code></pre></div><h5 id="see-also"><a class="doc-anchor" href="#see-also">§</a>See Also</h5>
+<p>See <a href="../datasource/sink/struct.DataSinkExec.html" title="struct datafusion::datasource::sink::DataSinkExec"><code>DataSinkExec</code></a> for the common pattern of inserting a
+streams of <code>RecordBatch</code>es as files to an ObjectStore.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-TableProvider-for-DataFrameTableProvider" class="impl"><a class="src rightside" href="../../src/datafusion/dataframe/mod.rs.html#2542-2592">Source</a><a href="#impl-TableProvider-for-DataFrameTableProvider" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../dataframe/struct.DataFrameTableProvider.html" title="struct datafusion::dataframe::DataFrameTableProvider">DataFrameTableProvider</a></h3></section><section id="impl-TableProvider-for-CteWorkTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog/cte_worktable.rs.html#69">Source</a><a href="#impl-TableProvider-for-CteWorkTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/cte_worktable/struct.CteWorkTable.html" title="struct datafusion::datasource::cte_worktable::CteWorkTable">CteWorkTable</a></h3></section><section id="impl-TableProvider-for-EmptyTable" class="impl"><a class="src rightside" href="../../src/datafusion/datasource/empty.rs.html#59-85">Source</a><a href="#impl-TableProvider-for-EmptyTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/empty/struct.EmptyTable.html" title="struct datafusion::datasource::empty::EmptyTable">EmptyTable</a></h3></section><section id="impl-TableProvider-for-ListingTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog_listing/table.rs.html#376">Source</a><a href="#impl-TableProvider-for-ListingTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/listing/struct.ListingTable.html" title="struct datafusion::datasource::listing::ListingTable">ListingTable</a></h3></section><section id="impl-TableProvider-for-StreamTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog/stream.rs.html#305">Source</a><a href="#impl-TableProvider-for-StreamTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/stream/struct.StreamTable.html" title="struct datafusion::datasource::stream::StreamTable">StreamTable</a></h3></section><section id="impl-TableProvider-for-MemTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog/memory/table.rs.html#206">Source</a><a href="#impl-TableProvider-for-MemTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/struct.MemTable.html" title="struct datafusion::datasource::MemTable">MemTable</a></h3></section><section id="impl-TableProvider-for-ViewTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog/view.rs.html#85">Source</a><a href="#impl-TableProvider-for-ViewTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../datasource/struct.ViewTable.html" title="struct datafusion::datasource::ViewTable">ViewTable</a></h3></section><section id="impl-TableProvider-for-GenerateSeriesTable" class="impl"><a class="src rightside" href="../../src/datafusion_functions_table/generate_series.rs.html#454">Source</a><a href="#impl-TableProvider-for-GenerateSeriesTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../functions_table/generate_series/struct.GenerateSeriesTable.html" title="struct datafusion::functions_table::generate_series::GenerateSeriesTable">GenerateSeriesTable</a></h3></section><section id="impl-TableProvider-for-TestTableProvider" class="impl"><a class="src rightside" href="../../src/datafusion/test_util/mod.rs.html#205-227">Source</a><a href="#impl-TableProvider-for-TestTableProvider" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="../test_util/struct.TestTableProvider.html" title="struct datafusion::test_util::TestTableProvider">TestTableProvider</a></h3></section><section id="impl-TableProvider-for-StreamingTable" class="impl"><a class="src rightside" href="../../src/datafusion_catalog/streaming.rs.html#84">Source</a><a href="#impl-TableProvider-for-StreamingTable" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="../datasource/trait.TableProvider.html" title="trait datafusion::datasource::TableProvider">TableProvider</a> for <a class="struct" href="streaming/struct.StreamingTable.html" title="struct datafusion::catalog::streaming::StreamingTable">StreamingTable</a></h3></section></div><script src="../../trait.impl/datafusion_catalog/table/trait.TableProvider.js" data-ignore-extern-crates="datafusion_catalog,datafusion_catalog_listing,datafusion_functions_table" async></script></section></div></main></body></html>

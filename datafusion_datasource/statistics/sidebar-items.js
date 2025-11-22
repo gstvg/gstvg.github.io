@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["add_row_stats","compute_all_files_statistics","compute_file_group_statistics","get_statistics_with_limit","sort_columns_from_physical_sort_exprs"],"struct":["MinMaxStatistics"]};

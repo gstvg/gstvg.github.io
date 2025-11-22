@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CopyToSource","Statement"],"struct":["CopyToStatement","CreateExternalTable","DFParser","DFParserBuilder","ExplainStatement"]};

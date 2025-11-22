@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["epoch","is_epoch","part_normalization","seconds","seconds_as_i32"],"struct":["DatePartFunc"]};

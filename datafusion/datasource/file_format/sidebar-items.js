@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_SCHEMA_INFER_MAX_RECORD"],"fn":["file_type_to_format","format_as_file_type"],"mod":["arrow","avro","csv","file_compression_type","json","options","parquet","write"],"struct":["DefaultFileType"],"trait":["FileFormat","FileFormatFactory"]};

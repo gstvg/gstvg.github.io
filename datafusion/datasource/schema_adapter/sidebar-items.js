@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["DefaultSchemaAdapterFactory","SchemaMapping"],"trait":["SchemaAdapter","SchemaAdapterFactory","SchemaMapper"],"type":["CastColumnFn"]};

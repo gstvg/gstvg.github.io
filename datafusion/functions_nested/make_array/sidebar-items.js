@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["make_array","make_array_udf"],"struct":["MakeArray"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["PrintFormat"],"fn":["format_batches_with_maxrows","keep_only_maxrows","print_batches_with_sep"],"macro":["batches_to_json","json_finish"]};

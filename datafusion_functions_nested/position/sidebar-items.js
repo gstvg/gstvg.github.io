@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_position","array_position_inner","array_position_udf","array_positions","array_positions_inner","array_positions_udf","general_position_dispatch","general_positions","generic_position"],"struct":["ArrayPosition","ArrayPositions"]};

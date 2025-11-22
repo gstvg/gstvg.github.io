@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","coerce_types_fn_wrapper","field_fn_wrapper","partition_evaluator_fn_wrapper","release_fn_wrapper"],"mod":["partition_evaluator","partition_evaluator_args","range"],"struct":["FFI_SortOptions","FFI_WindowUDF","ForeignWindowUDF","WindowUDFPrivateData"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_agg","array_agg_udaf"],"struct":["ArrayAgg","ArrayAggAccumulator","DistinctArrayAggAccumulator","OrderSensitiveArrayAggAccumulator"]};

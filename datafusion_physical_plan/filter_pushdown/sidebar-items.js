@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FilterPushdownPhase","PushedDown"],"struct":["ChildFilterDescription","ChildFilterPushdownResult","ChildPushdownResult","FilterDescription","FilterPushdownPropagation","PushedDownPredicate"]};

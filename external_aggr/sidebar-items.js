@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ExternalAggrOpt"],"fn":["main"],"static":["QUERY_MEMORY_LIMITS"],"struct":["ExternalAggrConfig"]};

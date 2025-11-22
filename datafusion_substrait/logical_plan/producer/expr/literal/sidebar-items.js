@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["convert_array_to_literal_list","from_literal","to_substrait_literal","to_substrait_literal_expr"]};

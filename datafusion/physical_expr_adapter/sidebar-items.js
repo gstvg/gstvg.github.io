@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["schema_rewriter"],"struct":["DefaultPhysicalExprAdapter","DefaultPhysicalExprAdapterFactory"],"trait":["PhysicalExprAdapter","PhysicalExprAdapterFactory"]};

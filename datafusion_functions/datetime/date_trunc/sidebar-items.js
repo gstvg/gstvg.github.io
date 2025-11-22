@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DateTruncGranularity"],"fn":["_date_trunc_coarse","_date_trunc_coarse_with_tz","_date_trunc_coarse_without_tz","date_trunc_coarse","general_date_trunc","general_date_trunc_array_fine_granularity","parse_tz","quarter_month"],"struct":["DateTruncFunc"]};

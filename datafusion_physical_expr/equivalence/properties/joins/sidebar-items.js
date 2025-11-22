@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["join_equivalence_properties","updated_right_ordering_equivalence_class"]};

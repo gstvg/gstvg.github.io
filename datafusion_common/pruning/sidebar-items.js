@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["CompositePruningStatistics","PartitionPruningStatistics","PrunableStatistics"],"trait":["PruningStatistics"]};

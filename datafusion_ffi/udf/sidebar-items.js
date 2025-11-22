@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","coerce_types_fn_wrapper","invoke_with_args_fn_wrapper","release_fn_wrapper","return_field_from_args_fn_wrapper","return_type_fn_wrapper"],"mod":["return_type_args"],"struct":["FFI_ScalarUDF","ForeignScalarUDF","ScalarUDFPrivateData"]};

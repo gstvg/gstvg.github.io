@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AcrossPartitions"],"fn":["calculate_union","convert_to_orderings","convert_to_sort_exprs","join_equivalence_properties","project_ordering","project_orderings"],"struct":["ConstExpr","EquivalenceClass","EquivalenceGroup","EquivalenceProperties","OrderingEquivalenceClass","ProjectionMapping"]};

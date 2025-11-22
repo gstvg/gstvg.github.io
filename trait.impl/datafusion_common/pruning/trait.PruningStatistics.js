@@ -1,0 +1,9 @@
+(function() {
+    var implementors = Object.fromEntries([["datafusion",[]],["datafusion_common",[]],["datafusion_datasource_parquet",[["impl <a class=\"trait\" href=\"datafusion_common/pruning/trait.PruningStatistics.html\" title=\"trait datafusion_common::pruning::PruningStatistics\">PruningStatistics</a> for <a class=\"struct\" href=\"datafusion_datasource_parquet/page_filter/struct.PagesPruningStatistics.html\" title=\"struct datafusion_datasource_parquet::page_filter::PagesPruningStatistics\">PagesPruningStatistics</a>&lt;'_&gt;"],["impl <a class=\"trait\" href=\"datafusion_common/pruning/trait.PruningStatistics.html\" title=\"trait datafusion_common::pruning::PruningStatistics\">PruningStatistics</a> for <a class=\"struct\" href=\"datafusion_datasource_parquet/row_group_filter/struct.BloomFilterStatistics.html\" title=\"struct datafusion_datasource_parquet::row_group_filter::BloomFilterStatistics\">BloomFilterStatistics</a>"],["impl <a class=\"trait\" href=\"datafusion_common/pruning/trait.PruningStatistics.html\" title=\"trait datafusion_common::pruning::PruningStatistics\">PruningStatistics</a> for <a class=\"struct\" href=\"datafusion_datasource_parquet/row_group_filter/struct.RowGroupPruningStatistics.html\" title=\"struct datafusion_datasource_parquet::row_group_filter::RowGroupPruningStatistics\">RowGroupPruningStatistics</a>&lt;'_&gt;"]]],["datafusion_pruning",[]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":57,"fragment_lengths":[17,25,1273,26]}

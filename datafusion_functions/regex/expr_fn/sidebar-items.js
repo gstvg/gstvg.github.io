@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["regexp_count","regexp_instr","regexp_like","regexp_match","regexp_replace"]};

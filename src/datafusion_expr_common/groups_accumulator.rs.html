@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `datafusion/expr-common/src/groups_accumulator.rs`."><title>groups_accumulator.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_expr_common" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc src"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content"><div class="main-heading"><h1><div class="sub-heading">datafusion_expr_common/</div>groups_accumulator.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="comment">// Licensed to the Apache Software Foundation (ASF) under one
+<a href=#2 id=2 data-nosnippet>2</a>// or more contributor license agreements.  See the NOTICE file
+<a href=#3 id=3 data-nosnippet>3</a>// distributed with this work for additional information
+<a href=#4 id=4 data-nosnippet>4</a>// regarding copyright ownership.  The ASF licenses this file
+<a href=#5 id=5 data-nosnippet>5</a>// to you under the Apache License, Version 2.0 (the
+<a href=#6 id=6 data-nosnippet>6</a>// "License"); you may not use this file except in compliance
+<a href=#7 id=7 data-nosnippet>7</a>// with the License.  You may obtain a copy of the License at
+<a href=#8 id=8 data-nosnippet>8</a>//
+<a href=#9 id=9 data-nosnippet>9</a>//   http://www.apache.org/licenses/LICENSE-2.0
+<a href=#10 id=10 data-nosnippet>10</a>//
+<a href=#11 id=11 data-nosnippet>11</a>// Unless required by applicable law or agreed to in writing,
+<a href=#12 id=12 data-nosnippet>12</a>// software distributed under the License is distributed on an
+<a href=#13 id=13 data-nosnippet>13</a>// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+<a href=#14 id=14 data-nosnippet>14</a>// KIND, either express or implied.  See the License for the
+<a href=#15 id=15 data-nosnippet>15</a>// specific language governing permissions and limitations
+<a href=#16 id=16 data-nosnippet>16</a>// under the License.
+<a href=#17 id=17 data-nosnippet>17</a>
+<a href=#18 id=18 data-nosnippet>18</a></span><span class="doccomment">//! Vectorized [`GroupsAccumulator`]
+<a href=#19 id=19 data-nosnippet>19</a>
+<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">use </span>arrow::array::{ArrayRef, BooleanArray};
+<a href=#21 id=21 data-nosnippet>21</a><span class="kw">use </span>datafusion_common::{not_impl_err, <span class="prelude-ty">Result</span>};
+<a href=#22 id=22 data-nosnippet>22</a>
+<a href=#23 id=23 data-nosnippet>23</a><span class="doccomment">/// Describes how many rows should be emitted during grouping.
+<a href=#24 id=24 data-nosnippet>24</a></span><span class="attr">#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+<a href=#25 id=25 data-nosnippet>25</a></span><span class="kw">pub enum </span>EmitTo {
+<a href=#26 id=26 data-nosnippet>26</a>    <span class="doccomment">/// Emit all groups
+<a href=#27 id=27 data-nosnippet>27</a>    </span>All,
+<a href=#28 id=28 data-nosnippet>28</a>    <span class="doccomment">/// Emit only the first `n` groups and shift all existing group
+<a href=#29 id=29 data-nosnippet>29</a>    /// indexes down by `n`.
+<a href=#30 id=30 data-nosnippet>30</a>    ///
+<a href=#31 id=31 data-nosnippet>31</a>    /// For example, if `n=10`, group_index `0, 1, ... 9` are emitted
+<a href=#32 id=32 data-nosnippet>32</a>    /// and group indexes `10, 11, 12, ...` become `0, 1, 2, ...`.
+<a href=#33 id=33 data-nosnippet>33</a>    </span>First(usize),
+<a href=#34 id=34 data-nosnippet>34</a>}
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="kw">impl </span>EmitTo {
+<a href=#37 id=37 data-nosnippet>37</a>    <span class="doccomment">/// Removes the number of rows from `v` required to emit the right
+<a href=#38 id=38 data-nosnippet>38</a>    /// number of rows, returning a `Vec` with elements taken, and the
+<a href=#39 id=39 data-nosnippet>39</a>    /// remaining values in `v`.
+<a href=#40 id=40 data-nosnippet>40</a>    ///
+<a href=#41 id=41 data-nosnippet>41</a>    /// This avoids copying if Self::All
+<a href=#42 id=42 data-nosnippet>42</a>    </span><span class="kw">pub fn </span>take_needed&lt;T&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, v: <span class="kw-2">&amp;mut </span>Vec&lt;T&gt;) -&gt; Vec&lt;T&gt; {
+<a href=#43 id=43 data-nosnippet>43</a>        <span class="kw">match </span><span class="self">self </span>{
+<a href=#44 id=44 data-nosnippet>44</a>            <span class="self">Self</span>::All =&gt; {
+<a href=#45 id=45 data-nosnippet>45</a>                <span class="comment">// Take the entire vector, leave new (empty) vector
+<a href=#46 id=46 data-nosnippet>46</a>                </span>std::mem::take(v)
+<a href=#47 id=47 data-nosnippet>47</a>            }
+<a href=#48 id=48 data-nosnippet>48</a>            <span class="self">Self</span>::First(n) =&gt; {
+<a href=#49 id=49 data-nosnippet>49</a>                <span class="comment">// get end n+1,.. values into t
+<a href=#50 id=50 data-nosnippet>50</a>                </span><span class="kw">let </span><span class="kw-2">mut </span>t = v.split_off(<span class="kw-2">*</span>n);
+<a href=#51 id=51 data-nosnippet>51</a>                <span class="comment">// leave n+1,.. in v
+<a href=#52 id=52 data-nosnippet>52</a>                </span>std::mem::swap(v, <span class="kw-2">&amp;mut </span>t);
+<a href=#53 id=53 data-nosnippet>53</a>                t
+<a href=#54 id=54 data-nosnippet>54</a>            }
+<a href=#55 id=55 data-nosnippet>55</a>        }
+<a href=#56 id=56 data-nosnippet>56</a>    }
+<a href=#57 id=57 data-nosnippet>57</a>}
+<a href=#58 id=58 data-nosnippet>58</a>
+<a href=#59 id=59 data-nosnippet>59</a><span class="doccomment">/// `GroupsAccumulator` implements a single aggregate (e.g. AVG) and
+<a href=#60 id=60 data-nosnippet>60</a>/// stores the state for *all* groups internally.
+<a href=#61 id=61 data-nosnippet>61</a>///
+<a href=#62 id=62 data-nosnippet>62</a>/// Logically, a [`GroupsAccumulator`] stores a mapping from each group index to
+<a href=#63 id=63 data-nosnippet>63</a>/// the state of the aggregate for that group. For example an implementation for
+<a href=#64 id=64 data-nosnippet>64</a>/// `min` might look like
+<a href=#65 id=65 data-nosnippet>65</a>///
+<a href=#66 id=66 data-nosnippet>66</a>/// ```text
+<a href=#67 id=67 data-nosnippet>67</a>///    ┌─────┐
+<a href=#68 id=68 data-nosnippet>68</a>///    │  0  │───────────▶   100
+<a href=#69 id=69 data-nosnippet>69</a>///    ├─────┤
+<a href=#70 id=70 data-nosnippet>70</a>///    │  1  │───────────▶   200
+<a href=#71 id=71 data-nosnippet>71</a>///    └─────┘
+<a href=#72 id=72 data-nosnippet>72</a>///      ...                 ...
+<a href=#73 id=73 data-nosnippet>73</a>///    ┌─────┐
+<a href=#74 id=74 data-nosnippet>74</a>///    │ N-2 │───────────▶    50
+<a href=#75 id=75 data-nosnippet>75</a>///    ├─────┤
+<a href=#76 id=76 data-nosnippet>76</a>///    │ N-1 │───────────▶   200
+<a href=#77 id=77 data-nosnippet>77</a>///    └─────┘
+<a href=#78 id=78 data-nosnippet>78</a>///
+<a href=#79 id=79 data-nosnippet>79</a>///
+<a href=#80 id=80 data-nosnippet>80</a>///  Logical group      Current Min
+<a href=#81 id=81 data-nosnippet>81</a>///     number          value for that
+<a href=#82 id=82 data-nosnippet>82</a>///                     group
+<a href=#83 id=83 data-nosnippet>83</a>/// ```
+<a href=#84 id=84 data-nosnippet>84</a>///
+<a href=#85 id=85 data-nosnippet>85</a>/// # Notes on Implementing `GroupsAccumulator`
+<a href=#86 id=86 data-nosnippet>86</a>///
+<a href=#87 id=87 data-nosnippet>87</a>/// All aggregates must first implement the simpler [`Accumulator`] trait, which
+<a href=#88 id=88 data-nosnippet>88</a>/// handles state for a single group. Implementing `GroupsAccumulator` is
+<a href=#89 id=89 data-nosnippet>89</a>/// optional and is harder to implement than `Accumulator`, but can be much
+<a href=#90 id=90 data-nosnippet>90</a>/// faster for queries with many group values.  See the [Aggregating Millions of
+<a href=#91 id=91 data-nosnippet>91</a>/// Groups Fast blog] for more background.
+<a href=#92 id=92 data-nosnippet>92</a>///
+<a href=#93 id=93 data-nosnippet>93</a>/// [`NullState`] can help keep the state for groups that have not seen any
+<a href=#94 id=94 data-nosnippet>94</a>/// values and produce the correct output for those groups.
+<a href=#95 id=95 data-nosnippet>95</a>///
+<a href=#96 id=96 data-nosnippet>96</a>/// [`NullState`]: https://docs.rs/datafusion/latest/datafusion/physical_expr/struct.NullState.html
+<a href=#97 id=97 data-nosnippet>97</a>///
+<a href=#98 id=98 data-nosnippet>98</a>/// # Details
+<a href=#99 id=99 data-nosnippet>99</a>/// Each group is assigned a `group_index` by the hash table and each
+<a href=#100 id=100 data-nosnippet>100</a>/// accumulator manages the specific state, one per `group_index`.
+<a href=#101 id=101 data-nosnippet>101</a>///
+<a href=#102 id=102 data-nosnippet>102</a>/// `group_index`es are contiguous (there aren't gaps), and thus it is
+<a href=#103 id=103 data-nosnippet>103</a>/// expected that each `GroupsAccumulator` will use something like `Vec&lt;..&gt;`
+<a href=#104 id=104 data-nosnippet>104</a>/// to store the group states.
+<a href=#105 id=105 data-nosnippet>105</a>///
+<a href=#106 id=106 data-nosnippet>106</a>/// [`Accumulator`]: crate::accumulator::Accumulator
+<a href=#107 id=107 data-nosnippet>107</a>/// [Aggregating Millions of Groups Fast blog]: https://arrow.apache.org/blog/2023/08/05/datafusion_fast_grouping/
+<a href=#108 id=108 data-nosnippet>108</a></span><span class="kw">pub trait </span>GroupsAccumulator: Send {
+<a href=#109 id=109 data-nosnippet>109</a>    <span class="doccomment">/// Updates the accumulator's state from its arguments, encoded as
+<a href=#110 id=110 data-nosnippet>110</a>    /// a vector of [`ArrayRef`]s.
+<a href=#111 id=111 data-nosnippet>111</a>    ///
+<a href=#112 id=112 data-nosnippet>112</a>    /// * `values`: the input arguments to the accumulator
+<a href=#113 id=113 data-nosnippet>113</a>    ///
+<a href=#114 id=114 data-nosnippet>114</a>    /// * `group_indices`: The group indices to which each row in `values` belongs.
+<a href=#115 id=115 data-nosnippet>115</a>    ///
+<a href=#116 id=116 data-nosnippet>116</a>    /// * `opt_filter`: if present, only update aggregate state using
+<a href=#117 id=117 data-nosnippet>117</a>    ///   `values[i]` if `opt_filter[i]` is true
+<a href=#118 id=118 data-nosnippet>118</a>    ///
+<a href=#119 id=119 data-nosnippet>119</a>    /// * `total_num_groups`: the number of groups (the largest
+<a href=#120 id=120 data-nosnippet>120</a>    ///   group_index is thus `total_num_groups - 1`).
+<a href=#121 id=121 data-nosnippet>121</a>    ///
+<a href=#122 id=122 data-nosnippet>122</a>    /// Note that subsequent calls to update_batch may have larger
+<a href=#123 id=123 data-nosnippet>123</a>    /// total_num_groups as new groups are seen.
+<a href=#124 id=124 data-nosnippet>124</a>    ///
+<a href=#125 id=125 data-nosnippet>125</a>    /// See [`NullState`] to help keep the state for groups that have not seen any
+<a href=#126 id=126 data-nosnippet>126</a>    /// values and produce the correct output for those groups.
+<a href=#127 id=127 data-nosnippet>127</a>    ///
+<a href=#128 id=128 data-nosnippet>128</a>    /// [`NullState`]: https://docs.rs/datafusion/latest/datafusion/physical_expr/struct.NullState.html
+<a href=#129 id=129 data-nosnippet>129</a>    </span><span class="kw">fn </span>update_batch(
+<a href=#130 id=130 data-nosnippet>130</a>        <span class="kw-2">&amp;mut </span><span class="self">self</span>,
+<a href=#131 id=131 data-nosnippet>131</a>        values: <span class="kw-2">&amp;</span>[ArrayRef],
+<a href=#132 id=132 data-nosnippet>132</a>        group_indices: <span class="kw-2">&amp;</span>[usize],
+<a href=#133 id=133 data-nosnippet>133</a>        opt_filter: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>BooleanArray&gt;,
+<a href=#134 id=134 data-nosnippet>134</a>        total_num_groups: usize,
+<a href=#135 id=135 data-nosnippet>135</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;()&gt;;
+<a href=#136 id=136 data-nosnippet>136</a>
+<a href=#137 id=137 data-nosnippet>137</a>    <span class="doccomment">/// Returns the final aggregate value for each group as a single
+<a href=#138 id=138 data-nosnippet>138</a>    /// `RecordBatch`, resetting the internal state.
+<a href=#139 id=139 data-nosnippet>139</a>    ///
+<a href=#140 id=140 data-nosnippet>140</a>    /// The rows returned *must* be in group_index order: The value
+<a href=#141 id=141 data-nosnippet>141</a>    /// for group_index 0, followed by 1, etc.  Any group_index that
+<a href=#142 id=142 data-nosnippet>142</a>    /// did not have values, should be null.
+<a href=#143 id=143 data-nosnippet>143</a>    ///
+<a href=#144 id=144 data-nosnippet>144</a>    /// For example, a `SUM` accumulator maintains a running sum for
+<a href=#145 id=145 data-nosnippet>145</a>    /// each group, and `evaluate` will produce that running sum as
+<a href=#146 id=146 data-nosnippet>146</a>    /// its output for all groups, in group_index order
+<a href=#147 id=147 data-nosnippet>147</a>    ///
+<a href=#148 id=148 data-nosnippet>148</a>    /// If `emit_to` is [`EmitTo::All`], the accumulator should
+<a href=#149 id=149 data-nosnippet>149</a>    /// return all groups and release / reset its internal state
+<a href=#150 id=150 data-nosnippet>150</a>    /// equivalent to when it was first created.
+<a href=#151 id=151 data-nosnippet>151</a>    ///
+<a href=#152 id=152 data-nosnippet>152</a>    /// If `emit_to` is [`EmitTo::First`], only the first `n` groups
+<a href=#153 id=153 data-nosnippet>153</a>    /// should be emitted and the state for those first groups
+<a href=#154 id=154 data-nosnippet>154</a>    /// removed. State for the remaining groups must be retained for
+<a href=#155 id=155 data-nosnippet>155</a>    /// future use. The group_indices on subsequent calls to
+<a href=#156 id=156 data-nosnippet>156</a>    /// `update_batch` or `merge_batch` will be shifted down by
+<a href=#157 id=157 data-nosnippet>157</a>    /// `n`. See [`EmitTo::First`] for more details.
+<a href=#158 id=158 data-nosnippet>158</a>    </span><span class="kw">fn </span>evaluate(<span class="kw-2">&amp;mut </span><span class="self">self</span>, emit_to: EmitTo) -&gt; <span class="prelude-ty">Result</span>&lt;ArrayRef&gt;;
+<a href=#159 id=159 data-nosnippet>159</a>
+<a href=#160 id=160 data-nosnippet>160</a>    <span class="doccomment">/// Returns the intermediate aggregate state for this accumulator,
+<a href=#161 id=161 data-nosnippet>161</a>    /// used for multi-phase grouping, resetting its internal state.
+<a href=#162 id=162 data-nosnippet>162</a>    ///
+<a href=#163 id=163 data-nosnippet>163</a>    /// See [`Accumulator::state`] for more information on multi-phase
+<a href=#164 id=164 data-nosnippet>164</a>    /// aggregation.
+<a href=#165 id=165 data-nosnippet>165</a>    ///
+<a href=#166 id=166 data-nosnippet>166</a>    /// For example, `AVG` might return two arrays: `SUM` and `COUNT`
+<a href=#167 id=167 data-nosnippet>167</a>    /// but the `MIN` aggregate would just return a single array.
+<a href=#168 id=168 data-nosnippet>168</a>    ///
+<a href=#169 id=169 data-nosnippet>169</a>    /// Note more sophisticated internal state can be passed as
+<a href=#170 id=170 data-nosnippet>170</a>    /// single `StructArray` rather than multiple arrays.
+<a href=#171 id=171 data-nosnippet>171</a>    ///
+<a href=#172 id=172 data-nosnippet>172</a>    /// See [`Self::evaluate`] for details on the required output
+<a href=#173 id=173 data-nosnippet>173</a>    /// order and `emit_to`.
+<a href=#174 id=174 data-nosnippet>174</a>    ///
+<a href=#175 id=175 data-nosnippet>175</a>    /// [`Accumulator::state`]: crate::accumulator::Accumulator::state
+<a href=#176 id=176 data-nosnippet>176</a>    </span><span class="kw">fn </span>state(<span class="kw-2">&amp;mut </span><span class="self">self</span>, emit_to: EmitTo) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;ArrayRef&gt;&gt;;
+<a href=#177 id=177 data-nosnippet>177</a>
+<a href=#178 id=178 data-nosnippet>178</a>    <span class="doccomment">/// Merges intermediate state (the output from [`Self::state`])
+<a href=#179 id=179 data-nosnippet>179</a>    /// into this accumulator's current state.
+<a href=#180 id=180 data-nosnippet>180</a>    ///
+<a href=#181 id=181 data-nosnippet>181</a>    /// For some aggregates (such as `SUM`), `merge_batch` is the same
+<a href=#182 id=182 data-nosnippet>182</a>    /// as `update_batch`, but for some aggregates (such as `COUNT`,
+<a href=#183 id=183 data-nosnippet>183</a>    /// where the partial counts must be summed) the operations
+<a href=#184 id=184 data-nosnippet>184</a>    /// differ. See [`Self::state`] for more details on how state is
+<a href=#185 id=185 data-nosnippet>185</a>    /// used and merged.
+<a href=#186 id=186 data-nosnippet>186</a>    ///
+<a href=#187 id=187 data-nosnippet>187</a>    /// * `values`: arrays produced from previously calling `state` on other accumulators.
+<a href=#188 id=188 data-nosnippet>188</a>    ///
+<a href=#189 id=189 data-nosnippet>189</a>    /// Other arguments are the same as for [`Self::update_batch`].
+<a href=#190 id=190 data-nosnippet>190</a>    </span><span class="kw">fn </span>merge_batch(
+<a href=#191 id=191 data-nosnippet>191</a>        <span class="kw-2">&amp;mut </span><span class="self">self</span>,
+<a href=#192 id=192 data-nosnippet>192</a>        values: <span class="kw-2">&amp;</span>[ArrayRef],
+<a href=#193 id=193 data-nosnippet>193</a>        group_indices: <span class="kw-2">&amp;</span>[usize],
+<a href=#194 id=194 data-nosnippet>194</a>        opt_filter: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>BooleanArray&gt;,
+<a href=#195 id=195 data-nosnippet>195</a>        total_num_groups: usize,
+<a href=#196 id=196 data-nosnippet>196</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;()&gt;;
+<a href=#197 id=197 data-nosnippet>197</a>
+<a href=#198 id=198 data-nosnippet>198</a>    <span class="doccomment">/// Converts an input batch directly to the intermediate aggregate state.
+<a href=#199 id=199 data-nosnippet>199</a>    ///
+<a href=#200 id=200 data-nosnippet>200</a>    /// This is the equivalent of treating each input row as its own group. It
+<a href=#201 id=201 data-nosnippet>201</a>    /// is invoked when the Partial phase of a multi-phase aggregation is not
+<a href=#202 id=202 data-nosnippet>202</a>    /// reducing the cardinality enough to warrant spending more effort on
+<a href=#203 id=203 data-nosnippet>203</a>    /// pre-aggregation (see `Background` section below), and switches to
+<a href=#204 id=204 data-nosnippet>204</a>    /// passing intermediate state directly on to the next aggregation phase.
+<a href=#205 id=205 data-nosnippet>205</a>    ///
+<a href=#206 id=206 data-nosnippet>206</a>    /// Examples:
+<a href=#207 id=207 data-nosnippet>207</a>    /// * `COUNT`: an array of 1s for each row in the input batch.
+<a href=#208 id=208 data-nosnippet>208</a>    /// * `SUM/MIN/MAX`: the input values themselves.
+<a href=#209 id=209 data-nosnippet>209</a>    ///
+<a href=#210 id=210 data-nosnippet>210</a>    /// # Arguments
+<a href=#211 id=211 data-nosnippet>211</a>    /// * `values`: the input arguments to the accumulator
+<a href=#212 id=212 data-nosnippet>212</a>    /// * `opt_filter`: if present, any row where `opt_filter[i]` is false should be ignored
+<a href=#213 id=213 data-nosnippet>213</a>    ///
+<a href=#214 id=214 data-nosnippet>214</a>    /// # Background
+<a href=#215 id=215 data-nosnippet>215</a>    ///
+<a href=#216 id=216 data-nosnippet>216</a>    /// In a multi-phase aggregation (see [`Accumulator::state`]), the initial
+<a href=#217 id=217 data-nosnippet>217</a>    /// Partial phase reduces the cardinality of the input data as soon as
+<a href=#218 id=218 data-nosnippet>218</a>    /// possible in the plan.
+<a href=#219 id=219 data-nosnippet>219</a>    ///
+<a href=#220 id=220 data-nosnippet>220</a>    /// This strategy is very effective for queries with a small number of
+<a href=#221 id=221 data-nosnippet>221</a>    /// groups, as most of the data is aggregated immediately and only a small
+<a href=#222 id=222 data-nosnippet>222</a>    /// amount of data must be repartitioned (see [`Accumulator::state`] for
+<a href=#223 id=223 data-nosnippet>223</a>    /// background)
+<a href=#224 id=224 data-nosnippet>224</a>    ///
+<a href=#225 id=225 data-nosnippet>225</a>    /// However, for queries with a large number of groups, the Partial phase
+<a href=#226 id=226 data-nosnippet>226</a>    /// often does not reduce the cardinality enough to warrant the memory and
+<a href=#227 id=227 data-nosnippet>227</a>    /// CPU cost of actually performing the aggregation. For such cases, the
+<a href=#228 id=228 data-nosnippet>228</a>    /// HashAggregate operator will dynamically switch to passing intermediate
+<a href=#229 id=229 data-nosnippet>229</a>    /// state directly to the next aggregation phase with minimal processing
+<a href=#230 id=230 data-nosnippet>230</a>    /// using this method.
+<a href=#231 id=231 data-nosnippet>231</a>    ///
+<a href=#232 id=232 data-nosnippet>232</a>    /// [`Accumulator::state`]: crate::accumulator::Accumulator::state
+<a href=#233 id=233 data-nosnippet>233</a>    </span><span class="kw">fn </span>convert_to_state(
+<a href=#234 id=234 data-nosnippet>234</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#235 id=235 data-nosnippet>235</a>        _values: <span class="kw-2">&amp;</span>[ArrayRef],
+<a href=#236 id=236 data-nosnippet>236</a>        _opt_filter: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>BooleanArray&gt;,
+<a href=#237 id=237 data-nosnippet>237</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;ArrayRef&gt;&gt; {
+<a href=#238 id=238 data-nosnippet>238</a>        <span class="macro">not_impl_err!</span>(<span class="string">"Input batch conversion to state not implemented"</span>)
+<a href=#239 id=239 data-nosnippet>239</a>    }
+<a href=#240 id=240 data-nosnippet>240</a>
+<a href=#241 id=241 data-nosnippet>241</a>    <span class="doccomment">/// Returns `true` if [`Self::convert_to_state`] is implemented to support
+<a href=#242 id=242 data-nosnippet>242</a>    /// intermediate aggregate state conversion.
+<a href=#243 id=243 data-nosnippet>243</a>    </span><span class="kw">fn </span>supports_convert_to_state(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#244 id=244 data-nosnippet>244</a>        <span class="bool-val">false
+<a href=#245 id=245 data-nosnippet>245</a>    </span>}
+<a href=#246 id=246 data-nosnippet>246</a>
+<a href=#247 id=247 data-nosnippet>247</a>    <span class="doccomment">/// Amount of memory used to store the state of this accumulator,
+<a href=#248 id=248 data-nosnippet>248</a>    /// in bytes.
+<a href=#249 id=249 data-nosnippet>249</a>    ///
+<a href=#250 id=250 data-nosnippet>250</a>    /// This function is called once per batch, so it should be `O(n)` to
+<a href=#251 id=251 data-nosnippet>251</a>    /// compute, not `O(num_groups)`
+<a href=#252 id=252 data-nosnippet>252</a>    </span><span class="kw">fn </span>size(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize;
+<a href=#253 id=253 data-nosnippet>253</a>}</code></pre></div></section></main></body></html>

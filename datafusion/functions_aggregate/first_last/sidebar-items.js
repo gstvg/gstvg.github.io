@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["first_value","first_value_udaf","last_value","last_value_udaf"],"struct":["FirstValue","FirstValueAccumulator","LastValue","TrivialFirstValueAccumulator","TrivialLastValueAccumulator"]};

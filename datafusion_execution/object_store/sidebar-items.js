@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_url_key"],"struct":["DefaultObjectStoreRegistry","ObjectStoreUrl"],"trait":["ObjectStoreRegistry"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_alias","to_substrait_extended_expr","to_substrait_rex"],"mod":["aggregate_function","cast","field_reference","if_then","literal","scalar_function","singular_or_list","subquery","window_function"]};

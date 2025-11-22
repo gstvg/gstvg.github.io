@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FFI_EmitTo"],"fn":["convert_to_state_fn_wrapper","evaluate_fn_wrapper","merge_batch_fn_wrapper","process_opt_filter","process_values","release_fn_wrapper","size_fn_wrapper","state_fn_wrapper","update_batch_fn_wrapper"],"struct":["FFI_GroupsAccumulator","ForeignGroupsAccumulator","GroupsAccumulatorPrivateData"]};

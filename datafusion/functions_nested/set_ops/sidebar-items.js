@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_distinct","array_distinct_udf","array_intersect","array_intersect_udf","array_union","array_union_udf"],"struct":["ArrayUnion"]};

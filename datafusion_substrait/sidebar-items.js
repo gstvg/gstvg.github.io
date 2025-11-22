@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["extensions","logical_plan","physical_plan","serializer","variation_const"]};

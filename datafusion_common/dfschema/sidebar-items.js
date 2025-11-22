@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["format_field_with_indent","format_simple_data_type","qualified_name"],"struct":["DFSchema"],"trait":["ExprSchema","SchemaExt","ToDFSchema"],"type":["DFSchemaRef"]};

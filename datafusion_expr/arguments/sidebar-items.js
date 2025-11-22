@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["reorder_named_arguments","resolve_function_arguments","validate_argument_order"]};

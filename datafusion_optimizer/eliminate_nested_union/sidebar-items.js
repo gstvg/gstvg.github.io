@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["extract_plan_from_distinct","extract_plans_from_union"],"struct":["EliminateNestedUnion"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["byte_length","character_length","spark_length"],"struct":["SparkLengthFunc"]};

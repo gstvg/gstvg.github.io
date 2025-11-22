@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_append","array_append_udf","array_concat","array_concat_udf","array_prepend","array_prepend_udf"],"struct":["ArrayAppend","ArrayConcat","ArrayPrepend"]};

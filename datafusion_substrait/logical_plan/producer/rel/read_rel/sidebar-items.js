@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_empty_relation","from_table_scan","from_values"]};

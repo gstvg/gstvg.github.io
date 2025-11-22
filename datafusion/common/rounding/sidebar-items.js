@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["alter_fp_rounding_mode","next_down","next_up"],"trait":["FloatBits"]};

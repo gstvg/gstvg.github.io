@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compile_and_cache_regex","compile_regex","functions","regexp_count","regexp_instr","regexp_like","regexp_match","regexp_replace"],"mod":["expr_fn","regexpcount","regexpinstr","regexplike","regexpmatch","regexpreplace"]};

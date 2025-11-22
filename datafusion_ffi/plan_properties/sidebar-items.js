@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FFI_Boundedness","FFI_EmissionType"],"fn":["boundedness_fn_wrapper","emission_type_fn_wrapper","output_ordering_fn_wrapper","output_partitioning_fn_wrapper","release_fn_wrapper","schema_fn_wrapper"],"struct":["FFI_PlanProperties","PlanPropertiesPrivateData"]};

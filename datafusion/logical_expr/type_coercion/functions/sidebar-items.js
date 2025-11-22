@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_coerce_from","data_types","data_types_with_scalar_udf","fields_with_aggregate_udf","fields_with_window_udf"]};

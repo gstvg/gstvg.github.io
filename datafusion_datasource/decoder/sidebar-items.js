@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DeserializerOutput"],"fn":["deserialize_stream"],"struct":["DecoderDeserializer"],"trait":["BatchDeserializer","Decoder"]};

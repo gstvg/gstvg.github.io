@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["fmt_sql","format_physical_expr_list","is_dynamic_physical_expr","is_volatile","snapshot_generation","snapshot_physical_expr","with_new_children_if_necessary"],"trait":["DynEq","DynHash","PhysicalExpr"],"type":["PhysicalExprRef"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_page_pruning_predicate","build_pruning_predicates","copy_arrow_reader_metrics","create_initial_plan","load_page_index","should_enable_page_index"],"struct":["EarlyStoppingStream","EncryptionContext","ParquetOpener"]};

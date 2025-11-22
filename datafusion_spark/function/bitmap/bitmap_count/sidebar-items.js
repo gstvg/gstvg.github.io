@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["binary_count_ones","bitmap_count_inner"],"macro":["downcast_and_count_ones","downcast_dict_and_count_ones"],"struct":["BitmapCount"]};

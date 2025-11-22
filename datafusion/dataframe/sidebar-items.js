@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["parquet"],"struct":["DataFrame","DataFrameTableProvider","DataFrameWriteOptions"]};

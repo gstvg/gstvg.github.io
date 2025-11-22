@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_schema_helper"],"struct":["CsvDecoder","CsvFormat","CsvFormatFactory","CsvSerializer","CsvSink"]};

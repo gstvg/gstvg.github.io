@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ColOpLitOrInList","Guarantee"],"fn":["find_common_columns"],"struct":["ColInList","ColOpLit","GuaranteeBuilder","LiteralGuarantee"]};

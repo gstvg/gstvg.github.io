@@ -1,0 +1,9 @@
+(function() {
+    var implementors = Object.fromEntries([["datafusion",[]],["datafusion_datasource",[["impl ExecutionPlan for <a class=\"struct\" href=\"datafusion_datasource/sink/struct.DataSinkExec.html\" title=\"struct datafusion_datasource::sink::DataSinkExec\">DataSinkExec</a>"],["impl ExecutionPlan for <a class=\"struct\" href=\"datafusion_datasource/source/struct.DataSourceExec.html\" title=\"struct datafusion_datasource::source::DataSourceExec\">DataSourceExec</a>"]]],["datafusion_ffi",[["impl <a class=\"trait\" href=\"datafusion_physical_plan/execution_plan/trait.ExecutionPlan.html\" title=\"trait datafusion_physical_plan::execution_plan::ExecutionPlan\">ExecutionPlan</a> for <a class=\"struct\" href=\"datafusion_ffi/execution_plan/struct.ForeignExecutionPlan.html\" title=\"struct datafusion_ffi::execution_plan::ForeignExecutionPlan\">ForeignExecutionPlan</a>"]]],["datafusion_physical_optimizer",[["impl <a class=\"trait\" href=\"datafusion_physical_plan/execution_plan/trait.ExecutionPlan.html\" title=\"trait datafusion_physical_plan::execution_plan::ExecutionPlan\">ExecutionPlan</a> for <a class=\"struct\" href=\"datafusion_physical_optimizer/output_requirements/struct.OutputRequirementExec.html\" title=\"struct datafusion_physical_optimizer::output_requirements::OutputRequirementExec\">OutputRequirementExec</a>"]]],["datafusion_physical_plan",[]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":57,"fragment_lengths":[17,406,404,462,32]}

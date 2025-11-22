@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Maps a `u64` hash value based on the build side [“on” values] to a list of indices with this key’s value."><title>JoinHashMapType in datafusion::physical_plan::joins::utils - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">JoinHashMapType</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Join<wbr>Hash<wbr>MapType</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#example" title="Example">Example</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.extend_zero" title="extend_zero">extend_zero</a></li><li><a href="#tymethod.get_matched_indices" title="get_matched_indices">get_matched_indices</a></li><li><a href="#tymethod.get_matched_indices_with_limit_offset" title="get_matched_indices_with_limit_offset">get_matched_indices_with_limit_offset</a></li><li><a href="#tymethod.is_empty" title="is_empty">is_empty</a></li><li><a href="#tymethod.update_from_iter" title="update_from_iter">update_from_iter</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>physical_<wbr>plan::<wbr>joins::<wbr>utils</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">datafusion</a>::<wbr><a href="../../index.html">physical_plan</a>::<wbr><a href="../index.html">joins</a>::<wbr><a href="index.html">utils</a></div><h1>Trait <span class="trait">Join<wbr>Hash<wbr>MapType</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#96">Source</a> </span></div><pre class="rust item-decl"><code>pub trait JoinHashMapType: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> {
+    // Required methods
+    fn <a href="#tymethod.extend_zero" class="fn">extend_zero</a>(&amp;mut self, len: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>);
+<span class="item-spacer"></span>    fn <a href="#tymethod.update_from_iter" class="fn">update_from_iter</a>&lt;'a&gt;(
+        &amp;mut self,
+        iter: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/iter/traits/iterator/trait.Iterator.html" title="trait core::iter::traits::iterator::Iterator">Iterator</a>&lt;Item = (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, &amp;'a <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>)&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'a&gt;,
+        deleted_offset: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    );
+<span class="item-spacer"></span>    fn <a href="#tymethod.get_matched_indices" class="fn">get_matched_indices</a>&lt;'a&gt;(
+        &amp;self,
+        iter: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/iter/traits/iterator/trait.Iterator.html" title="trait core::iter::traits::iterator::Iterator">Iterator</a>&lt;Item = (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, &amp;'a <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>)&gt; + 'a&gt;,
+        deleted_offset: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+    ) -&gt; (<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u32.html">u32</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;);
+<span class="item-spacer"></span>    fn <a href="#tymethod.get_matched_indices_with_limit_offset" class="fn">get_matched_indices_with_limit_offset</a>(
+        &amp;self,
+        hash_values: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>],
+        limit: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+        offset: (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;),
+    ) -&gt; (<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u32.html">u32</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;(<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;)&gt;);
+<span class="item-spacer"></span>    fn <a href="#tymethod.is_empty" class="fn">is_empty</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Maps a <code>u64</code> hash value based on the build side [“on” values] to a list of indices with this key’s value.</p>
+<p>By allocating a <code>HashMap</code> with capacity for <em>at least</em> the number of rows for entries at the build side,
+we make sure that we don’t have to re-hash the hashmap, which needs access to the key (the hash in this case) value.</p>
+<p>E.g. 1 -&gt; [3, 6, 8] indicates that the column values map to rows 3, 6 and 8 for hash value 1
+As the key is a hash value, we need to check possible hash collisions in the probe stage
+During this stage it might be the case that a row is contained the same hashmap value,
+but the values don’t match. Those are checked in the <code>equal_rows_arr</code> method.</p>
+<p>The indices (values) are stored in a separate chained list stored as <code>Vec&lt;u32&gt;</code> or <code>Vec&lt;u64&gt;</code>.</p>
+<p>The first value (+1) is stored in the hashmap, whereas the next value is stored in array at the position value.</p>
+<p>The chain can be followed until the value “0” has been reached, meaning the end of the list.
+Also see chapter 5.3 of <a href="https://dare.uva.nl/search?identifier=5ccbb60a-38b8-4eeb-858a-e7735dd37487">Balancing vectorized query execution with bandwidth-optimized storage</a></p>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2><div class="example-wrap"><pre class="language-text"><code>See the example below:
+
+Insert (10,1)            &lt;-- insert hash value 10 with row index 1
+map:
+----------
+| 10 | 2 |
+----------
+next:
+---------------------
+| 0 | 0 | 0 | 0 | 0 |
+---------------------
+Insert (20,2)
+map:
+----------
+| 10 | 2 |
+| 20 | 3 |
+----------
+next:
+---------------------
+| 0 | 0 | 0 | 0 | 0 |
+---------------------
+Insert (10,3)           &lt;-- collision! row index 3 has a hash value of 10 as well
+map:
+----------
+| 10 | 4 |
+| 20 | 3 |
+----------
+next:
+---------------------
+| 0 | 0 | 0 | 2 | 0 |  &lt;--- hash value 10 maps to 4,2 (which means indices values 3,1)
+---------------------
+Insert (10,4)          &lt;-- another collision! row index 4 ALSO has a hash value of 10
+map:
+---------
+| 10 | 5 |
+| 20 | 3 |
+---------
+next:
+---------------------
+| 0 | 0 | 0 | 2 | 4 | &lt;--- hash value 10 maps to 5,4,2 (which means indices values 4,3,1)
+---------------------</code></pre></div>
+<p>Here we have an option between creating a <code>JoinHashMapType</code> using <code>u32</code> or <code>u64</code> indices
+based on how many rows were being used for indices.</p>
+<p>At runtime we choose between using <code>JoinHashMapU32</code> and <code>JoinHashMapU64</code> which oth implement
+<code>JoinHashMapType</code>.</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><section id="tymethod.extend_zero" class="method"><a class="src rightside" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#97">Source</a><h4 class="code-header">fn <a href="#tymethod.extend_zero" class="fn">extend_zero</a>(&amp;mut self, len: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>)</h4></section><section id="tymethod.update_from_iter" class="method"><a class="src rightside" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#99-103">Source</a><h4 class="code-header">fn <a href="#tymethod.update_from_iter" class="fn">update_from_iter</a>&lt;'a&gt;(
+    &amp;mut self,
+    iter: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/iter/traits/iterator/trait.Iterator.html" title="trait core::iter::traits::iterator::Iterator">Iterator</a>&lt;Item = (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, &amp;'a <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>)&gt; + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'a&gt;,
+    deleted_offset: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+)</h4></section><section id="tymethod.get_matched_indices" class="method"><a class="src rightside" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#105-109">Source</a><h4 class="code-header">fn <a href="#tymethod.get_matched_indices" class="fn">get_matched_indices</a>&lt;'a&gt;(
+    &amp;self,
+    iter: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/iter/traits/iterator/trait.Iterator.html" title="trait core::iter::traits::iterator::Iterator">Iterator</a>&lt;Item = (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, &amp;'a <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>)&gt; + 'a&gt;,
+    deleted_offset: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+) -&gt; (<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u32.html">u32</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;)</h4></section><section id="tymethod.get_matched_indices_with_limit_offset" class="method"><a class="src rightside" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#111-116">Source</a><h4 class="code-header">fn <a href="#tymethod.get_matched_indices_with_limit_offset" class="fn">get_matched_indices_with_limit_offset</a>(
+    &amp;self,
+    hash_values: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>],
+    limit: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    offset: (<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;),
+) -&gt; (<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u32.html">u32</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;(<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.u64.html">u64</a>&gt;)&gt;)</h4></section><details class="toggle method-toggle" open><summary><section id="tymethod.is_empty" class="method"><a class="src rightside" href="../../../../src/datafusion_physical_plan/joins/join_hash_map.rs.html#119">Source</a><h4 class="code-header">fn <a href="#tymethod.is_empty" class="fn">is_empty</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Returns <code>true</code> if the join hash map contains no entries.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../../../../trait.impl/datafusion_physical_plan/joins/join_hash_map/trait.JoinHashMapType.js" async></script></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_checked_file_list","build_file_list","can_project","collect","compute_record_batch_statistics","spawn_buffered"]};

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Trait for adapting physical expressions to match a target schema."><title>PhysicalExprAdapter in datafusion_physical_expr_adapter::schema_rewriter - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_physical_expr_adapter" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">PhysicalExprAdapter</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_physical_expr_adapter/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_physical_expr_adapter/index.html">datafusion_<wbr>physical_<wbr>expr_<wbr>adapter</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Physical<wbr>Expr<wbr>Adapter</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#overview" title="Overview">Overview</a></li><li><a href="#custom-implementations" title="Custom Implementations">Custom Implementations</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.rewrite" title="rewrite">rewrite</a></li><li><a href="#tymethod.with_partition_values" title="with_partition_values">with_partition_values</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>expr_<wbr>adapter::<wbr>schema_<wbr>rewriter</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_physical_expr_adapter</a>::<wbr><a href="index.html">schema_rewriter</a></div><h1>Trait <span class="trait">Physical<wbr>Expr<wbr>Adapter</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_physical_expr_adapter/schema_rewriter.rs.html#126-146">Source</a> </span></div><pre class="rust item-decl"><code>pub trait PhysicalExprAdapter:
+    <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a> {
+    // Required methods
+    fn <a href="#tymethod.rewrite" class="fn">rewrite</a>(
+        &amp;self,
+        expr: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../../datafusion_physical_expr_common/physical_expr/trait.PhysicalExpr.html" title="trait datafusion_physical_expr_common::physical_expr::PhysicalExpr">PhysicalExpr</a>&gt;,
+    ) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../../datafusion_physical_expr_common/physical_expr/trait.PhysicalExpr.html" title="trait datafusion_physical_expr_common::physical_expr::PhysicalExpr">PhysicalExpr</a>&gt;&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.with_partition_values" class="fn">with_partition_values</a>(
+        &amp;self,
+        partition_values: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;(FieldRef, <a class="enum" href="../../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue">ScalarValue</a>)&gt;,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="trait.PhysicalExprAdapter.html" title="trait datafusion_physical_expr_adapter::schema_rewriter::PhysicalExprAdapter">PhysicalExprAdapter</a>&gt;;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Trait for adapting physical expressions to match a target schema.</p>
+<p>This is used in file scans to rewrite expressions so that they can be evaluated
+against the physical schema of the file being scanned. It allows for handling
+differences between logical and physical schemas, such as type mismatches or missing columns.</p>
+<h3 id="overview"><a class="doc-anchor" href="#overview">§</a>Overview</h3>
+<p>The <code>PhysicalExprAdapter</code> allows rewriting physical expressions to match different schemas, including:</p>
+<ul>
+<li>
+<p><strong>Type casting</strong>: When logical and physical schemas have different types, expressions are
+automatically wrapped with cast operations. For example, <code>lit(ScalarValue::Int32(123)) = int64_column</code>
+gets rewritten to <code>lit(ScalarValue::Int32(123)) = cast(int64_column, 'Int32')</code>.
+Note that this does not attempt to simplify such expressions - that is done by shared simplifiers.</p>
+</li>
+<li>
+<p><strong>Missing columns</strong>: When a column exists in the logical schema but not in the physical schema,
+references to it are replaced with null literals.</p>
+</li>
+<li>
+<p><strong>Struct field access</strong>: Expressions like <code>struct_column.field_that_is_missing_in_schema</code> are
+rewritten to <code>null</code> when the field doesn’t exist in the physical schema.</p>
+</li>
+<li>
+<p><strong>Partition columns</strong>: Partition column references can be replaced with their literal values
+when scanning specific partitions.</p>
+</li>
+</ul>
+<h3 id="custom-implementations"><a class="doc-anchor" href="#custom-implementations">§</a>Custom Implementations</h3>
+<p>You can create a custom implementation of this trait to handle specific rewriting logic.
+For example, to fill in missing columns with default values instead of nulls:</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>datafusion_physical_expr_adapter::{PhysicalExprAdapter, PhysicalExprAdapterFactory};
+<span class="kw">use </span>arrow::datatypes::{Schema, Field, DataType, FieldRef, SchemaRef};
+<span class="kw">use </span>datafusion_physical_expr_common::physical_expr::PhysicalExpr;
+<span class="kw">use </span>datafusion_common::{<span class="prelude-ty">Result</span>, ScalarValue, tree_node::{Transformed, TransformedResult, TreeNode}};
+<span class="kw">use </span>datafusion_physical_expr::expressions::{<span class="self">self</span>, Column};
+<span class="kw">use </span>std::sync::Arc;
+
+<span class="attr">#[derive(Debug)]
+</span><span class="kw">pub struct </span>CustomPhysicalExprAdapter {
+    logical_file_schema: SchemaRef,
+    physical_file_schema: SchemaRef,
+}
+
+<span class="kw">impl </span>PhysicalExprAdapter <span class="kw">for </span>CustomPhysicalExprAdapter {
+    <span class="kw">fn </span>rewrite(<span class="kw-2">&amp;</span><span class="self">self</span>, expr: Arc&lt;<span class="kw">dyn </span>PhysicalExpr&gt;) -&gt; <span class="prelude-ty">Result</span>&lt;Arc&lt;<span class="kw">dyn </span>PhysicalExpr&gt;&gt; {
+        expr.transform(|expr| {
+            <span class="kw">if let </span><span class="prelude-val">Some</span>(column) = expr.as_any().downcast_ref::&lt;Column&gt;() {
+                <span class="comment">// Check if the column exists in the physical schema
+                </span><span class="kw">if </span><span class="self">self</span>.physical_file_schema.index_of(column.name()).is_err() {
+                    <span class="comment">// If the column is missing, fill it with a default value instead of null
+                    // The default value could be stored in the table schema's column metadata for example.
+                    </span><span class="kw">let </span>default_value = ScalarValue::Int32(<span class="prelude-val">Some</span>(<span class="number">0</span>));
+                    <span class="kw">return </span><span class="prelude-val">Ok</span>(Transformed::yes(expressions::lit(default_value)));
+                }
+            }
+            <span class="comment">// If the column exists, return it as is
+            </span><span class="prelude-val">Ok</span>(Transformed::no(expr))
+        }).data()
+    }
+
+    <span class="kw">fn </span>with_partition_values(
+        <span class="kw-2">&amp;</span><span class="self">self</span>,
+        partition_values: Vec&lt;(FieldRef, ScalarValue)&gt;,
+    ) -&gt; Arc&lt;<span class="kw">dyn </span>PhysicalExprAdapter&gt; {
+        <span class="comment">// For simplicity, this example ignores partition values
+        </span>Arc::new(CustomPhysicalExprAdapter {
+            logical_file_schema: <span class="self">self</span>.logical_file_schema.clone(),
+            physical_file_schema: <span class="self">self</span>.physical_file_schema.clone(),
+        })
+    }
+}
+
+<span class="attr">#[derive(Debug)]
+</span><span class="kw">pub struct </span>CustomPhysicalExprAdapterFactory;
+
+<span class="kw">impl </span>PhysicalExprAdapterFactory <span class="kw">for </span>CustomPhysicalExprAdapterFactory {
+    <span class="kw">fn </span>create(
+        <span class="kw-2">&amp;</span><span class="self">self</span>,
+        logical_file_schema: SchemaRef,
+        physical_file_schema: SchemaRef,
+    ) -&gt; Arc&lt;<span class="kw">dyn </span>PhysicalExprAdapter&gt; {
+        Arc::new(CustomPhysicalExprAdapter {
+            logical_file_schema,
+            physical_file_schema,
+        })
+    }
+}</code></pre></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.rewrite" class="method"><a class="src rightside" href="../../src/datafusion_physical_expr_adapter/schema_rewriter.rs.html#140">Source</a><h4 class="code-header">fn <a href="#tymethod.rewrite" class="fn">rewrite</a>(&amp;self, expr: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../../datafusion_physical_expr_common/physical_expr/trait.PhysicalExpr.html" title="trait datafusion_physical_expr_common::physical_expr::PhysicalExpr">PhysicalExpr</a>&gt;) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="../../datafusion_physical_expr_common/physical_expr/trait.PhysicalExpr.html" title="trait datafusion_physical_expr_common::physical_expr::PhysicalExpr">PhysicalExpr</a>&gt;&gt;</h4></section></summary><div class="docblock"><p>Rewrite a physical expression to match the target schema.</p>
+<p>This method should return a transformed expression that matches the target schema.</p>
+<p>Arguments:</p>
+<ul>
+<li><code>expr</code>: The physical expression to rewrite.</li>
+<li><code>logical_file_schema</code>: The logical schema of the table being queried, excluding any partition columns.</li>
+<li><code>physical_file_schema</code>: The physical schema of the file being scanned.</li>
+<li><code>partition_values</code>: Optional partition values to use for rewriting partition column references.
+These are handled as if they were columns appended onto the logical file schema.</li>
+</ul>
+<p>Returns:</p>
+<ul>
+<li><code>Arc&lt;dyn PhysicalExpr&gt;</code>: The rewritten physical expression that can be evaluated against the physical schema.</li>
+</ul>
+</div></details><section id="tymethod.with_partition_values" class="method"><a class="src rightside" href="../../src/datafusion_physical_expr_adapter/schema_rewriter.rs.html#142-145">Source</a><h4 class="code-header">fn <a href="#tymethod.with_partition_values" class="fn">with_partition_values</a>(
+    &amp;self,
+    partition_values: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;(FieldRef, <a class="enum" href="../../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue">ScalarValue</a>)&gt;,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="trait.PhysicalExprAdapter.html" title="trait datafusion_physical_expr_adapter::schema_rewriter::PhysicalExprAdapter">PhysicalExprAdapter</a>&gt;</h4></section></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-PhysicalExprAdapter-for-DefaultPhysicalExprAdapter" class="impl"><a class="src rightside" href="../../src/datafusion_physical_expr_adapter/schema_rewriter.rs.html#215-237">Source</a><a href="#impl-PhysicalExprAdapter-for-DefaultPhysicalExprAdapter" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.PhysicalExprAdapter.html" title="trait datafusion_physical_expr_adapter::schema_rewriter::PhysicalExprAdapter">PhysicalExprAdapter</a> for <a class="struct" href="struct.DefaultPhysicalExprAdapter.html" title="struct datafusion_physical_expr_adapter::schema_rewriter::DefaultPhysicalExprAdapter">DefaultPhysicalExprAdapter</a></h3></section></div><script src="../../trait.impl/datafusion_physical_expr_adapter/schema_rewriter/trait.PhysicalExprAdapter.js" async></script></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["argmin","evaluate_partition_by_column_values","get_aggregate_result_out_column","get_last_row_batch"],"struct":["BoundedWindowAggExec","BoundedWindowAggStream","LinearSearch","SortedSearch"],"trait":["PartitionSearcher"]};

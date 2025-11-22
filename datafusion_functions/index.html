@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Function packages for DataFusion."><title>datafusion_functions - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_functions" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc mod crate"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate datafusion_functions</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_functions/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_functions/index.html">datafusion_<wbr>functions</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#available-packages" title="Available Packages">Available Packages</a></li><li><a href="#using-a-package" title="Using A Package">Using A Package</a></li><li><a href="#implementing-a-new-package" title="Implementing A New Package">Implementing A New Package</a></li></ul><h3><a href="#modules">Crate Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#macros" title="Macros">Macros</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><h1>Crate <span>datafusion_<wbr>functions</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_functions/lib.rs.html#18-225">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Function packages for <a href="https://crates.io/crates/datafusion">DataFusion</a>.</p>
+<p>This crate contains a collection of various function packages for DataFusion,
+implemented using the extension API. Users may wish to control which functions
+are available to control the binary size of their application as well as
+use dialect specific implementations of functions (e.g. Spark vs Postgres)</p>
+<p>Each package is implemented as a separate
+module, activated by a feature flag.</p>
+<h2 id="available-packages"><a class="doc-anchor" href="#available-packages">§</a>Available Packages</h2>
+<p>See the list of <a href="#modules">modules</a> in this crate for available packages.</p>
+<h2 id="using-a-package"><a class="doc-anchor" href="#using-a-package">§</a>Using A Package</h2>
+<p>You can register all functions in all packages using the <a href="fn.register_all.html" title="fn datafusion_functions::register_all"><code>register_all</code></a> function.</p>
+<p>To access and use only the functions in a certain package, use the
+<code>functions()</code> method in each module.</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// get the encoding functions
+</span><span class="kw">use </span>datafusion_functions::encoding;
+<span class="kw">for </span>udf <span class="kw">in </span>encoding::functions() {
+  registry.register_udf(udf)<span class="question-mark">?</span>;
+}</code></pre></div>
+<p>Each package also exports an <code>expr_fn</code> submodule to help create <a href="../datafusion_expr/expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr"><code>Expr</code></a>s that invoke
+functions using a fluent style. For example:</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// create an Expr that will invoke the encode function
+</span><span class="kw">use </span>datafusion_expr::{col, lit};
+<span class="kw">use </span>datafusion_functions::expr_fn;
+<span class="comment">// Equivalent to "encode(my_data, 'hex')" in SQL:
+</span><span class="kw">let </span>expr = expr_fn::encode(col(<span class="string">"my_data"</span>), lit(<span class="string">"hex"</span>));</code></pre></div><h2 id="implementing-a-new-package"><a class="doc-anchor" href="#implementing-a-new-package">§</a>Implementing A New Package</h2>
+<p>To add a new package to this crate, you should follow the model of existing
+packages. The high level steps are:</p>
+<ol>
+<li>
+<p>Create a new module with the appropriate <a href="../datafusion_expr/udf/struct.ScalarUDF.html" title="struct datafusion_expr::udf::ScalarUDF"><code>ScalarUDF</code></a> implementations.</p>
+</li>
+<li>
+<p>Use the macros in <a href="macros/index.html" title="mod datafusion_functions::macros"><code>macros</code></a> to create standard entry points.</p>
+</li>
+<li>
+<p>Add a new feature to <code>Cargo.toml</code>, with any optional dependencies</p>
+</li>
+<li>
+<p>Use the <code>make_package!</code> macro to expose the module when the
+feature is enabled.</p>
+</li>
+</ol>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="core/index.html" title="mod datafusion_functions::core">core</a></dt><dd>Core datafusion expressions
+These are always available and not controlled by a feature flag
+“core” DataFusion functions</dd><dt><a class="mod" href="crypto/index.html" title="mod datafusion_functions::crypto">crypto</a></dt><dd>“crypto” DataFusion functions</dd><dt><a class="mod" href="datetime/index.html" title="mod datafusion_functions::datetime">datetime</a></dt><dd>Date and time expressions.
+Contains functions such as to_timestamp
+Enabled via feature flag <code>datetime_expressions</code>
+date &amp; time DataFusion functions</dd><dt><a class="mod" href="encoding/index.html" title="mod datafusion_functions::encoding">encoding</a></dt><dd>Encoding expressions.
+Contains Hex and binary <code>encode</code> and <code>decode</code> functions.
+Enabled via feature flag <code>encoding_expressions</code></dd><dt><a class="mod" href="expr_fn/index.html" title="mod datafusion_functions::expr_fn">expr_fn</a></dt><dd>Fluent-style API for creating <code>Expr</code>s</dd><dt><a class="mod" href="macros/index.html" title="mod datafusion_functions::macros">macros</a></dt><dt><a class="mod" href="math/index.html" title="mod datafusion_functions::math">math</a></dt><dd>Mathematical functions.
+Enabled via feature flag <code>math_expressions</code>
+“math” DataFusion functions</dd><dt><a class="mod" href="planner/index.html" title="mod datafusion_functions::planner">planner</a></dt><dd>SQL planning extensions like <a href="planner/struct.UserDefinedFunctionPlanner.html" title="struct datafusion_functions::planner::UserDefinedFunctionPlanner"><code>UserDefinedFunctionPlanner</code></a></dd><dt><a class="mod" href="regex/index.html" title="mod datafusion_functions::regex">regex</a></dt><dd>Regular expression functions.
+Enabled via feature flag <code>regex_expressions</code>
+“regex” DataFusion functions</dd><dt><a class="mod" href="string/index.html" title="mod datafusion_functions::string">string</a></dt><dd>“string” DataFusion functions</dd><dt><a class="mod" href="strings/index.html" title="mod datafusion_functions::strings">strings</a></dt><dt><a class="mod" href="unicode/index.html" title="mod datafusion_functions::unicode">unicode</a></dt><dd>“unicode” DataFusion functions</dd><dt><a class="mod" href="utils/index.html" title="mod datafusion_functions::utils">utils</a></dt></dl><h2 id="macros" class="section-header">Macros<a href="#macros" class="anchor">§</a></h2><dl class="item-table"><dt><a class="macro" href="macro.downcast_arg.html" title="macro datafusion_functions::downcast_arg">downcast_<wbr>arg</a></dt><dd>Downcast an argument to a specific array type, returning an internal error
+if the cast fails</dd><dt><a class="macro" href="macro.downcast_named_arg.html" title="macro datafusion_functions::downcast_named_arg">downcast_<wbr>named_<wbr>arg</a></dt><dd>Downcast a named argument to a specific array type, returning an internal error
+if the cast fails</dd><dt><a class="macro" href="macro.export_functions.html" title="macro datafusion_functions::export_functions">export_<wbr>functions</a></dt><dd>macro that exports a list of function names as:</dd><dt><a class="macro" href="macro.make_udf_function.html" title="macro datafusion_functions::make_udf_function">make_<wbr>udf_<wbr>function</a></dt><dd>Creates a singleton <code>ScalarUDF</code> of the <code>$UDF</code> function and a function
+named <code>$NAME</code> which returns that singleton.</dd><dt><a class="macro" href="macro.make_udf_function_with_config.html" title="macro datafusion_functions::make_udf_function_with_config">make_<wbr>udf_<wbr>function_<wbr>with_<wbr>config</a></dt><dd>Creates a singleton <code>ScalarUDF</code> of the <code>$UDF</code> function and a function
+named <code>$NAME</code> which returns that singleton. The function takes a
+configuration argument of type <code>$CONFIG_TYPE</code> to create the UDF.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.all_default_functions.html" title="fn datafusion_functions::all_default_functions">all_<wbr>default_<wbr>functions</a></dt><dd>Return all default functions</dd><dt><a class="fn" href="fn.register_all.html" title="fn datafusion_functions::register_all">register_<wbr>all</a></dt><dd>Registers all enabled packages with a <a href="../datafusion_expr/registry/trait.FunctionRegistry.html" title="trait datafusion_expr::registry::FunctionRegistry"><code>FunctionRegistry</code></a></dd></dl></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","config_options_fn_wrapper","release_fn_wrapper"],"struct":["FFI_SessionConfig","ForeignSessionConfig","SessionConfigPrivateData"]};

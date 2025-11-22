@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FIXED_SIZE_LIST_WILDCARD","TIMEZONE_WILDCARD"],"enum":["Arity","ArrayFunctionArgument","ArrayFunctionSignature","Coercion","TypeSignature","TypeSignatureClass","Volatility"],"struct":["ImplicitCoercion","Signature"]};

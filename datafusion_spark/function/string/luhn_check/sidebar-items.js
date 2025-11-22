@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["luhn_check_impl"],"struct":["SparkLuhnCheck"]};

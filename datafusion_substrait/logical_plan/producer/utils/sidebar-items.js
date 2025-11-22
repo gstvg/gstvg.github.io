@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["flatten_names","substrait_sort_field","to_substrait_precision"]};

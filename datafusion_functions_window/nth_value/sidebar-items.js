@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NthValueKind"],"fn":["first_value","first_value_udwf","get_first_value_doc","get_last_value_doc","get_nth_value_doc","last_value","last_value_udwf","nth_value","nth_value_udwf"],"static":["FIRST_VALUE_DOCUMENTATION","LAST_VALUE_DOCUMENTATION","NTH_VALUE_DOCUMENTATION"],"struct":["NthValue","NthValueEvaluator","NthValueState"]};

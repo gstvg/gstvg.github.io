@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["nth_value","nth_value_udaf"],"struct":["NthValueAccumulator","NthValueAgg","TrivialNthValueAccumulator"]};

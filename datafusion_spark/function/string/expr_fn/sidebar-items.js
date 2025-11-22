@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["ascii","char","concat","elt","format_string","ilike","length","like","luhn_check"]};

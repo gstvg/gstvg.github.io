@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["capacity_to_view_block_size"],"struct":["MinMaxBytesAccumulator","MinMaxBytesState"]};

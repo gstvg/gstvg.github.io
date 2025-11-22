@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_example_udf","register_async_abs_udf","register_metadata_tables","register_partition_table","register_table_with_many_types","register_table_with_map","register_temp_table","register_union_table","table_with_many_types"],"struct":["TestContext"]};

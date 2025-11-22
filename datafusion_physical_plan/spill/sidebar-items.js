@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SPILL_BATCH_MEMORY_MARGIN"],"enum":["SpillReaderStreamState"],"fn":["count_array_data_memory_size","get_max_alignment_for_schema","get_record_batch_memory_size","spill_record_batch_by_size"],"mod":["in_progress_spill_file","spill_manager"],"struct":["IPCStreamWriter","SpillReaderStream"],"type":["NextRecordBatchResult"]};

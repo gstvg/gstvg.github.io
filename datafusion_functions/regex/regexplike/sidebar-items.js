@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["derive_operator","handle_regexp_like","regexp_like"],"struct":["RegexpLikeFunc"]};

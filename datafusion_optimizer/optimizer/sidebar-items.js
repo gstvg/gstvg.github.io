@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ApplyOrder"],"fn":["assert_valid_optimization"],"struct":["Optimizer","OptimizerContext","Rewriter"],"trait":["OptimizerConfig","OptimizerRule"]};

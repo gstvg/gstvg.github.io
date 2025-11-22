@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["calc_inline_constraints_from_columns","get_schema_name","ident_to_string","object_name_to_string"]};

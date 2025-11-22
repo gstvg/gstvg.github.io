@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_bucket_name","get_cos_object_store_builder","get_gcs_object_store_builder","get_object_store","get_object_store_builder","get_oss_object_store_builder","get_s3_object_store_builder"],"mod":["instrumented"],"struct":["AwsOptions","CredentialsFromConfig","GcpOptions","S3CredentialProvider"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["WindowShiftKind"],"fn":["lag","lag_udwf","lead","lead_udwf"],"struct":["WindowShift"]};

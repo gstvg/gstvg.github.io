@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["add_new_ordering_expr_with_partition_by"],"struct":["StandardWindowExpr"]};

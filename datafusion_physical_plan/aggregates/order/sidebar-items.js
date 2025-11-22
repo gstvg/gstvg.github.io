@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["GroupOrdering"],"mod":["full","partial"],"struct":["GroupOrderingFull","GroupOrderingPartial"]};

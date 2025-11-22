@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["project_ordering","project_orderings","update_expr"],"struct":["ProjectionExpr","ProjectionExprs","ProjectionMapping","ProjectionTargets"]};

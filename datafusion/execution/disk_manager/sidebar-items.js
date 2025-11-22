@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DiskManagerConfig","DiskManagerMode"],"struct":["DiskManager","DiskManagerBuilder","RefCountedTempFile"]};

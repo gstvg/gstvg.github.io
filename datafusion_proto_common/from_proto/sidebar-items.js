@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Error"],"fn":["csv_writer_options_from_proto","parse_i32_to_interval_unit","parse_i32_to_time_unit","parse_proto_fields_to_fields","vec_to_array"],"trait":["FromOptionalField"]};

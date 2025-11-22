@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["NONE_VALUE"],"enum":["EvalMethod","ResultState"],"fn":["case","create_filter","filter_array","filter_record_batch","is_cheap_and_infallible","merge","merge_n","multiple_arrays"],"struct":["CaseBody","CaseExpr","PartialResultIndex","ProjectedCaseBody","ResultBuilder"],"type":["WhenThen"]};

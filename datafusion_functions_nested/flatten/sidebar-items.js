@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cast_fsl_to_list","flatten","flatten_inner","flatten_udf","get_large_offsets_for_flatten","get_offsets_for_flatten"],"struct":["Flatten"]};

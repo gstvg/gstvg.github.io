@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["form_identifier","generate_schema_search_terms","search_dfschema"]};

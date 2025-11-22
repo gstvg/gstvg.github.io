@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["assign_initial_requirements","pushdown_sorts"],"struct":["ParentRequirements"],"type":["SortPushDown"]};

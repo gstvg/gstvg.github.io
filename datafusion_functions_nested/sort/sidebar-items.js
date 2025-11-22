@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_sort","array_sort_generic","array_sort_inner","array_sort_udf","order_desc","order_nulls_first"],"struct":["ArraySort"]};

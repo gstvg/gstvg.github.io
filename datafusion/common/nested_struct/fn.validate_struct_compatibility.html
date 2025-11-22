@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Validates compatibility between source and target struct fields for casting operations."><title>validate_struct_compatibility in datafusion::common::nested_struct - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">validate_struct_compatibility</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">validate_<wbr>struct_<wbr>compatibility</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#compatibility-rules" title="Compatibility Rules">Compatibility Rules</a></li><li><a href="#arguments" title="Arguments">Arguments</a></li><li><a href="#returns" title="Returns">Returns</a></li><li><a href="#examples" title="Examples">Examples</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>common::<wbr>nested_<wbr>struct</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion</a>::<wbr><a href="../index.html">common</a>::<wbr><a href="index.html">nested_struct</a></div><h1>Function <span class="fn">validate_<wbr>struct_<wbr>compatibility</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_common/nested_struct.rs.html#203-206">Source</a> </span></div><pre class="rust item-decl"><code>pub fn validate_struct_compatibility(
+    source_fields: &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;<a class="struct" href="../arrow/datatypes/struct.Field.html" title="struct datafusion::common::arrow::datatypes::Field">Field</a>&gt;],
+    target_fields: &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;<a class="struct" href="../arrow/datatypes/struct.Field.html" title="struct datafusion::common::arrow::datatypes::Field">Field</a>&gt;],
+) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>, <a class="enum" href="../../error/enum.DataFusionError.html" title="enum datafusion::error::DataFusionError">DataFusionError</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Validates compatibility between source and target struct fields for casting operations.</p>
+<p>This function implements comprehensive struct compatibility checking by examining:</p>
+<ul>
+<li>Field name matching between source and target structs</li>
+<li>Type castability for each matching field (including recursive struct validation)</li>
+<li>Proper handling of missing fields (target fields not in source are allowed - filled with nulls)</li>
+<li>Proper handling of extra fields (source fields not in target are allowed - ignored)</li>
+</ul>
+<h2 id="compatibility-rules"><a class="doc-anchor" href="#compatibility-rules">§</a>Compatibility Rules</h2>
+<ul>
+<li><strong>Field Matching</strong>: Fields are matched by name (case-sensitive)</li>
+<li><strong>Missing Target Fields</strong>: Allowed - will be filled with null values during casting</li>
+<li><strong>Extra Source Fields</strong>: Allowed - will be ignored during casting</li>
+<li><strong>Type Compatibility</strong>: Each matching field must be castable using Arrow’s type system</li>
+<li><strong>Nested Structs</strong>: Recursively validates nested struct compatibility</li>
+</ul>
+<h2 id="arguments"><a class="doc-anchor" href="#arguments">§</a>Arguments</h2>
+<ul>
+<li><code>source_fields</code> - Fields from the source struct type</li>
+<li><code>target_fields</code> - Fields from the target struct type</li>
+</ul>
+<h2 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h2>
+<ul>
+<li><code>Ok(())</code> if the structs are compatible for casting</li>
+<li><code>Err(DataFusionError)</code> with detailed error message if incompatible</li>
+</ul>
+<h2 id="examples"><a class="doc-anchor" href="#examples">§</a>Examples</h2><div class="example-wrap"><pre class="language-text"><code>// Compatible: source has extra field, target has missing field
+// Source: {a: i32, b: string, c: f64}
+// Target: {a: i64, d: bool}
+// Result: Ok(()) - &#39;a&#39; can cast i32-&gt;i64, &#39;b&#39;,&#39;c&#39; ignored, &#39;d&#39; filled with nulls
+
+// Incompatible: matching field has incompatible types
+// Source: {a: string}
+// Target: {a: binary}
+// Result: Err(...) - string cannot cast to binary</code></pre></div></div></details></section></div></main></body></html>

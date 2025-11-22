@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["gen_series","gen_series_udf","range","range_udf"],"struct":["Range"]};

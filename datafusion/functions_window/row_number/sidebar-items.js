@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["row_number","row_number_udwf"],"struct":["RowNumber"]};

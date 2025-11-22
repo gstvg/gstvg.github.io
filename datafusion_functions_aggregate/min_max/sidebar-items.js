@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_min_max_result_type","max","max_udaf","min","min_udaf"],"macro":["primitive_max_accumulator","primitive_min_accumulator"],"mod":["min_max_bytes","min_max_struct"],"struct":["Max","MaxAccumulator","Min","MinAccumulator","MovingMax","MovingMin","SlidingMaxAccumulator","SlidingMinAccumulator"],"trait":["FromColumnStatistics"]};

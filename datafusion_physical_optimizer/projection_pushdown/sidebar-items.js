@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_volatile_expression_tree","minimize_join_filter","try_push_down_join_filter","try_push_down_projection"],"struct":["JoinFilterRewriter","ProjectionPushdown"]};

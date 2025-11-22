@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["boolean","bytes","bytes_view","primitive"]};

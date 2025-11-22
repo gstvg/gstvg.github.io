@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["TreeNodeRecursion"],"macro":["handle_transform_recursion"],"struct":["Transformed"],"trait":["ConcreteTreeNode","DynTreeNode","TransformedResult","TreeNode","TreeNodeContainer","TreeNodeIterator","TreeNodeRefContainer","TreeNodeRewriter","TreeNodeVisitor"]};

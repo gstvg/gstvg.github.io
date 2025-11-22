@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_except","array_except_inner","array_except_udf"],"struct":["ArrayExcept"]};

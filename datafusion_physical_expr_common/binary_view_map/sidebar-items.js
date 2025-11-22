@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INITIAL_MAP_CAPACITY"],"struct":["ArrowBytesViewMap","ArrowBytesViewSet","Entry"]};

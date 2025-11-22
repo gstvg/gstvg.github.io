@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["split_eq_and_noneq_join_predicate","split_is_not_distinct_from_and_other_join_predicate","split_op_and_other_join_predicates"],"struct":["ExtractEquijoinPredicate"],"type":["EquijoinPredicate"]};

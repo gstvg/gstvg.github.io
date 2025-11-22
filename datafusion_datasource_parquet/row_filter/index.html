@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Utilities to push down of DataFusion filter predicates (any DataFusion `PhysicalExpr` that evaluates to a `BooleanArray`) to the parquet decoder level in `arrow-rs`."><title>datafusion_datasource_parquet::row_filter - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_datasource_parquet" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module row_filter</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../datafusion_datasource_parquet/index.html">datafusion_<wbr>datasource_<wbr>parquet</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module row_<wbr>filter</a></h2><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate datafusion_<wbr>datasource_<wbr>parquet</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_datasource_parquet</a></div><h1>Module <span>row_<wbr>filter</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_datasource_parquet/row_filter.rs.html#18-719">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Utilities to push down of DataFusion filter predicates (any DataFusion
+<code>PhysicalExpr</code> that evaluates to a [<code>BooleanArray</code>]) to the parquet decoder
+level in <code>arrow-rs</code>.</p>
+<p>DataFusion will use a <code>ParquetRecordBatchStream</code> to read data from parquet
+into [<code>RecordBatch</code>]es.</p>
+<p>The <code>ParquetRecordBatchStream</code> takes an optional <code>RowFilter</code> which is itself
+a Vec of <code>Box&lt;dyn ArrowPredicate&gt;</code>. During decoding, the predicates are
+evaluated in order, to generate a mask which is used to avoid decoding rows
+in projected columns which do not pass the filter which can significantly
+reduce the amount of compute required for decoding and thus improve query
+performance.</p>
+<p>Since the predicates are applied serially in the order defined in the
+<code>RowFilter</code>, the optimal ordering depends on the exact filters. The best
+filters to execute first have two properties:</p>
+<ol>
+<li>
+<p>They are relatively inexpensive to evaluate (e.g. they read
+column chunks which are relatively small)</p>
+</li>
+<li>
+<p>They filter many (contiguous) rows, reducing the amount of decoding
+required for subsequent filters and projected columns</p>
+</li>
+</ol>
+<p>If requested, this code will reorder the filters based on heuristics try and
+reduce the evaluation cost.</p>
+<p>The basic algorithm for constructing the <code>RowFilter</code> is as follows</p>
+<ol>
+<li>Break conjunctions into separate predicates. An expression
+like <code>a = 1 AND (b = 2 AND c = 3)</code> would be
+separated into the expressions <code>a = 1</code>, <code>b = 2</code>, and <code>c = 3</code>.</li>
+<li>Determine whether each predicate can be evaluated as an <code>ArrowPredicate</code>.</li>
+<li>Determine, for each predicate, the total compressed size of all
+columns required to evaluate the predicate.</li>
+<li>Determine, for each predicate, whether all columns required to
+evaluate the expression are sorted.</li>
+<li>Re-order the predicate by total size (from step 3).</li>
+<li>Partition the predicates according to whether they are sorted (from step 4)</li>
+<li>“Compile” each predicate <code>Expr</code> to a <code>DatafusionArrowPredicate</code>.</li>
+<li>Build the <code>RowFilter</code> with the sorted predicates followed by
+the unsorted predicates. Within each partition, predicates are
+still be sorted by size.</li>
+</ol>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.DatafusionArrowPredicate.html" title="struct datafusion_datasource_parquet::row_filter::DatafusionArrowPredicate">Datafusion<wbr>Arrow<wbr>Predicate</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>A “compiled” predicate passed to <code>ParquetRecordBatchStream</code> to perform
+row-level filtering during parquet decoding.</dd><dt><a class="struct" href="struct.FilterCandidate.html" title="struct datafusion_datasource_parquet::row_filter::FilterCandidate">Filter<wbr>Candidate</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>A candidate expression for creating a <code>RowFilter</code>.</dd><dt><a class="struct" href="struct.FilterCandidateBuilder.html" title="struct datafusion_datasource_parquet::row_filter::FilterCandidateBuilder">Filter<wbr>Candidate<wbr>Builder</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Helper to build a <code>FilterCandidate</code>.</dd><dt><a class="struct" href="struct.PushdownChecker.html" title="struct datafusion_datasource_parquet::row_filter::PushdownChecker">Pushdown<wbr>Checker</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.build_row_filter.html" title="fn datafusion_datasource_parquet::row_filter::build_row_filter">build_<wbr>row_<wbr>filter</a></dt><dd>Build a [<code>RowFilter</code>] from the given predicate <code>Expr</code> if possible</dd><dt><a class="fn" href="fn.can_expr_be_pushed_down_with_schemas.html" title="fn datafusion_datasource_parquet::row_filter::can_expr_be_pushed_down_with_schemas">can_<wbr>expr_<wbr>be_<wbr>pushed_<wbr>down_<wbr>with_<wbr>schemas</a></dt><dd>Recurses through expr as a tree, finds all <code>column</code>s, and checks if any of them would prevent
+this expression from being predicate pushed down. If any of them would, this returns false.
+Otherwise, true.
+Note that the schema passed in here is <em>not</em> the physical file schema (as it is not available at that point in time);
+it is the schema of the table that this expression is being evaluated against minus any projected columns and partition columns.</dd><dt><a class="fn" href="fn.columns_sorted.html" title="fn datafusion_datasource_parquet::row_filter::columns_sorted">columns_<wbr>sorted</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>For a given set of <code>Column</code>s required for predicate <code>Expr</code> determine whether
+all columns are sorted.</dd><dt><a class="fn" href="fn.pushdown_columns.html" title="fn datafusion_datasource_parquet::row_filter::pushdown_columns">pushdown_<wbr>columns</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="fn" href="fn.size_of_columns.html" title="fn datafusion_datasource_parquet::row_filter::size_of_columns">size_<wbr>of_<wbr>columns</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Calculate the total compressed size of all <code>Column</code>’s required for
+predicate <code>Expr</code>.</dd></dl></section></div></main></body></html>

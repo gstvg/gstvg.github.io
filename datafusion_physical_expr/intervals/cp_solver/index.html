@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Constraint propagator/solver for custom `PhysicalExpr` graphs."><title>datafusion_physical_expr::intervals::cp_solver - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion_physical_expr" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc mod"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module cp_solver</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion_physical_expr/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion_physical_expr/index.html">datafusion_<wbr>physical_<wbr>expr</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module cp_<wbr>solver</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#example" title="Example">Example</a></li><li><a href="#references" title="References">References</a></li><li><a href="#illustration" title="Illustration">Illustration</a><ul><li><a href="#computing-bounds-for-an-expression-using-interval-arithmetic" title="Computing bounds for an expression using interval arithmetic">Computing bounds for an expression using interval arithmetic</a></li><li><a href="#top-down-constraint-propagation-using-inverse-semantics" title="Top-down constraint propagation using inverse semantics">Top-down constraint propagation using inverse semantics</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In datafusion_<wbr>physical_<wbr>expr::<wbr>intervals</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion_physical_expr</a>::<wbr><a href="../index.html">intervals</a></div><h1>Module <span>cp_<wbr>solver</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_physical_expr/intervals/cp_solver.rs.html#18-1733">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Constraint propagator/solver for custom <a href="../../trait.PhysicalExpr.html" title="trait datafusion_physical_expr::PhysicalExpr"><code>PhysicalExpr</code></a> graphs.</p>
+<p>The constraint propagator/solver in DataFusion uses interval arithmetic to
+perform mathematical operations on intervals, which represent a range of
+possible values rather than a single point value. This allows for the
+propagation of ranges through mathematical operations, and can be used to
+compute bounds for a complicated expression. The key idea is that by
+breaking down a complicated expression into simpler terms, and then
+combining the bounds for those simpler terms, one can obtain bounds for the
+overall expression.</p>
+<p>This way of using interval arithmetic to compute bounds for a complex
+expression by combining the bounds for the constituent terms within the
+original expression allows us to reason about the range of possible values
+of the expression. This information later can be used in range pruning of
+the provably unnecessary parts of <code>RecordBatch</code>es.</p>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2>
+<p>For example, consider a mathematical expression such as <code>x^2 + y = 4</code> [1].
+Since this expression would be a binary tree in <a href="../../trait.PhysicalExpr.html" title="trait datafusion_physical_expr::PhysicalExpr"><code>PhysicalExpr</code></a> notation,
+this type of an hierarchical computation is well-suited for a graph based
+implementation. In such an implementation, an equation system <code>f(x) = 0</code> is
+represented by a directed acyclic expression graph (DAEG).</p>
+<p>In order to use interval arithmetic to compute bounds for this expression,
+one would first determine intervals that represent the possible values of
+<code>x</code> and <code>y</code> Let’s say that the interval for <code>x</code> is <code>[1, 2]</code> and the interval
+for <code>y</code> is <code>[-3, 1]</code>. In the chart below, you can see how the computation
+takes place.</p>
+<h2 id="references"><a class="doc-anchor" href="#references">§</a>References</h2>
+<ol>
+<li>Kabak, Mehmet Ozan. Analog Circuit Start-Up Behavior Analysis: An Interval
+Arithmetic Based Approach, Chapter 4. Stanford University, 2015.</li>
+<li>Moore, Ramon E. Interval analysis. Vol. 4. Englewood Cliffs: Prentice-Hall, 1966.</li>
+<li>F. Messine, “Deterministic global optimization using interval constraint
+propagation techniques,” RAIRO-Operations Research, vol. 38, no. 04,
+pp. 277-293, 2004.</li>
+</ol>
+<h2 id="illustration"><a class="doc-anchor" href="#illustration">§</a>Illustration</h2><h3 id="computing-bounds-for-an-expression-using-interval-arithmetic"><a class="doc-anchor" href="#computing-bounds-for-an-expression-using-interval-arithmetic">§</a>Computing bounds for an expression using interval arithmetic</h3><div class="example-wrap"><pre class="language-text"><code>            +-----+                         +-----+
+       +----|  +  |----+               +----|  +  |----+
+       |    |     |    |               |    |     |    |
+       |    +-----+    |               |    +-----+    |
+       |               |               |               |
+   +-----+           +-----+       +-----+           +-----+
+   |   2 |           |  y  |       |   2 | [1, 4]    |  y  |
+   |[.]  |           |     |       |[.]  |           |     |
+   +-----+           +-----+       +-----+           +-----+
+      |                               |
+      |                               |
+    +---+                           +---+
+    | x | [1, 2]                    | x | [1, 2]
+    +---+                           +---+
+
+ (a) Bottom-up evaluation: Step 1 (b) Bottom up evaluation: Step 2
+
+                                     [1 - 3, 4 + 1] = [-2, 5]
+            +-----+                         +-----+
+       +----|  +  |----+               +----|  +  |----+
+       |    |     |    |               |    |     |    |
+       |    +-----+    |               |    +-----+    |
+       |               |               |               |
+   +-----+           +-----+       +-----+           +-----+
+   |   2 |[1, 4]     |  y  |       |   2 |[1, 4]     |  y  |
+   |[.]  |           |     |       |[.]  |           |     |
+   +-----+           +-----+       +-----+           +-----+
+      |              [-3, 1]          |              [-3, 1]
+      |                               |
+    +---+                           +---+
+    | x | [1, 2]                    | x | [1, 2]
+    +---+                           +---+
+
+ (c) Bottom-up evaluation: Step 3 (d) Bottom-up evaluation: Step 4</code></pre></div><h3 id="top-down-constraint-propagation-using-inverse-semantics"><a class="doc-anchor" href="#top-down-constraint-propagation-using-inverse-semantics">§</a>Top-down constraint propagation using inverse semantics</h3><div class="example-wrap"><pre class="language-text"><code>   [-2, 5] ∩ [4, 4] = [4, 4]               [4, 4]
+           +-----+                         +-----+
+      +----|  +  |----+               +----|  +  |----+
+      |    |     |    |               |    |     |    |
+      |    +-----+    |               |    +-----+    |
+      |               |               |               |
+   +-----+           +-----+       +-----+           +-----+
+   |   2 | [1, 4]    |  y  |       |   2 | [1, 4]    |  y  | [0, 1]*
+   |[.]  |           |     |       |[.]  |           |     |
+   +-----+           +-----+       +-----+           +-----+
+     |              [-3, 1]          |
+     |                               |
+   +---+                           +---+
+   | x | [1, 2]                    | x | [1, 2]
+   +---+                           +---+
+
+ (a) Top-down propagation: Step 1 (b) Top-down propagation: Step 2
+
+                                    [1 - 3, 4 + 1] = [-2, 5]
+           +-----+                         +-----+
+      +----|  +  |----+               +----|  +  |----+
+      |    |     |    |               |    |     |    |
+      |    +-----+    |               |    +-----+    |
+      |               |               |               |
+   +-----+           +-----+       +-----+           +-----+
+   |   2 |[3, 4]**   |  y  |       |   2 |[3, 4]     |  y  |
+   |[.]  |           |     |       |[.]  |           |     |
+   +-----+           +-----+       +-----+           +-----+
+     |              [0, 1]           |              [-3, 1]
+     |                               |
+   +---+                           +---+
+   | x | [1, 2]                    | x | [sqrt(3), 2]***
+   +---+                           +---+
+
+ (c) Top-down propagation: Step 3  (d) Top-down propagation: Step 4
+
+   * [-3, 1] ∩ ([4, 4] - [1, 4]) = [0, 1]
+   ** [1, 4] ∩ ([4, 4] - [0, 1]) = [3, 4]
+   *** [1, 2] ∩ [sqrt(3), sqrt(4)] = [sqrt(3), 2]</code></pre></div></div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.ExprIntervalGraph.html" title="struct datafusion_physical_expr::intervals::cp_solver::ExprIntervalGraph">Expr<wbr>Interval<wbr>Graph</a></dt><dd>This object implements a directed acyclic expression graph (DAEG) that
+is used to compute ranges for expressions through interval arithmetic.</dd><dt><a class="struct" href="struct.ExprIntervalGraphNode.html" title="struct datafusion_physical_expr::intervals::cp_solver::ExprIntervalGraphNode">Expr<wbr>Interval<wbr>Graph<wbr>Node</a></dt><dd>This is a node in the DAEG; it encapsulates a reference to the actual
+<a href="../../trait.PhysicalExpr.html" title="trait datafusion_physical_expr::PhysicalExpr"><code>PhysicalExpr</code></a> as well as an interval containing expression bounds.</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.PropagationResult.html" title="enum datafusion_physical_expr::intervals::cp_solver::PropagationResult">Propagation<wbr>Result</a></dt><dd>This object encapsulates all possible constraint propagation results.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.propagate_arithmetic.html" title="fn datafusion_physical_expr::intervals::cp_solver::propagate_arithmetic">propagate_<wbr>arithmetic</a></dt><dd>This function refines intervals <code>left_child</code> and <code>right_child</code> by applying
+constraint propagation through <code>parent</code> via operation. The main idea is
+that we can shrink ranges of variables x and y using parent interval p.</dd><dt><a class="fn" href="fn.propagate_comparison.html" title="fn datafusion_physical_expr::intervals::cp_solver::propagate_comparison">propagate_<wbr>comparison</a></dt><dd>This function refines intervals <code>left_child</code> and <code>right_child</code> by applying
+comparison propagation through <code>parent</code> via operation. The main idea is
+that we can shrink ranges of variables x and y using parent interval p.
+Two intervals can be ordered in 6 ways for a Gt <code>&gt;</code> operator:</dd><dt><a class="fn" href="fn.propagate_right.html" title="fn datafusion_physical_expr::intervals::cp_solver::propagate_right">propagate_<wbr>right</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>This is a subfunction of the <code>propagate_arithmetic</code> function that propagates to the right child.</dd><dt><a class="fn" href="fn.propagate_time_interval_at_left.html" title="fn datafusion_physical_expr::intervals::cp_solver::propagate_time_interval_at_left">propagate_<wbr>time_<wbr>interval_<wbr>at_<wbr>left</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>During the propagation of [<code>Interval</code>] values on an <a href="struct.ExprIntervalGraph.html" title="struct datafusion_physical_expr::intervals::cp_solver::ExprIntervalGraph"><code>ExprIntervalGraph</code></a>,
+if there exists a <code>timestamp - timestamp</code> operation, the result would be
+of type <code>Duration</code>. However, we may encounter a situation where a time interval
+is involved in an arithmetic operation with a <code>Duration</code> type. This function
+offers special handling for such cases, where the time interval resides on
+the left side of the operation.</dd><dt><a class="fn" href="fn.propagate_time_interval_at_right.html" title="fn datafusion_physical_expr::intervals::cp_solver::propagate_time_interval_at_right">propagate_<wbr>time_<wbr>interval_<wbr>at_<wbr>right</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>During the propagation of [<code>Interval</code>] values on an <a href="struct.ExprIntervalGraph.html" title="struct datafusion_physical_expr::intervals::cp_solver::ExprIntervalGraph"><code>ExprIntervalGraph</code></a>,
+if there exists a <code>timestamp - timestamp</code> operation, the result would be
+of type <code>Duration</code>. However, we may encounter a situation where a time interval
+is involved in an arithmetic operation with a <code>Duration</code> type. This function
+offers special handling for such cases, where the time interval resides on
+the right side of the operation.</dd><dt><a class="fn" href="fn.reverse_tuple.html" title="fn datafusion_physical_expr::intervals::cp_solver::reverse_tuple">reverse_<wbr>tuple</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl></section></div></main></body></html>

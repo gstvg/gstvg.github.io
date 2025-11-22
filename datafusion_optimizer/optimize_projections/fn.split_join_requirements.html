@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Splits requirement indices for a join into left and right children based on the join type."><title>split_join_requirements in datafusion_optimizer::optimize_projections - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_optimizer" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">split_join_requirements</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_optimizer/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_optimizer/index.html">datafusion_<wbr>optimizer</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">split_<wbr>join_<wbr>requirements</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#parameters" title="Parameters">Parameters</a></li><li><a href="#returns" title="Returns">Returns</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>optimizer::<wbr>optimize_<wbr>projections</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_optimizer</a>::<wbr><a href="index.html">optimize_projections</a></div><h1>Function <span class="fn">split_<wbr>join_<wbr>requirements</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_optimizer/optimize_projections/mod.rs.html#754-777">Source</a> </span></div><pre class="rust item-decl"><code>fn split_join_requirements(
+    left_len: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    indices: <a class="struct" href="required_indices/struct.RequiredIndices.html" title="struct datafusion_optimizer::optimize_projections::required_indices::RequiredIndices">RequiredIndices</a>,
+    join_type: &amp;<a class="enum" href="../../datafusion_common/join_type/enum.JoinType.html" title="enum datafusion_common::join_type::JoinType">JoinType</a>,
+) -&gt; (<a class="struct" href="required_indices/struct.RequiredIndices.html" title="struct datafusion_optimizer::optimize_projections::required_indices::RequiredIndices">RequiredIndices</a>, <a class="struct" href="required_indices/struct.RequiredIndices.html" title="struct datafusion_optimizer::optimize_projections::required_indices::RequiredIndices">RequiredIndices</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Splits requirement indices for a join into left and right children based on
+the join type.</p>
+<p>This function takes the length of the left child, a slice of requirement
+indices, and the type of join (e.g. <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>) as arguments.
+Depending on the join type, it divides the requirement indices into those
+that apply to the left child and those that apply to the right child.</p>
+<ul>
+<li>
+<p>For <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code>, <code>LEFTMARK</code>, and <code>RIGHTMARK</code> joins,
+the requirements are split between left and right children. The right
+child indices are adjusted to point to valid positions within the right
+child by subtracting the length of the left child.</p>
+</li>
+<li>
+<p>For <code>LEFT ANTI</code>, <code>LEFT SEMI</code>, <code>RIGHT SEMI</code> and <code>RIGHT ANTI</code> joins, all
+requirements are re-routed to either the left child or the right child
+directly, depending on the join type.</p>
+</li>
+</ul>
+<h2 id="parameters"><a class="doc-anchor" href="#parameters">§</a>Parameters</h2>
+<ul>
+<li><code>left_len</code> - The length of the left child.</li>
+<li><code>indices</code> - A slice of requirement indices.</li>
+<li><code>join_type</code> - The type of join (e.g. <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>).</li>
+</ul>
+<h2 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h2>
+<p>A tuple containing two vectors of <code>usize</code> indices: The first vector represents
+the requirements for the left child, and the second vector represents the
+requirements for the right child. The indices are appropriately split and
+adjusted based on the join type.</p>
+</div></details></section></div></main></body></html>

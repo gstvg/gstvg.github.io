@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["WindowFrameContext"],"struct":["PartitionBatchState","WindowAggState","WindowFrameStateGroups","WindowFrameStateRange"]};

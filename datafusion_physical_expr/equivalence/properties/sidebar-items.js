@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["expr_refers","get_expr_properties","update_properties"],"mod":["dependency","joins","union"],"struct":["EquivalenceProperties","OrderingEquivalenceCache"]};

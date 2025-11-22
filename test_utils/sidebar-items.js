@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["add_empty_batches","batches_to_vec","partitions_to_sorted_vec","stagger_batch","stagger_batch_with_seed"],"mod":["array_gen","data_gen","string_gen","tpcds","tpch"],"struct":["AccessLogGenerator","StringBatchGenerator","TableDef"]};

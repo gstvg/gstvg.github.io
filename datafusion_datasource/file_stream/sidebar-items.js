@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FileStreamState","NextOpen","OnError"],"struct":["FileStream","FileStreamMetrics","StartableTime"],"trait":["FileOpener"],"type":["FileOpenFuture"]};

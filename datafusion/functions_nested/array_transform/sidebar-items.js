@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_transform","array_transform_udf"],"struct":["ArrayTransform"]};

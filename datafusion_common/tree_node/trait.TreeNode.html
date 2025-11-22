@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="API for inspecting and rewriting tree data structures."><title>TreeNode in datafusion_common::tree_node - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_common" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">TreeNode</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_common/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_common/index.html">datafusion_<wbr>common</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Tree<wbr>Node</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#overview" title="Overview">Overview</a></li><li><a href="#terminology" title="Terminology">Terminology</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.apply_children" title="apply_children">apply_children</a></li><li><a href="#tymethod.map_children" title="map_children">map_children</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.apply" title="apply">apply</a></li><li><a href="#method.exists" title="exists">exists</a></li><li><a href="#method.rewrite" title="rewrite">rewrite</a></li><li><a href="#method.transform" title="transform">transform</a></li><li><a href="#method.transform_down" title="transform_down">transform_down</a></li><li><a href="#method.transform_down_up" title="transform_down_up">transform_down_up</a></li><li><a href="#method.transform_up" title="transform_up">transform_up</a></li><li><a href="#method.visit" title="visit">visit</a></li></ul><h3><a href="#foreign-impls">Implementations on Foreign Types</a></h3><ul class="block"><li><a href="#impl-TreeNode-for-Arc%3CT%3E" title="Arc&#60;T&#62;">Arc&#60;T&#62;</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>common::<wbr>tree_<wbr>node</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_common</a>::<wbr><a href="index.html">tree_node</a></div><h1>Trait <span class="trait">Tree<wbr>Node</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_common/tree_node.rs.html#95-436">Source</a> </span></div><pre class="rust item-decl"><code>pub trait TreeNode: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a> {
+    // Required methods
+    fn <a href="#tymethod.apply_children" class="fn">apply_children</a>&lt;'n, F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;'n Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;&gt;(
+        &amp;'n self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.map_children" class="fn">map_children</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+        self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;;
+
+    // Provided methods
+    fn <a href="#method.visit" class="fn">visit</a>&lt;'n, V: <a class="trait" href="trait.TreeNodeVisitor.html" title="trait datafusion_common::tree_node::TreeNodeVisitor">TreeNodeVisitor</a>&lt;'n, Node = Self&gt;&gt;(
+        &amp;'n self,
+        visitor: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.reference.html">&amp;mut V</a>,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.rewrite" class="fn">rewrite</a>&lt;R: <a class="trait" href="trait.TreeNodeRewriter.html" title="trait datafusion_common::tree_node::TreeNodeRewriter">TreeNodeRewriter</a>&lt;Node = Self&gt;&gt;(
+        self,
+        rewriter: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.reference.html">&amp;mut R</a>,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.apply" class="fn">apply</a>&lt;'n, F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;'n Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;&gt;(
+        &amp;'n self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.transform" class="fn">transform</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+        self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.transform_down" class="fn">transform_down</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+        self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.transform_up" class="fn">transform_up</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+        self,
+        f: F,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.transform_down_up" class="fn">transform_down_up</a>&lt;FD: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;, FU: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+        self,
+        f_down: FD,
+        f_up: FU,
+    ) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.exists" class="fn">exists</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt;&gt;(&amp;self, f: F) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt; { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>API for inspecting and rewriting tree data structures.</p>
+<p>The <code>TreeNode</code> API is used to express algorithms separately from traversing
+the structure of <code>TreeNode</code>s, avoiding substantial code duplication.</p>
+<p>This trait is implemented for plans (<a href="https://docs.rs/datafusion/latest/datafusion/physical_plan/trait.ExecutionPlan.html"><code>ExecutionPlan</code></a>, <a href="https://docs.rs/datafusion-expr/latest/datafusion_expr/logical_plan/enum.LogicalPlan.html"><code>LogicalPlan</code></a>) and
+expression trees (<a href="https://docs.rs/datafusion/latest/datafusion/physical_plan/trait.PhysicalExpr.html"><code>PhysicalExpr</code></a>, <a href="https://docs.rs/datafusion-expr/latest/datafusion_expr/expr/enum.Expr.html"><code>Expr</code></a>) as well as Plan+Payload
+combinations <a href="https://docs.rs/datafusion/latest/datafusion/physical_plan/tree_node/struct.PlanContext.html"><code>PlanContext</code></a> and <a href="https://docs.rs/datafusion/latest/datafusion/physical_expr/tree_node/struct.ExprContext.html"><code>ExprContext</code></a>.</p>
+<h2 id="overview"><a class="doc-anchor" href="#overview">§</a>Overview</h2>
+<p>There are three categories of TreeNode APIs:</p>
+<ol>
+<li>
+<p>“Inspecting” APIs to traverse a tree of <code>&amp;TreeNodes</code>:
+<a href="trait.TreeNode.html#method.apply"><code>apply</code></a>, <a href="trait.TreeNode.html#method.visit"><code>visit</code></a>, <a href="trait.TreeNode.html#method.exists"><code>exists</code></a>.</p>
+</li>
+<li>
+<p>“Transforming” APIs that traverse and consume a tree of <code>TreeNode</code>s
+producing possibly changed <code>TreeNode</code>s: <a href="trait.TreeNode.html#method.transform"><code>transform</code></a>, <a href="trait.TreeNode.html#method.transform_up"><code>transform_up</code></a>,
+<a href="trait.TreeNode.html#method.transform_down"><code>transform_down</code></a>, <a href="trait.TreeNode.html#method.transform_down_up"><code>transform_down_up</code></a>, and <a href="trait.TreeNode.html#method.rewrite"><code>rewrite</code></a>.</p>
+</li>
+<li>
+<p>Internal APIs used to implement the <code>TreeNode</code> API: <a href="trait.TreeNode.html#tymethod.apply_children"><code>apply_children</code></a>,
+and <a href="trait.TreeNode.html#tymethod.map_children"><code>map_children</code></a>.</p>
+</li>
+</ol>
+<div><table><thead><tr><th>Traversal Order</th><th>Inspecting</th><th>Transforming</th></tr></thead><tbody>
+<tr><td>top-down</td><td><a href="trait.TreeNode.html#method.apply"><code>apply</code></a>, <a href="trait.TreeNode.html#method.exists"><code>exists</code></a></td><td><a href="trait.TreeNode.html#method.transform_down"><code>transform_down</code></a></td></tr>
+<tr><td>bottom-up</td><td></td><td><a href="trait.TreeNode.html#method.transform"><code>transform</code></a> , <a href="trait.TreeNode.html#method.transform_up"><code>transform_up</code></a></td></tr>
+<tr><td>combined with separate <code>f_down</code> and <code>f_up</code> closures</td><td></td><td><a href="trait.TreeNode.html#method.transform_down_up"><code>transform_down_up</code></a></td></tr>
+<tr><td>combined with <code>f_down()</code> and <code>f_up()</code> in an object</td><td><a href="trait.TreeNode.html#method.visit"><code>visit</code></a></td><td><a href="trait.TreeNode.html#method.rewrite"><code>rewrite</code></a></td></tr>
+</tbody></table>
+</div>
+<p><strong>Note</strong>:while there is currently no in-place mutation API that uses <code>&amp;mut TreeNode</code>, the transforming APIs are efficient and optimized to avoid
+cloning.</p>
+<h2 id="terminology"><a class="doc-anchor" href="#terminology">§</a>Terminology</h2>
+<p>The following terms are used in this trait</p>
+<ul>
+<li><code>f_down</code>: Invoked before any children of the current node are visited.</li>
+<li><code>f_up</code>: Invoked after all children of the current node are visited.</li>
+<li><code>f</code>: closure that is applied to the current node.</li>
+<li><code>map_*</code>: applies a transformation to rewrite owned nodes</li>
+<li><code>apply_*</code>:  invokes a function on borrowed nodes</li>
+<li><code>transform_</code>: applies a transformation to rewrite owned nodes</li>
+</ul>
+<!-- Since these are in the datafusion-common crate, can't use intra doc links) -->
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.apply_children" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#419-422">Source</a><h4 class="code-header">fn <a href="#tymethod.apply_children" class="fn">apply_children</a>&lt;'n, F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;'n Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;&gt;(
+    &amp;'n self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;</h4></section></summary><div class="docblock"><p>Low-level API used to implement other APIs.</p>
+<p>If you want to implement the <a href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode"><code>TreeNode</code></a> trait for your own type, you
+should implement this method and <a href="trait.TreeNode.html#tymethod.map_children"><code>Self::map_children</code></a>.</p>
+<p>Users should use one of the higher level APIs described on <a href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode"><code>Self</code></a>.</p>
+<p>Description: Apply <code>f</code> to inspect node’s children (but not the node
+itself).</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.map_children" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#432-435">Source</a><h4 class="code-header">fn <a href="#tymethod.map_children" class="fn">map_children</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Low-level API used to implement other APIs.</p>
+<p>If you want to implement the <a href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode"><code>TreeNode</code></a> trait for your own type, you
+should implement this method and <a href="trait.TreeNode.html#tymethod.apply_children"><code>Self::apply_children</code></a>.</p>
+<p>Users should use one of the higher level APIs described on <a href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode"><code>Self</code></a>.</p>
+<p>Description: Apply <code>f</code> to rewrite the node’s children (but not the node itself).</p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.visit" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#127">Source</a><h4 class="code-header">fn <a href="#method.visit" class="fn">visit</a>&lt;'n, V: <a class="trait" href="trait.TreeNodeVisitor.html" title="trait datafusion_common::tree_node::TreeNodeVisitor">TreeNodeVisitor</a>&lt;'n, Node = Self&gt;&gt;(
+    &amp;'n self,
+    visitor: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.reference.html">&amp;mut V</a>,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;</h4></section></summary><div class="docblock"><p>Visit the tree node with a <a href="trait.TreeNodeVisitor.html" title="trait datafusion_common::tree_node::TreeNodeVisitor"><code>TreeNodeVisitor</code></a>, performing a
+depth-first walk of the node and its children.</p>
+<p><a href="trait.TreeNodeVisitor.html#method.f_down" title="method datafusion_common::tree_node::TreeNodeVisitor::f_down"><code>TreeNodeVisitor::f_down()</code></a> is called in top-down order (before
+children are visited), <a href="trait.TreeNodeVisitor.html#method.f_up" title="method datafusion_common::tree_node::TreeNodeVisitor::f_up"><code>TreeNodeVisitor::f_up()</code></a> is called in
+bottom-up order (after children are visited).</p>
+<h5 id="return-value"><a class="doc-anchor" href="#return-value">§</a>Return Value</h5>
+<p>Specifies how the tree walk ended. See <a href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion"><code>TreeNodeRecursion</code></a> for details.</p>
+<h5 id="see-also"><a class="doc-anchor" href="#see-also">§</a>See Also:</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.apply"><code>Self::apply</code></a> for inspecting nodes with a closure</li>
+<li><a href="trait.TreeNode.html#method.rewrite"><code>Self::rewrite</code></a> to rewrite owned <code>TreeNode</code>s</li>
+</ul>
+<h5 id="example"><a class="doc-anchor" href="#example">§</a>Example</h5>
+<p>Consider the following tree structure:</p>
+<div class="example-wrap"><pre class="language-text"><code>ParentNode
+   left: ChildNode1
+   right: ChildNode2</code></pre></div>
+<p>Here, the nodes would be visited using the following order:</p>
+<div class="example-wrap"><pre class="language-text"><code>TreeNodeVisitor::f_down(ParentNode)
+TreeNodeVisitor::f_down(ChildNode1)
+TreeNodeVisitor::f_up(ChildNode1)
+TreeNodeVisitor::f_down(ChildNode2)
+TreeNodeVisitor::f_up(ChildNode2)
+TreeNodeVisitor::f_up(ParentNode)</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.rewrite" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#177">Source</a><h4 class="code-header">fn <a href="#method.rewrite" class="fn">rewrite</a>&lt;R: <a class="trait" href="trait.TreeNodeRewriter.html" title="trait datafusion_common::tree_node::TreeNodeRewriter">TreeNodeRewriter</a>&lt;Node = Self&gt;&gt;(
+    self,
+    rewriter: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.reference.html">&amp;mut R</a>,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Rewrite the tree node with a <a href="trait.TreeNodeRewriter.html" title="trait datafusion_common::tree_node::TreeNodeRewriter"><code>TreeNodeRewriter</code></a>, performing a
+depth-first walk of the node and its children.</p>
+<p><a href="trait.TreeNodeRewriter.html#method.f_down" title="method datafusion_common::tree_node::TreeNodeRewriter::f_down"><code>TreeNodeRewriter::f_down()</code></a> is called in top-down order (before
+children are visited), <a href="trait.TreeNodeRewriter.html#method.f_up" title="method datafusion_common::tree_node::TreeNodeRewriter::f_up"><code>TreeNodeRewriter::f_up()</code></a> is called in
+bottom-up order (after children are visited).</p>
+<p>Note: If using the default <a href="trait.TreeNodeRewriter.html#method.f_up" title="method datafusion_common::tree_node::TreeNodeRewriter::f_up"><code>TreeNodeRewriter::f_up</code></a> or
+<a href="trait.TreeNodeRewriter.html#method.f_down" title="method datafusion_common::tree_node::TreeNodeRewriter::f_down"><code>TreeNodeRewriter::f_down</code></a> that do nothing, consider using
+<a href="trait.TreeNode.html#method.transform_down"><code>Self::transform_down</code></a> instead.</p>
+<h5 id="return-value-1"><a class="doc-anchor" href="#return-value-1">§</a>Return Value</h5>
+<p>The returns value specifies how the tree walk should proceed. See
+<a href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion"><code>TreeNodeRecursion</code></a> for details. If an <a href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html#variant.Err" title="variant core::result::Result::Err"><code>Err</code></a> is returned, the
+recursion stops immediately.</p>
+<h5 id="see-also-1"><a class="doc-anchor" href="#see-also-1">§</a>See Also</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.visit"><code>Self::visit</code></a> for inspecting (without modification) <code>TreeNode</code>s</li>
+<li><a href="trait.TreeNode.html#method.transform_down_up">Self::transform_down_up</a> for a top-down (pre-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.transform_down">Self::transform_down</a> for a top-down (pre-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.transform_up"><code>Self::transform_up</code></a> for a bottom-up (post-order) traversal.</li>
+</ul>
+<h5 id="example-1"><a class="doc-anchor" href="#example-1">§</a>Example</h5>
+<p>Consider the following tree structure:</p>
+<div class="example-wrap"><pre class="language-text"><code>ParentNode
+   left: ChildNode1
+   right: ChildNode2</code></pre></div>
+<p>Here, the nodes would be visited using the following order:</p>
+<div class="example-wrap"><pre class="language-text"><code>TreeNodeRewriter::f_down(ParentNode)
+TreeNodeRewriter::f_down(ChildNode1)
+TreeNodeRewriter::f_up(ChildNode1)
+TreeNodeRewriter::f_down(ChildNode2)
+TreeNodeRewriter::f_up(ChildNode2)
+TreeNodeRewriter::f_up(ParentNode)</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.apply" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#196-209">Source</a><h4 class="code-header">fn <a href="#method.apply" class="fn">apply</a>&lt;'n, F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;'n Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;&gt;(
+    &amp;'n self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;</h4></section></summary><div class="docblock"><p>Applies <code>f</code> to the node then each of its children, recursively (a
+top-down, pre-order traversal).</p>
+<p>The return <a href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion"><code>TreeNodeRecursion</code></a> controls the recursion and can cause
+an early return.</p>
+<h5 id="see-also-2"><a class="doc-anchor" href="#see-also-2">§</a>See Also</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.transform_down"><code>Self::transform_down</code></a> for the equivalent transformation API.</li>
+<li><a href="trait.TreeNode.html#method.visit"><code>Self::visit</code></a> for both top-down and bottom up traversal.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.transform" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#215-220">Source</a><h4 class="code-header">fn <a href="#method.transform" class="fn">transform</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Recursively rewrite the node’s children and then the node using <code>f</code>
+(a bottom-up post-order traversal).</p>
+<p>A synonym of <a href="trait.TreeNode.html#method.transform_up"><code>Self::transform_up</code></a>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.transform_down" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#231-244">Source</a><h4 class="code-header">fn <a href="#method.transform_down" class="fn">transform_down</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Recursively rewrite the tree using <code>f</code> in a top-down (pre-order)
+fashion.</p>
+<p><code>f</code> is applied to the node first, and then its children.</p>
+<h5 id="see-also-3"><a class="doc-anchor" href="#see-also-3">§</a>See Also</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.transform_up"><code>Self::transform_up</code></a> for a bottom-up (post-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.transform_down_up">Self::transform_down_up</a> for a combined traversal with closures</li>
+<li><a href="trait.TreeNode.html#method.rewrite"><code>Self::rewrite</code></a> for a combined traversal with a visitor</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.transform_up" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#255-269">Source</a><h4 class="code-header">fn <a href="#method.transform_up" class="fn">transform_up</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Recursively rewrite the node using <code>f</code> in a bottom-up (post-order)
+fashion.</p>
+<p><code>f</code> is applied to the node’s  children first, and then to the node itself.</p>
+<h5 id="see-also-4"><a class="doc-anchor" href="#see-also-4">§</a>See Also</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.transform_down"><code>Self::transform_down</code></a> top-down (pre-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.transform_down_up">Self::transform_down_up</a> for a combined traversal with closures</li>
+<li><a href="trait.TreeNode.html#method.rewrite"><code>Self::rewrite</code></a> for a combined traversal with a visitor</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.transform_down_up" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#366-392">Source</a><h4 class="code-header">fn <a href="#method.transform_down_up" class="fn">transform_down_up</a>&lt;FD: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;, FU: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f_down: FD,
+    f_up: FU,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></summary><div class="docblock"><p>Transforms the node using <code>f_down</code> while traversing the tree top-down
+(pre-order), and using <code>f_up</code> while traversing the tree bottom-up
+(post-order).</p>
+<p>The method behaves the same as calling <a href="trait.TreeNode.html#method.transform_down"><code>Self::transform_down</code></a> followed
+by <a href="trait.TreeNode.html#method.transform_up"><code>Self::transform_up</code></a> on the same node. Use this method if you want
+to start the <code>f_up</code> process right where <code>f_down</code> jumps. This can make
+the whole process faster by reducing the number of <code>f_up</code> steps.</p>
+<h5 id="see-also-5"><a class="doc-anchor" href="#see-also-5">§</a>See Also</h5>
+<ul>
+<li><a href="trait.TreeNode.html#method.transform_up"><code>Self::transform_up</code></a> for a bottom-up (post-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.transform_down">Self::transform_down</a> for a top-down (pre-order) traversal.</li>
+<li><a href="trait.TreeNode.html#method.rewrite"><code>Self::rewrite</code></a> for a combined traversal with a visitor</li>
+</ul>
+<h5 id="example-2"><a class="doc-anchor" href="#example-2">§</a>Example</h5>
+<p>Consider the following tree structure:</p>
+<div class="example-wrap"><pre class="language-text"><code>ParentNode
+   left: ChildNode1
+   right: ChildNode2</code></pre></div>
+<p>The nodes are visited using the following order:</p>
+<div class="example-wrap"><pre class="language-text"><code>f_down(ParentNode)
+f_down(ChildNode1)
+f_up(ChildNode1)
+f_down(ChildNode2)
+f_up(ChildNode2)
+f_up(ParentNode)</code></pre></div>
+<p>See <a href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion"><code>TreeNodeRecursion</code></a> for more details on controlling the traversal.</p>
+<p>If <code>f_down</code> or <code>f_up</code> returns <a href="https://doc.rust-lang.org/1.91.0/core/result/enum.Result.html#variant.Err" title="variant core::result::Result::Err"><code>Err</code></a>, the recursion stops immediately.</p>
+<p>Example:</p>
+<div class="example-wrap"><pre class="language-text"><code>                                              |   +---+
+                                              |   | J |
+                                              |   +---+
+                                              |     |
+                                              |   +---+
+                 TreeNodeRecursion::Continue  |   | I |
+                                              |   +---+
+                                              |     |
+                                              |   +---+
+                                             \|/  | F |
+                                              &#39;   +---+
+                                                 /     \ ___________________
+                 When `f_down` is           +---+                           \ ---+
+                 applied on node &quot;E&quot;,       | E |                            | G |
+                 it returns with &quot;Jump&quot;.    +---+                            +---+
+                                              |                                |
+                                            +---+                            +---+
+                                            | C |                            | H |
+                                            +---+                            +---+
+                                            /   \
+                                       +---+     +---+
+                                       | B |     | D |
+                                       +---+     +---+
+                                                   |
+                                                 +---+
+                                                 | A |
+                                                 +---+
+
+Instead of starting from leaf nodes, `f_up` starts from the node &quot;E&quot;.
+                                                  +---+
+                                              |   | J |
+                                              |   +---+
+                                              |     |
+                                              |   +---+
+                                              |   | I |
+                                              |   +---+
+                                              |     |
+                                             /    +---+
+                                           /      | F |
+                                         /        +---+
+                                       /         /     \ ______________________
+                                      |     +---+   .                          \ ---+
+                                      |     | E |  /|\  After `f_down` jumps    | G |
+                                      |     +---+   |   on node E, `f_up`       +---+
+                                       \------| ---/   if applied on node E.      |
+                                            +---+                               +---+
+                                            | C |                               | H |
+                                            +---+                               +---+
+                                            /   \
+                                       +---+     +---+
+                                       | B |     | D |
+                                       +---+     +---+
+                                                   |
+                                                 +---+
+                                                 | A |
+                                                 +---+</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.exists" class="method"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#397-408">Source</a><h4 class="code-header">fn <a href="#method.exists" class="fn">exists</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt;&gt;(&amp;self, f: F) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt;</h4></section></summary><div class="docblock"><p>Returns true if <code>f</code> returns true for any node in the tree.</p>
+<p>Stops recursion as soon as a matching node is found</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/1.91.0/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety", so this trait is not object safe.</i></p></div><h2 id="foreign-impls" class="section-header">Implementations on Foreign Types<a href="#foreign-impls" class="anchor">§</a></h2><details class="toggle implementors-toggle"><summary><section id="impl-TreeNode-for-Arc%3CT%3E" class="impl"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#1262-1294">Source</a><a href="#impl-TreeNode-for-Arc%3CT%3E" class="anchor">§</a><h3 class="code-header">impl&lt;T: <a class="trait" href="trait.DynTreeNode.html" title="trait datafusion_common::tree_node::DynTreeNode">DynTreeNode</a> + ?<a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>&gt; <a class="trait" href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode">TreeNode</a> for <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;T&gt;</h3><div class="docblock"><p>Blanket implementation for any <code>Arc&lt;T&gt;</code> where <code>T</code> implements <a href="trait.DynTreeNode.html" title="trait datafusion_common::tree_node::DynTreeNode"><code>DynTreeNode</code></a>
+(such as <a href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc"><code>Arc&lt;dyn PhysicalExpr&gt;</code></a>).</p>
+</div></section></summary><div class="impl-items"><section id="method.apply_children" class="method trait-impl"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#1263-1268">Source</a><a href="#method.apply_children" class="anchor">§</a><h4 class="code-header">fn <a href="#tymethod.apply_children" class="fn">apply_children</a>&lt;'n, F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(&amp;'n Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;&gt;(
+    &amp;'n self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.TreeNodeRecursion.html" title="enum datafusion_common::tree_node::TreeNodeRecursion">TreeNodeRecursion</a>&gt;</h4></section><section id="method.map_children" class="method trait-impl"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#1270-1293">Source</a><a href="#method.map_children" class="anchor">§</a><h4 class="code-header">fn <a href="#tymethod.map_children" class="fn">map_children</a>&lt;F: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/ops/function/trait.FnMut.html" title="trait core::ops::function::FnMut">FnMut</a>(Self) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;&gt;(
+    self,
+    f: F,
+) -&gt; <a class="type" href="../error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;Self&gt;&gt;</h4></section></div></details><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-TreeNode-for-T" class="impl"><a class="src rightside" href="../../src/datafusion_common/tree_node.rs.html#1310-1332">Source</a><a href="#impl-TreeNode-for-T" class="anchor">§</a><h3 class="code-header">impl&lt;T: <a class="trait" href="trait.ConcreteTreeNode.html" title="trait datafusion_common::tree_node::ConcreteTreeNode">ConcreteTreeNode</a>&gt; <a class="trait" href="trait.TreeNode.html" title="trait datafusion_common::tree_node::TreeNode">TreeNode</a> for T</h3></section></div><script src="../../trait.impl/datafusion_common/tree_node/trait.TreeNode.js" data-ignore-extern-crates="alloc" async></script></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["version"],"macro":["df_result","rresult","rresult_return"],"mod":["arrow_wrappers","catalog_provider","execution_plan","insert_op","plan_properties","record_batch_stream","schema_provider","session_config","table_provider","table_source","udaf","udf","udtf","udwf","util","volatility"]};

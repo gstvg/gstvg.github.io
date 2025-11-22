@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["BatchSplitStream","EmptyRecordBatchStream","ObservedStream","ReceiverStreamBuilder","RecordBatchReceiverStreamBuilder","RecordBatchStreamAdapter"]};

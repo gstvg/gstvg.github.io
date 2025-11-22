@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["UN_MATCHED_ROW_INDICATOR"],"fn":["agg_exprs_evaluation_result_on_empty_batch","can_pullup_over_aggregation","collect_local_correlated_cols","filter_exprs_evaluation_result_on_empty_batch","proj_exprs_evaluation_result_on_empty_batch","remove_duplicated_filter"],"struct":["PullUpCorrelatedExpr"],"type":["ExprResultMap"]};

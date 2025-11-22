@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CharacterLengthStyle","DateFieldExtractStyle","IntervalStyle"],"struct":["BigQueryDialect","CustomDialect","CustomDialectBuilder","DefaultDialect","DuckDBDialect","MySqlDialect","PostgreSqlDialect","SqliteDialect"],"trait":["Dialect"],"type":["ScalarFnToSqlHandler"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["accept","visit_execution_plan"],"trait":["ExecutionPlanVisitor"]};

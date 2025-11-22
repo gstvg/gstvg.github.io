@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NullOrdering"],"fn":["object_name_to_qualifier","object_name_to_table_reference"],"struct":["IdentNormalizer","ParserOptions","PlannerContext","SqlToRel"],"trait":["ContextProvider"]};

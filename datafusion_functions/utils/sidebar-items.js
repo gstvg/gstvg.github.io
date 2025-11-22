@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["calculate_binary_math","decimal128_to_i128","make_scalar_function","utf8_to_int_type","utf8_to_str_type"],"macro":["get_optimal_return_type"]};

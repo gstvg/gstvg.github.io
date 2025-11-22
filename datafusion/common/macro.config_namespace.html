@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="A macro that wraps a configuration struct and automatically derives `Default` and `ConfigField` for it, allowing it to be used in the `ConfigOptions` configuration tree."><title>config_namespace in datafusion::common - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc macro"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">config_namespace</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>common</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion</a>::<wbr><a href="index.html">common</a></div><h1>Macro <span class="macro">config_<wbr>namespace</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_common/config.rs.html#120">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! config_namespace {
+    (
+        $(#[doc = $struct_d:tt])* // Struct-level documentation attributes
+        $(#[deprecated($($struct_depr:tt)*)])? // Optional struct-level deprecated attribute
+        $(#[allow($($struct_de:tt)*)])?
+        $vis:vis struct $struct_name:ident {
+            $(
+                $(#[doc = $d:tt])* // Field-level documentation attributes
+                $(#[deprecated($($field_depr:tt)*)])? // Optional field-level deprecated attribute
+                $(#[allow($($field_de:tt)*)])?
+                $field_vis:vis $field_name:ident : $field_type:ty,
+                $(warn = $warn:expr,)?
+                $(transform = $transform:expr,)?
+                default = $default:expr
+            )*$(,)*
+        }
+    ) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>A macro that wraps a configuration struct and automatically derives
+<a href="https://doc.rust-lang.org/1.91.0/core/default/trait.Default.html" title="trait core::default::Default"><code>Default</code></a> and <a href="../config/trait.ConfigField.html" title="trait datafusion::config::ConfigField"><code>ConfigField</code></a> for it, allowing it to be used
+in the <a href="../config/struct.ConfigOptions.html" title="struct datafusion::config::ConfigOptions"><code>ConfigOptions</code></a> configuration tree.</p>
+<p><code>transform</code> is used to normalize values before parsing.</p>
+<p>For example,</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="macro">config_namespace!</span> {
+   <span class="doccomment">/// Amazing config
+   </span><span class="kw">pub struct </span>MyConfig {
+       <span class="doccomment">/// Field 1 doc
+       </span>field1: String, transform = str::to_lowercase, default = <span class="string">""</span>.to_string()
+
+       <span class="doccomment">/// Field 2 doc
+       </span>field2: usize, default = <span class="number">232
+
+       </span><span class="doccomment">/// Field 3 doc
+       </span>field3: <span class="prelude-ty">Option</span>&lt;usize&gt;, default = <span class="prelude-val">None
+   </span>}
+}</code></pre></div>
+<p>Will generate</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="doccomment">/// Amazing config
+</span><span class="attr">#[derive(Debug, Clone)]
+#[non_exhaustive]
+</span><span class="kw">pub struct </span>MyConfig {
+    <span class="doccomment">/// Field 1 doc
+    </span>field1: String,
+    <span class="doccomment">/// Field 2 doc
+    </span>field2: usize,
+    <span class="doccomment">/// Field 3 doc
+    </span>field3: <span class="prelude-ty">Option</span>&lt;usize&gt;,
+}
+<span class="kw">impl </span>ConfigField <span class="kw">for </span>MyConfig {
+    <span class="kw">fn </span>set(<span class="kw-2">&amp;mut </span><span class="self">self</span>, key: <span class="kw-2">&amp;</span>str, value: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;()&gt; {
+        <span class="kw">let </span>(key, rem) = key.split_once(<span class="string">'.'</span>).unwrap_or((key, <span class="string">""</span>));
+        <span class="kw">match </span>key {
+            <span class="string">"field1" </span>=&gt; {
+                <span class="kw">let </span>value = str::to_lowercase(value);
+                <span class="self">self</span>.field1.set(rem, value.as_ref())
+            },
+            <span class="string">"field2" </span>=&gt; <span class="self">self</span>.field2.set(rem, value.as_ref()),
+            <span class="string">"field3" </span>=&gt; <span class="self">self</span>.field3.set(rem, value.as_ref()),
+            <span class="kw">_ </span>=&gt; <span class="macro">_internal_err!</span>(
+                <span class="string">"Config value \"{}\" not found on MyConfig"</span>,
+                key
+            ),
+        }
+    }
+
+    <span class="kw">fn </span>visit&lt;V: Visit&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, v: <span class="kw-2">&amp;mut </span>V, key_prefix: <span class="kw-2">&amp;</span>str, _description: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str) {
+        <span class="kw">let </span>key = <span class="macro">format!</span>(<span class="string">"{}.field1"</span>, key_prefix);
+        <span class="kw">let </span>desc = <span class="string">"Field 1 doc"</span>;
+        <span class="self">self</span>.field1.visit(v, key.as_str(), desc);
+        <span class="kw">let </span>key = <span class="macro">format!</span>(<span class="string">"{}.field2"</span>, key_prefix);
+        <span class="kw">let </span>desc = <span class="string">"Field 2 doc"</span>;
+        <span class="self">self</span>.field2.visit(v, key.as_str(), desc);
+        <span class="kw">let </span>key = <span class="macro">format!</span>(<span class="string">"{}.field3"</span>, key_prefix);
+        <span class="kw">let </span>desc = <span class="string">"Field 3 doc"</span>;
+        <span class="self">self</span>.field3.visit(v, key.as_str(), desc);
+    }
+}
+
+<span class="kw">impl </span>Default <span class="kw">for </span>MyConfig {
+    <span class="kw">fn </span>default() -&gt; <span class="self">Self </span>{
+        <span class="self">Self </span>{
+            field1: <span class="string">""</span>.to_string(),
+            field2: <span class="number">232</span>,
+            field3: <span class="prelude-val">None</span>,
+        }
+    }
+}</code></pre></div>
+<p>NB: Misplaced commas may result in nonsensical errors</p>
+</div></details></section></div></main></body></html>

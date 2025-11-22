@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["return_type_for","to_timestamp_impl"],"struct":["ToTimestampFunc","ToTimestampMicrosFunc","ToTimestampMillisFunc","ToTimestampNanosFunc","ToTimestampSecondsFunc"]};

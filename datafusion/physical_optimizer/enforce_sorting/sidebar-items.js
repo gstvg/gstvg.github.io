@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["ensure_sorting","parallelize_sorts"],"mod":["replace_with_order_preserving_variants","sort_pushdown"],"struct":["EnforceSorting"],"type":["PlanWithCorrespondingCoalescePartitions","PlanWithCorrespondingSort"]};

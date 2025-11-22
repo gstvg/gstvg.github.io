@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_visited_indices_map","is_existence_join","is_right_existence_join","need_produce_result_in_final"]};

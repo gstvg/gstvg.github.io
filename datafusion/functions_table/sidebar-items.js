@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["all_default_table_functions","generate_series","range"],"macro":["create_udtf_function"],"mod":["generate_series"]};

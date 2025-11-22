@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["to_substrait_rel"],"mod":["aggregate_rel","exchange_rel","fetch_rel","filter_rel","join","project_rel","read_rel","set_rel","sort_rel"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["add_offset_to_expr","add_offset_to_physical_sort_exprs","create_lex_ordering","create_ordering","create_physical_sort_expr","create_physical_sort_exprs","physical_exprs_bag_equal","physical_exprs_contains","physical_exprs_equal"],"trait":["PhysicalExpr"]};

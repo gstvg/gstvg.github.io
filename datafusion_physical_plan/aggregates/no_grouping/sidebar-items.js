@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["aggregate_batch"],"struct":["AggregateStream","AggregateStreamInner"]};

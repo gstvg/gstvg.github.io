@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["has_work_table_reference"]};

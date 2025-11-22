@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DATAFUSION_CLI_VERSION"],"mod":["catalog","cli_context","command","exec","functions","helper","highlighter","object_storage","pool_type","print_format","print_options"]};

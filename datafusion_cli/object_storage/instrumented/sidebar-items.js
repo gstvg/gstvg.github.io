@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["InstrumentedObjectStoreMode","Operation"],"struct":["InstrumentedObjectStore","InstrumentedObjectStoreRegistry","RequestDetails","RequestSummaries","RequestSummary","Stats"]};

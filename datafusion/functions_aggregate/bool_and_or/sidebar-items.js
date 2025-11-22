@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["bool_and","bool_and_udaf","bool_or","bool_or_udaf"],"struct":["BoolAnd","BoolOr"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["binary_numeric_coercion","binary_to_string_coercion","comparison_coercion","comparison_coercion_numeric","decimal_coercion","like_coercion","regex_coercion","string_coercion","try_type_union_resolution","try_type_union_resolution_with_struct","type_union_resolution"],"struct":["BinaryTypeCoercer"]};

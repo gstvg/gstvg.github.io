@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["TableReference"],"mod":["parser","planner","resolve","sqlparser","unparser","utils"],"struct":["ResolvedTableReference"]};

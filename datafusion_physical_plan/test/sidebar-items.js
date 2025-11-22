@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["aggr_test_schema","assert_is_pending","build_table_i32","build_table_i32_two_cols","build_table_scan_i32","make_partition","make_partition_utf8","mem_exec","mem_exec_utf8","scan_partitioned","scan_partitioned_utf8"],"mod":["exec"],"struct":["TestMemoryExec","TestPartitionStream"]};

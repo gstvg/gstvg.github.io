@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_evaluate_to_const","check_unique_keys","get_element_type","get_first_array_ref","make_map_array_internal","make_map_batch","make_map_batch_internal","map","map_udf"],"struct":["MapFunc"]};

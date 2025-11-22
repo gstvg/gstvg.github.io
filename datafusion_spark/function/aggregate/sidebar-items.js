@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["avg","functions"],"mod":["avg","expr_fn"]};

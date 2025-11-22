@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cast_between_timestamp","is_supported_binary_type","is_supported_dictionary_type","is_supported_numeric_type","is_supported_string_type","is_supported_type","try_cast_binary","try_cast_dictionary","try_cast_literal_to_type","try_cast_numeric_literal","try_cast_string_literal"]};

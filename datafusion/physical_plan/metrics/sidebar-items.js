@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["MetricType","MetricValue"],"struct":["BaselineMetrics","Count","ExecutionPlanMetricsSet","Gauge","Label","Metric","MetricBuilder","MetricsSet","PruningMetrics","RatioMetrics","ScopedTimerGuard","SpillMetrics","SplitMetrics","Time","Timestamp"],"trait":["CustomMetricValue","RecordOutput"]};

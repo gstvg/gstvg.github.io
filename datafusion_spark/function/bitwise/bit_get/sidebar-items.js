@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["spark_bit_get","spark_bit_get_inner"],"struct":["SparkBitGet"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ReversedUDAF","SetMonotonicity"],"fn":["udaf_default_display_name","udaf_default_human_display","udaf_default_return_field","udaf_default_schema_name","udaf_default_window_function_display_name","udaf_default_window_function_schema_name"],"struct":["AggregateUDF","AliasedAggregateUDFImpl","StatisticsArgs"],"trait":["AggregateUDFImpl"]};

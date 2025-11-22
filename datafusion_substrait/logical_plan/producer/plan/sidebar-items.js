@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_subquery_alias","to_substrait_plan"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_substrait_rel","is_nullable","to_field"]};

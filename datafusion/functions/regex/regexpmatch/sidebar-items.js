@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["regexp_match"],"struct":["RegexpMatchFunc"]};

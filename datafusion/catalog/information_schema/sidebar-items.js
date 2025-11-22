@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INFORMATION_SCHEMA","INFORMATION_SCHEMA_TABLES"],"struct":["InformationSchemaProvider"]};

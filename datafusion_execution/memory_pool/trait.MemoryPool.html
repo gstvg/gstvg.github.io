@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Tracks and potentially limits memory use across operators during execution."><title>MemoryPool in datafusion_execution::memory_pool - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_execution" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">MemoryPool</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_execution/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_execution/index.html">datafusion_<wbr>execution</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Memory<wbr>Pool</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#memory-management-overview" title="Memory Management Overview">Memory Management Overview</a></li><li><a href="#memory-management-design" title="Memory Management Design">Memory Management Design</a></li><li><a href="#how-memorypool-works-by-example" title="How MemoryPool works by example">How MemoryPool works by example</a></li><li><a href="#related-structs" title="Related Structs">Related Structs</a><ul><li><a href="#relationship-diagram" title="Relationship Diagram">Relationship Diagram</a></li></ul></li><li><a href="#implementing-memorypool" title="Implementing `MemoryPool`">Implementing <code>MemoryPool</code></a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.grow" title="grow">grow</a></li><li><a href="#tymethod.reserved" title="reserved">reserved</a></li><li><a href="#tymethod.shrink" title="shrink">shrink</a></li><li><a href="#tymethod.try_grow" title="try_grow">try_grow</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.memory_limit" title="memory_limit">memory_limit</a></li><li><a href="#method.register" title="register">register</a></li><li><a href="#method.unregister" title="unregister">unregister</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>execution::<wbr>memory_<wbr>pool</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_execution</a>::<wbr><a href="index.html">memory_pool</a></div><h1>Trait <span class="trait">Memory<wbr>Pool</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_execution/memory_pool/mod.rs.html#179-216">Source</a> </span></div><pre class="rust item-decl"><code>pub trait MemoryPool:
+    <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a> {
+    // Required methods
+    fn <a href="#tymethod.grow" class="fn">grow</a>(&amp;self, reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>, additional: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>);
+<span class="item-spacer"></span>    fn <a href="#tymethod.shrink" class="fn">shrink</a>(&amp;self, reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>, shrink: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>);
+<span class="item-spacer"></span>    fn <a href="#tymethod.try_grow" class="fn">try_grow</a>(
+        &amp;self,
+        reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>,
+        additional: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    ) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.reserved" class="fn">reserved</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>;
+
+    // Provided methods
+    fn <a href="#method.register" class="fn">register</a>(&amp;self, _consumer: &amp;<a class="struct" href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer">MemoryConsumer</a>) { ... }
+<span class="item-spacer"></span>    fn <a href="#method.unregister" class="fn">unregister</a>(&amp;self, _consumer: &amp;<a class="struct" href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer">MemoryConsumer</a>) { ... }
+<span class="item-spacer"></span>    fn <a href="#method.memory_limit" class="fn">memory_limit</a>(&amp;self) -&gt; <a class="enum" href="enum.MemoryLimit.html" title="enum datafusion_execution::memory_pool::MemoryLimit">MemoryLimit</a> { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Tracks and potentially limits memory use across operators during execution.</p>
+<h2 id="memory-management-overview"><a class="doc-anchor" href="#memory-management-overview">§</a>Memory Management Overview</h2>
+<p>DataFusion is a streaming query engine, processing most queries without
+buffering the entire input. Most operators require a fixed amount of memory
+based on the schema and target batch size. However, certain operations such
+as sorting and grouping/joining, require buffering intermediate results,
+which can require memory proportional to the number of input rows.</p>
+<p>Rather than tracking all allocations, DataFusion takes a pragmatic approach:
+Intermediate memory used as data streams through the system is not accounted
+(it assumed to be “small”) but the large consumers of memory must register
+and constrain their use. This design trades off the additional code
+complexity of memory tracking with limiting resource usage.</p>
+<p>When limiting memory with a <code>MemoryPool</code> you should typically reserve some
+overhead (e.g. 10%) for the “small” memory allocations that are not tracked.</p>
+<h2 id="memory-management-design"><a class="doc-anchor" href="#memory-management-design">§</a>Memory Management Design</h2>
+<p>As explained above, DataFusion’s design ONLY limits operators that require
+“large” amounts of memory (proportional to number of input rows), such as
+<code>GroupByHashExec</code>. It does NOT track and limit memory used internally by
+other operators such as <code>DataSourceExec</code> or the <code>RecordBatch</code>es that flow
+between operators. Furthermore, operators should not reserve memory for the
+batches they produce. Instead, if a consumer operator needs to hold batches
+from its producers in memory for an extended period, it is the consumer
+operator’s responsibility to reserve the necessary memory for those batches.</p>
+<p>In order to avoid allocating memory until the OS or the container system
+kills the process, DataFusion <code>ExecutionPlan</code>s (operators) that consume
+large amounts of memory must first request their desired allocation from a
+<a href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool"><code>MemoryPool</code></a> before allocating more.  The request is typically managed via
+a  <a href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation"><code>MemoryReservation</code></a> and <a href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer"><code>MemoryConsumer</code></a>.</p>
+<p>If the allocation is successful, the operator should proceed and allocate
+the desired memory. If the allocation fails, the operator must either first
+free memory (e.g. by spilling to local disk) and try again, or error.</p>
+<p>Note that a <code>MemoryPool</code> can be shared by concurrently executing plans,
+which can be used to control memory usage in a multi-tenant system.</p>
+<h2 id="how-memorypool-works-by-example"><a class="doc-anchor" href="#how-memorypool-works-by-example">§</a>How MemoryPool works by example</h2>
+<p>Scenario 1:
+For <code>Filter</code> operator, <code>RecordBatch</code>es will stream through it, so it
+don’t have to keep track of memory usage through <a href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool"><code>MemoryPool</code></a>.</p>
+<p>Scenario 2:
+For <code>CrossJoin</code> operator, if the input size gets larger, the intermediate
+state will also grow. So <code>CrossJoin</code> operator will use <a href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool"><code>MemoryPool</code></a> to
+limit the memory usage.
+2.1 <code>CrossJoin</code> operator has read a new batch, asked memory pool for
+additional memory. Memory pool updates the usage and returns success.
+2.2 <code>CrossJoin</code> has read another batch, and tries to reserve more memory
+again, memory pool does not have enough memory. Since <code>CrossJoin</code> operator
+has not implemented spilling, it will stop execution and return an error.</p>
+<p>Scenario 3:
+For <code>Aggregate</code> operator, its intermediate states will also accumulate as
+the input size gets larger, but with spilling capability. When it tries to
+reserve more memory from the memory pool, and the memory pool has already
+reached the memory limit, it will return an error. Then, <code>Aggregate</code>
+operator will spill the intermediate buffers to disk, and release memory
+from the memory pool, and continue to retry memory reservation.</p>
+<h2 id="related-structs"><a class="doc-anchor" href="#related-structs">§</a>Related Structs</h2>
+<p>To better understand memory management in DataFusion, here are the key structs
+and their relationships:</p>
+<ul>
+<li><a href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer"><code>MemoryConsumer</code></a>: A named allocation traced by a particular operator. If an
+execution is parallelized, and there are multiple partitions of the same
+operator, each partition will have a separate <code>MemoryConsumer</code>.</li>
+<li><code>SharedRegistration</code>: A registration of a <code>MemoryConsumer</code> with a <code>MemoryPool</code>.
+<code>SharedRegistration</code> and <code>MemoryPool</code> have a many-to-one relationship. <code>MemoryPool</code>
+implementation can decide how to allocate memory based on the registered consumers.
+(e.g. <code>FairSpillPool</code> will try to share available memory evenly among all registered
+consumers)</li>
+<li><a href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation"><code>MemoryReservation</code></a>: Each <code>MemoryConsumer</code>/operator can have multiple
+<code>MemoryReservation</code>s for different internal data structures. The relationship
+between <code>MemoryConsumer</code> and <code>MemoryReservation</code> is one-to-many. This design
+enables cleaner operator implementations:
+<ul>
+<li>Different <code>MemoryReservation</code>s can be used for different purposes</li>
+<li><code>MemoryReservation</code> follows RAII principles - to release a reservation,
+simply drop the <code>MemoryReservation</code> object. When all <code>MemoryReservation</code>s
+for a <code>SharedRegistration</code> are dropped, the <code>SharedRegistration</code> is dropped
+when its reference count reaches zero, automatically unregistering the
+<code>MemoryConsumer</code> from the <code>MemoryPool</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="relationship-diagram"><a class="doc-anchor" href="#relationship-diagram">§</a>Relationship Diagram</h3><div class="example-wrap"><pre class="language-text"><code>┌──────────────────┐     ┌──────────────────┐
+│MemoryReservation │     │MemoryReservation │
+└───┬──────────────┘     └──────────────────┘ ......
+    │belongs to                    │
+    │      ┌───────────────────────┘           │  │
+    │      │                                   │  │
+    ▼      ▼                                   ▼  ▼
+┌────────────────────────┐       ┌────────────────────────┐
+│   SharedRegistration   │       │   SharedRegistration   │
+│   ┌────────────────┐   │       │   ┌────────────────┐   │
+│   │                │   │       │   │                │   │
+│   │ MemoryConsumer │   │       │   │ MemoryConsumer │   │
+│   │                │   │       │   │                │   │
+│   └────────────────┘   │       │   └────────────────┘   │
+└────────────┬───────────┘       └────────────┬───────────┘
+             │                                │
+             │                        register│into
+             │                                │
+             └─────────────┐   ┌──────────────┘
+                           │   │
+                           ▼   ▼
+   ╔═══════════════════════════════════════════════════╗
+   ║                                                   ║
+   ║                    MemoryPool                     ║
+   ║                                                   ║
+   ╚═══════════════════════════════════════════════════╝</code></pre></div>
+<p>For example, there are two parallel partitions of an operator X: each partition
+corresponds to a <code>MemoryConsumer</code> in the above diagram. Inside each partition of
+operator X, there are typically several <code>MemoryReservation</code>s - one for each
+internal data structure that needs memory tracking (e.g., 1 reservation for the hash
+table, and 1 reservation for buffered input, etc.).</p>
+<h2 id="implementing-memorypool"><a class="doc-anchor" href="#implementing-memorypool">§</a>Implementing <code>MemoryPool</code></h2>
+<p>You can implement a custom allocation policy by implementing the
+<a href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool"><code>MemoryPool</code></a> trait and configuring a <code>SessionContext</code> appropriately.
+However, DataFusion comes with the following simple memory pool implementations that
+handle many common cases:</p>
+<ul>
+<li>
+<p><a href="struct.UnboundedMemoryPool.html" title="struct datafusion_execution::memory_pool::UnboundedMemoryPool"><code>UnboundedMemoryPool</code></a>: no memory limits (the default)</p>
+</li>
+<li>
+<p><a href="struct.GreedyMemoryPool.html" title="struct datafusion_execution::memory_pool::GreedyMemoryPool"><code>GreedyMemoryPool</code></a>: Limits memory usage to a fixed size using a “first
+come first served” policy</p>
+</li>
+<li>
+<p><a href="struct.FairSpillPool.html" title="struct datafusion_execution::memory_pool::FairSpillPool"><code>FairSpillPool</code></a>: Limits memory usage to a fixed size, allocating memory
+to all spilling operators fairly</p>
+</li>
+<li>
+<p><a href="struct.TrackConsumersPool.html" title="struct datafusion_execution::memory_pool::TrackConsumersPool"><code>TrackConsumersPool</code></a>: Wraps another <a href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool"><code>MemoryPool</code></a> and tracks consumers,
+providing better error messages on the largest memory users.</p>
+</li>
+</ul>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.grow" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#193">Source</a><h4 class="code-header">fn <a href="#tymethod.grow" class="fn">grow</a>(&amp;self, reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>, additional: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>)</h4></section></summary><div class="docblock"><p>Infallibly grow the provided <code>reservation</code> by <code>additional</code> bytes</p>
+<p>This must always succeed</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.shrink" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#196">Source</a><h4 class="code-header">fn <a href="#tymethod.shrink" class="fn">shrink</a>(&amp;self, reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>, shrink: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>)</h4></section></summary><div class="docblock"><p>Infallibly shrink the provided <code>reservation</code> by <code>shrink</code> bytes</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.try_grow" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#201">Source</a><h4 class="code-header">fn <a href="#tymethod.try_grow" class="fn">try_grow</a>(
+    &amp;self,
+    reservation: &amp;<a class="struct" href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation">MemoryReservation</a>,
+    additional: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;</h4></section></summary><div class="docblock"><p>Attempt to grow the provided <code>reservation</code> by <code>additional</code> bytes</p>
+<p>On error the <code>allocation</code> will not be increased in size</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.reserved" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#204">Source</a><h4 class="code-header">fn <a href="#tymethod.reserved" class="fn">reserved</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a></h4></section></summary><div class="docblock"><p>Return the total amount of memory reserved</p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.register" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#183">Source</a><h4 class="code-header">fn <a href="#method.register" class="fn">register</a>(&amp;self, _consumer: &amp;<a class="struct" href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer">MemoryConsumer</a>)</h4></section></summary><div class="docblock"><p>Registers a new <a href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer"><code>MemoryConsumer</code></a></p>
+<p>Note: Subsequent calls to <a href="trait.MemoryPool.html#tymethod.grow"><code>Self::grow</code></a> must be made to reserve memory</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.unregister" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#188">Source</a><h4 class="code-header">fn <a href="#method.unregister" class="fn">unregister</a>(&amp;self, _consumer: &amp;<a class="struct" href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer">MemoryConsumer</a>)</h4></section></summary><div class="docblock"><p>Records the destruction of a <a href="struct.MemoryReservation.html" title="struct datafusion_execution::memory_pool::MemoryReservation"><code>MemoryReservation</code></a> with <a href="struct.MemoryConsumer.html" title="struct datafusion_execution::memory_pool::MemoryConsumer"><code>MemoryConsumer</code></a></p>
+<p>Note: Prior calls to <a href="trait.MemoryPool.html#tymethod.shrink"><code>Self::shrink</code></a> must be made to free any reserved memory</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.memory_limit" class="method"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/mod.rs.html#213-215">Source</a><h4 class="code-header">fn <a href="#method.memory_limit" class="fn">memory_limit</a>(&amp;self) -&gt; <a class="enum" href="enum.MemoryLimit.html" title="enum datafusion_execution::memory_pool::MemoryLimit">MemoryLimit</a></h4></section></summary><div class="docblock"><p>Return the memory limit of the pool</p>
+<p>The default implementation of <code>MemoryPool::memory_limit</code>
+will return <code>MemoryLimit::Unknown</code>.
+If you are using your custom memory pool, but have the requirement to
+know the memory usage limit of the pool, please implement this method
+to return it(<code>Memory::Finite(limit)</code>).</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-MemoryPool-for-FairSpillPool" class="impl"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/pool.rs.html#172-250">Source</a><a href="#impl-MemoryPool-for-FairSpillPool" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool">MemoryPool</a> for <a class="struct" href="struct.FairSpillPool.html" title="struct datafusion_execution::memory_pool::FairSpillPool">FairSpillPool</a></h3></section><section id="impl-MemoryPool-for-GreedyMemoryPool" class="impl"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/pool.rs.html#81-113">Source</a><a href="#impl-MemoryPool-for-GreedyMemoryPool" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool">MemoryPool</a> for <a class="struct" href="struct.GreedyMemoryPool.html" title="struct datafusion_execution::memory_pool::GreedyMemoryPool">GreedyMemoryPool</a></h3></section><section id="impl-MemoryPool-for-UnboundedMemoryPool" class="impl"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/pool.rs.html#36-57">Source</a><a href="#impl-MemoryPool-for-UnboundedMemoryPool" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool">MemoryPool</a> for <a class="struct" href="struct.UnboundedMemoryPool.html" title="struct datafusion_execution::memory_pool::UnboundedMemoryPool">UnboundedMemoryPool</a></h3></section><section id="impl-MemoryPool-for-TrackConsumersPool%3CI%3E" class="impl"><a class="src rightside" href="../../src/datafusion_execution/memory_pool/pool.rs.html#414-493">Source</a><a href="#impl-MemoryPool-for-TrackConsumersPool%3CI%3E" class="anchor">§</a><h3 class="code-header">impl&lt;I: <a class="trait" href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool">MemoryPool</a>&gt; <a class="trait" href="trait.MemoryPool.html" title="trait datafusion_execution::memory_pool::MemoryPool">MemoryPool</a> for <a class="struct" href="struct.TrackConsumersPool.html" title="struct datafusion_execution::memory_pool::TrackConsumersPool">TrackConsumersPool</a>&lt;I&gt;</h3></section></div><script src="../../trait.impl/datafusion_execution/memory_pool/trait.MemoryPool.js" async></script></section></div></main></body></html>

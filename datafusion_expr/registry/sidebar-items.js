@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["MemoryFunctionRegistry"],"trait":["FunctionRegistry","SerializerRegistry"]};

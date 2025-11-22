@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_join","to_substrait_join_expr","to_substrait_jointype"]};

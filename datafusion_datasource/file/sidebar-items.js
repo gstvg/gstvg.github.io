@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["as_file_source"],"trait":["FileSource"]};

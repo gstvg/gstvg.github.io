@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DataFusionError","SchemaError"],"fn":["add_possible_columns_to_diag","field_not_found","unqualified_field_not_found"],"macro":["_schema_err","make_error"],"struct":["DataFusionErrorBuilder"],"type":["GenericError","Result","SharedResult"]};

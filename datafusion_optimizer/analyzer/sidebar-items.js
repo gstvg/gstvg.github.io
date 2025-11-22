@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["function_rewrite","resolve_grouping_function","type_coercion"],"struct":["Analyzer"],"trait":["AnalyzerRule"]};

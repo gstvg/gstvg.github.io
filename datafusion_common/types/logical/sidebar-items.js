@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["TypeParameter","TypeSignature"],"trait":["LogicalType"],"type":["LogicalTypeRef"]};

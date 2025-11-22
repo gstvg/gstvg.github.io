@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`GroupsAccumulator` implements a single aggregate (e.g. AVG) and stores the state for all groups internally."><title>GroupsAccumulator in datafusion_expr_common::groups_accumulator - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_expr_common" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">GroupsAccumulator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_expr_common/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_expr_common/index.html">datafusion_<wbr>expr_<wbr>common</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Groups<wbr>Accumulator</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#notes-on-implementing-groupsaccumulator" title="Notes on Implementing `GroupsAccumulator`">Notes on Implementing <code>GroupsAccumulator</code></a></li><li><a href="#details" title="Details">Details</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.evaluate" title="evaluate">evaluate</a></li><li><a href="#tymethod.merge_batch" title="merge_batch">merge_batch</a></li><li><a href="#tymethod.size" title="size">size</a></li><li><a href="#tymethod.state" title="state">state</a></li><li><a href="#tymethod.update_batch" title="update_batch">update_batch</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.convert_to_state" title="convert_to_state">convert_to_state</a></li><li><a href="#method.supports_convert_to_state" title="supports_convert_to_state">supports_convert_to_state</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>expr_<wbr>common::<wbr>groups_<wbr>accumulator</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_expr_common</a>::<wbr><a href="index.html">groups_accumulator</a></div><h1>Trait <span class="trait">Groups<wbr>Accumulator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#108-253">Source</a> </span></div><pre class="rust item-decl"><code>pub trait GroupsAccumulator: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> {
+    // Required methods
+    fn <a href="#tymethod.update_batch" class="fn">update_batch</a>(
+        &amp;mut self,
+        values: &amp;[ArrayRef],
+        group_indices: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>],
+        opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+        total_num_groups: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    ) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.evaluate" class="fn">evaluate</a>(&amp;mut self, emit_to: <a class="enum" href="enum.EmitTo.html" title="enum datafusion_expr_common::groups_accumulator::EmitTo">EmitTo</a>) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.state" class="fn">state</a>(&amp;mut self, emit_to: <a class="enum" href="enum.EmitTo.html" title="enum datafusion_expr_common::groups_accumulator::EmitTo">EmitTo</a>) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;ArrayRef&gt;&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.merge_batch" class="fn">merge_batch</a>(
+        &amp;mut self,
+        values: &amp;[ArrayRef],
+        group_indices: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>],
+        opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+        total_num_groups: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    ) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.size" class="fn">size</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>;
+
+    // Provided methods
+    fn <a href="#method.convert_to_state" class="fn">convert_to_state</a>(
+        &amp;self,
+        _values: &amp;[ArrayRef],
+        _opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+    ) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;ArrayRef&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.supports_convert_to_state" class="fn">supports_convert_to_state</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><code>GroupsAccumulator</code> implements a single aggregate (e.g. AVG) and
+stores the state for <em>all</em> groups internally.</p>
+<p>Logically, a <a href="trait.GroupsAccumulator.html" title="trait datafusion_expr_common::groups_accumulator::GroupsAccumulator"><code>GroupsAccumulator</code></a> stores a mapping from each group index to
+the state of the aggregate for that group. For example an implementation for
+<code>min</code> might look like</p>
+<div class="example-wrap"><pre class="language-text"><code>   ┌─────┐
+   │  0  │───────────▶   100
+   ├─────┤
+   │  1  │───────────▶   200
+   └─────┘
+     ...                 ...
+   ┌─────┐
+   │ N-2 │───────────▶    50
+   ├─────┤
+   │ N-1 │───────────▶   200
+   └─────┘
+
+
+ Logical group      Current Min
+    number          value for that
+                    group</code></pre></div><h2 id="notes-on-implementing-groupsaccumulator"><a class="doc-anchor" href="#notes-on-implementing-groupsaccumulator">§</a>Notes on Implementing <code>GroupsAccumulator</code></h2>
+<p>All aggregates must first implement the simpler <a href="../accumulator/trait.Accumulator.html" title="trait datafusion_expr_common::accumulator::Accumulator"><code>Accumulator</code></a> trait, which
+handles state for a single group. Implementing <code>GroupsAccumulator</code> is
+optional and is harder to implement than <code>Accumulator</code>, but can be much
+faster for queries with many group values.  See the <a href="https://arrow.apache.org/blog/2023/08/05/datafusion_fast_grouping/">Aggregating Millions of
+Groups Fast blog</a> for more background.</p>
+<p><a href="https://docs.rs/datafusion/latest/datafusion/physical_expr/struct.NullState.html"><code>NullState</code></a> can help keep the state for groups that have not seen any
+values and produce the correct output for those groups.</p>
+<h2 id="details"><a class="doc-anchor" href="#details">§</a>Details</h2>
+<p>Each group is assigned a <code>group_index</code> by the hash table and each
+accumulator manages the specific state, one per <code>group_index</code>.</p>
+<p><code>group_index</code>es are contiguous (there aren’t gaps), and thus it is
+expected that each <code>GroupsAccumulator</code> will use something like <code>Vec&lt;..&gt;</code>
+to store the group states.</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.update_batch" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#129-135">Source</a><h4 class="code-header">fn <a href="#tymethod.update_batch" class="fn">update_batch</a>(
+    &amp;mut self,
+    values: &amp;[ArrayRef],
+    group_indices: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>],
+    opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+    total_num_groups: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;</h4></section></summary><div class="docblock"><p>Updates the accumulator’s state from its arguments, encoded as
+a vector of [<code>ArrayRef</code>]s.</p>
+<ul>
+<li>
+<p><code>values</code>: the input arguments to the accumulator</p>
+</li>
+<li>
+<p><code>group_indices</code>: The group indices to which each row in <code>values</code> belongs.</p>
+</li>
+<li>
+<p><code>opt_filter</code>: if present, only update aggregate state using
+<code>values[i]</code> if <code>opt_filter[i]</code> is true</p>
+</li>
+<li>
+<p><code>total_num_groups</code>: the number of groups (the largest
+group_index is thus <code>total_num_groups - 1</code>).</p>
+</li>
+</ul>
+<p>Note that subsequent calls to update_batch may have larger
+total_num_groups as new groups are seen.</p>
+<p>See <a href="https://docs.rs/datafusion/latest/datafusion/physical_expr/struct.NullState.html"><code>NullState</code></a> to help keep the state for groups that have not seen any
+values and produce the correct output for those groups.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.evaluate" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#158">Source</a><h4 class="code-header">fn <a href="#tymethod.evaluate" class="fn">evaluate</a>(&amp;mut self, emit_to: <a class="enum" href="enum.EmitTo.html" title="enum datafusion_expr_common::groups_accumulator::EmitTo">EmitTo</a>) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt;</h4></section></summary><div class="docblock"><p>Returns the final aggregate value for each group as a single
+<code>RecordBatch</code>, resetting the internal state.</p>
+<p>The rows returned <em>must</em> be in group_index order: The value
+for group_index 0, followed by 1, etc.  Any group_index that
+did not have values, should be null.</p>
+<p>For example, a <code>SUM</code> accumulator maintains a running sum for
+each group, and <code>evaluate</code> will produce that running sum as
+its output for all groups, in group_index order</p>
+<p>If <code>emit_to</code> is <a href="enum.EmitTo.html#variant.All" title="variant datafusion_expr_common::groups_accumulator::EmitTo::All"><code>EmitTo::All</code></a>, the accumulator should
+return all groups and release / reset its internal state
+equivalent to when it was first created.</p>
+<p>If <code>emit_to</code> is <a href="enum.EmitTo.html#variant.First" title="variant datafusion_expr_common::groups_accumulator::EmitTo::First"><code>EmitTo::First</code></a>, only the first <code>n</code> groups
+should be emitted and the state for those first groups
+removed. State for the remaining groups must be retained for
+future use. The group_indices on subsequent calls to
+<code>update_batch</code> or <code>merge_batch</code> will be shifted down by
+<code>n</code>. See <a href="enum.EmitTo.html#variant.First" title="variant datafusion_expr_common::groups_accumulator::EmitTo::First"><code>EmitTo::First</code></a> for more details.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.state" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#176">Source</a><h4 class="code-header">fn <a href="#tymethod.state" class="fn">state</a>(&amp;mut self, emit_to: <a class="enum" href="enum.EmitTo.html" title="enum datafusion_expr_common::groups_accumulator::EmitTo">EmitTo</a>) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;ArrayRef&gt;&gt;</h4></section></summary><div class="docblock"><p>Returns the intermediate aggregate state for this accumulator,
+used for multi-phase grouping, resetting its internal state.</p>
+<p>See <a href="../accumulator/trait.Accumulator.html#tymethod.state" title="method datafusion_expr_common::accumulator::Accumulator::state"><code>Accumulator::state</code></a> for more information on multi-phase
+aggregation.</p>
+<p>For example, <code>AVG</code> might return two arrays: <code>SUM</code> and <code>COUNT</code>
+but the <code>MIN</code> aggregate would just return a single array.</p>
+<p>Note more sophisticated internal state can be passed as
+single <code>StructArray</code> rather than multiple arrays.</p>
+<p>See <a href="trait.GroupsAccumulator.html#tymethod.evaluate"><code>Self::evaluate</code></a> for details on the required output
+order and <code>emit_to</code>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.merge_batch" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#190-196">Source</a><h4 class="code-header">fn <a href="#tymethod.merge_batch" class="fn">merge_batch</a>(
+    &amp;mut self,
+    values: &amp;[ArrayRef],
+    group_indices: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>],
+    opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+    total_num_groups: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;</h4></section></summary><div class="docblock"><p>Merges intermediate state (the output from <a href="trait.GroupsAccumulator.html#tymethod.state"><code>Self::state</code></a>)
+into this accumulator’s current state.</p>
+<p>For some aggregates (such as <code>SUM</code>), <code>merge_batch</code> is the same
+as <code>update_batch</code>, but for some aggregates (such as <code>COUNT</code>,
+where the partial counts must be summed) the operations
+differ. See <a href="trait.GroupsAccumulator.html#tymethod.state"><code>Self::state</code></a> for more details on how state is
+used and merged.</p>
+<ul>
+<li><code>values</code>: arrays produced from previously calling <code>state</code> on other accumulators.</li>
+</ul>
+<p>Other arguments are the same as for <a href="trait.GroupsAccumulator.html#tymethod.update_batch"><code>Self::update_batch</code></a>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.size" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#252">Source</a><h4 class="code-header">fn <a href="#tymethod.size" class="fn">size</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a></h4></section></summary><div class="docblock"><p>Amount of memory used to store the state of this accumulator,
+in bytes.</p>
+<p>This function is called once per batch, so it should be <code>O(n)</code> to
+compute, not <code>O(num_groups)</code></p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.convert_to_state" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#233-239">Source</a><h4 class="code-header">fn <a href="#method.convert_to_state" class="fn">convert_to_state</a>(
+    &amp;self,
+    _values: &amp;[ArrayRef],
+    _opt_filter: <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;BooleanArray&gt;,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;ArrayRef&gt;&gt;</h4></section></summary><div class="docblock"><p>Converts an input batch directly to the intermediate aggregate state.</p>
+<p>This is the equivalent of treating each input row as its own group. It
+is invoked when the Partial phase of a multi-phase aggregation is not
+reducing the cardinality enough to warrant spending more effort on
+pre-aggregation (see <code>Background</code> section below), and switches to
+passing intermediate state directly on to the next aggregation phase.</p>
+<p>Examples:</p>
+<ul>
+<li><code>COUNT</code>: an array of 1s for each row in the input batch.</li>
+<li><code>SUM/MIN/MAX</code>: the input values themselves.</li>
+</ul>
+<h5 id="arguments"><a class="doc-anchor" href="#arguments">§</a>Arguments</h5>
+<ul>
+<li><code>values</code>: the input arguments to the accumulator</li>
+<li><code>opt_filter</code>: if present, any row where <code>opt_filter[i]</code> is false should be ignored</li>
+</ul>
+<h5 id="background"><a class="doc-anchor" href="#background">§</a>Background</h5>
+<p>In a multi-phase aggregation (see <a href="../accumulator/trait.Accumulator.html#tymethod.state" title="method datafusion_expr_common::accumulator::Accumulator::state"><code>Accumulator::state</code></a>), the initial
+Partial phase reduces the cardinality of the input data as soon as
+possible in the plan.</p>
+<p>This strategy is very effective for queries with a small number of
+groups, as most of the data is aggregated immediately and only a small
+amount of data must be repartitioned (see <a href="../accumulator/trait.Accumulator.html#tymethod.state" title="method datafusion_expr_common::accumulator::Accumulator::state"><code>Accumulator::state</code></a> for
+background)</p>
+<p>However, for queries with a large number of groups, the Partial phase
+often does not reduce the cardinality enough to warrant the memory and
+CPU cost of actually performing the aggregation. For such cases, the
+HashAggregate operator will dynamically switch to passing intermediate
+state directly to the next aggregation phase with minimal processing
+using this method.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.supports_convert_to_state" class="method"><a class="src rightside" href="../../src/datafusion_expr_common/groups_accumulator.rs.html#243-245">Source</a><h4 class="code-header">fn <a href="#method.supports_convert_to_state" class="fn">supports_convert_to_state</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Returns <code>true</code> if <a href="trait.GroupsAccumulator.html#method.convert_to_state"><code>Self::convert_to_state</code></a> is implemented to support
+intermediate aggregate state conversion.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../../trait.impl/datafusion_expr_common/groups_accumulator/trait.GroupsAccumulator.js" async></script></section></div></main></body></html>

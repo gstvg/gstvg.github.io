@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Convert one or more `ArrayRef` of the same type into a `ListArray` or ‘LargeListArray’ depending on the offset size."><title>array_array in datafusion_functions_nested::make_array - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_functions_nested" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">array_array</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_functions_nested/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_functions_nested/index.html">datafusion_<wbr>functions_<wbr>nested</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">array_<wbr>array</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#example-non-nested" title="Example (non nested)">Example (non nested)</a></li><li><a href="#example-nested" title="Example (nested)">Example (nested)</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>functions_<wbr>nested::<wbr>make_<wbr>array</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_functions_nested</a>::<wbr><a href="index.html">make_array</a></div><h1>Function <span class="fn">array_<wbr>array</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_functions_nested/make_array.rs.html#210-260">Source</a> </span></div><pre class="rust item-decl"><code>fn array_array&lt;O: OffsetSizeTrait&gt;(
+    args: &amp;[ArrayRef],
+    data_type: DataType,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Convert one or more [<code>ArrayRef</code>] of the same type into a
+<code>ListArray</code> or ‘LargeListArray’ depending on the offset size.</p>
+<h2 id="example-non-nested"><a class="doc-anchor" href="#example-non-nested">§</a>Example (non nested)</h2>
+<p>Calling <code>array(col1, col2)</code> where col1 and col2 are non nested
+would return a single new <code>ListArray</code>, where each row was a list
+of 2 elements:</p>
+<div class="example-wrap"><pre class="language-text"><code>┌─────────┐   ┌─────────┐           ┌──────────────┐
+│ ┌─────┐ │   │ ┌─────┐ │           │ ┌──────────┐ │
+│ │  A  │ │   │ │  X  │ │           │ │  [A, X]  │ │
+│ ├─────┤ │   │ ├─────┤ │           │ ├──────────┤ │
+│ │NULL │ │   │ │  Y  │ │──────────▶│ │[NULL, Y] │ │
+│ ├─────┤ │   │ ├─────┤ │           │ ├──────────┤ │
+│ │  C  │ │   │ │  Z  │ │           │ │  [C, Z]  │ │
+│ └─────┘ │   │ └─────┘ │           │ └──────────┘ │
+└─────────┘   └─────────┘           └──────────────┘
+  col1           col2                    output</code></pre></div><h2 id="example-nested"><a class="doc-anchor" href="#example-nested">§</a>Example (nested)</h2>
+<p>Calling <code>array(col1, col2)</code> where col1 and col2 are lists
+would return a single new <code>ListArray</code>, where each row was a list
+of the corresponding elements of col1 and col2.</p>
+<div class="example-wrap"><pre class="language-text"><code>┌──────────────┐   ┌──────────────┐        ┌─────────────────────────────┐
+│ ┌──────────┐ │   │ ┌──────────┐ │        │ ┌────────────────────────┐  │
+│ │  [A, X]  │ │   │ │    []    │ │        │ │    [[A, X], []]        │  │
+│ ├──────────┤ │   │ ├──────────┤ │        │ ├────────────────────────┤  │
+│ │[NULL, Y] │ │   │ │[Q, R, S] │ │───────▶│ │ [[NULL, Y], [Q, R, S]] │  │
+│ ├──────────┤ │   │ ├──────────┤ │        │ ├────────────────────────│  │
+│ │  [C, Z]  │ │   │ │   NULL   │ │        │ │    [[C, Z], NULL]      │  │
+│ └──────────┘ │   │ └──────────┘ │        │ └────────────────────────┘  │
+└──────────────┘   └──────────────┘        └─────────────────────────────┘
+     col1               col2                         output</code></pre></div></div></details></section></div></main></body></html>

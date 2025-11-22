@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["ascii","bit_length","btrim","chr","concat","concat_ws","contains","ends_with","levenshtein","lower","ltrim","octet_length","repeat","replace","rtrim","split_part","starts_with","to_hex","trim","upper","uuid"]};

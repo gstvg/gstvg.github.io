@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Transform `CoalescePartitionsExec` + `SortExec` cascades into `SortExec`"><title>parallelize_sorts in datafusion_physical_optimizer::enforce_sorting - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_physical_optimizer" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">parallelize_sorts</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_physical_optimizer/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_physical_optimizer/index.html">datafusion_<wbr>physical_<wbr>optimizer</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>optimizer::<wbr>enforce_<wbr>sorting</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_physical_optimizer</a>::<wbr><a href="index.html">enforce_sorting</a></div><h1>Function <span class="fn">parallelize_<wbr>sorts</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_physical_optimizer/enforce_sorting/mod.rs.html#390-452">Source</a> </span></div><pre class="rust item-decl"><code>pub fn parallelize_sorts(
+    requirements: <a class="type" href="type.PlanWithCorrespondingCoalescePartitions.html" title="type datafusion_physical_optimizer::enforce_sorting::PlanWithCorrespondingCoalescePartitions">PlanWithCorrespondingCoalescePartitions</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="../../datafusion_common/tree_node/struct.Transformed.html" title="struct datafusion_common::tree_node::Transformed">Transformed</a>&lt;<a class="type" href="type.PlanWithCorrespondingCoalescePartitions.html" title="type datafusion_physical_optimizer::enforce_sorting::PlanWithCorrespondingCoalescePartitions">PlanWithCorrespondingCoalescePartitions</a>&gt;&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Transform <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a> + <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a> cascades into <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a></p>
+<ul>
+<li><a href="../../datafusion_physical_plan/sorts/sort_preserving_merge/struct.SortPreservingMergeExec.html" title="struct datafusion_physical_plan::sorts::sort_preserving_merge::SortPreservingMergeExec"><code>SortPreservingMergeExec</code></a> cascades, as illustrated below.</li>
+</ul>
+<p>A <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a> + <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a> cascade combines partitions
+first, and then sorts:</p>
+<div class="example-wrap"><pre class="language-text"><code>  ┌ ─ ─ ─ ─ ─ ┐
+   ┌─┬─┬─┐
+  ││B│A│D│... ├──┐
+   └─┴─┴─┘       │
+  └ ─ ─ ─ ─ ─ ┘  │  ┌────────────────────────┐   ┌ ─ ─ ─ ─ ─ ─ ┐   ┌────────┐    ┌ ─ ─ ─ ─ ─ ─ ─ ┐
+   Partition 1   │  │        Coalesce        │    ┌─┬─┬─┬─┬─┐      │        │     ┌─┬─┬─┬─┬─┐
+                 ├──▶(no ordering guarantees)│──▶││B│E│A│D│C│...───▶  Sort  ├───▶││A│B│C│D│E│... │
+                 │  │                        │    └─┴─┴─┴─┴─┘      │        │     └─┴─┴─┴─┴─┘
+  ┌ ─ ─ ─ ─ ─ ┐  │  └────────────────────────┘   └ ─ ─ ─ ─ ─ ─ ┘   └────────┘    └ ─ ─ ─ ─ ─ ─ ─ ┘
+   ┌─┬─┐         │                                 Partition                       Partition
+  ││E│C│ ...  ├──┘
+   └─┴─┘
+  └ ─ ─ ─ ─ ─ ┘
+   Partition 2</code></pre></div>
+<p>A <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a> + <a href="../../datafusion_physical_plan/sorts/sort_preserving_merge/struct.SortPreservingMergeExec.html" title="struct datafusion_physical_plan::sorts::sort_preserving_merge::SortPreservingMergeExec"><code>SortPreservingMergeExec</code></a> cascade sorts each partition
+first, then merges partitions while preserving the sort:</p>
+<div class="example-wrap"><pre class="language-text"><code>  ┌ ─ ─ ─ ─ ─ ┐   ┌────────┐   ┌ ─ ─ ─ ─ ─ ┐
+   ┌─┬─┬─┐        │        │    ┌─┬─┬─┐
+  ││B│A│D│... │──▶│  Sort  │──▶││A│B│D│... │──┐
+   └─┴─┴─┘        │        │    └─┴─┴─┘       │
+  └ ─ ─ ─ ─ ─ ┘   └────────┘   └ ─ ─ ─ ─ ─ ┘  │  ┌─────────────────────┐    ┌ ─ ─ ─ ─ ─ ─ ─ ┐
+   Partition 1                  Partition 1   │  │                     │     ┌─┬─┬─┬─┬─┐
+                                              ├──▶ SortPreservingMerge ├───▶││A│B│C│D│E│... │
+                                              │  │                     │     └─┴─┴─┴─┴─┘
+  ┌ ─ ─ ─ ─ ─ ┐   ┌────────┐   ┌ ─ ─ ─ ─ ─ ┐  │  └─────────────────────┘    └ ─ ─ ─ ─ ─ ─ ─ ┘
+   ┌─┬─┐          │        │    ┌─┬─┐         │                               Partition
+  ││E│C│ ...  │──▶│  Sort  ├──▶││C│E│ ...  │──┘
+   └─┴─┘          │        │    └─┴─┘
+  └ ─ ─ ─ ─ ─ ┘   └────────┘   └ ─ ─ ─ ─ ─ ┘
+   Partition 2                  Partition 2</code></pre></div>
+<p>The latter <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a> + <a href="../../datafusion_physical_plan/sorts/sort_preserving_merge/struct.SortPreservingMergeExec.html" title="struct datafusion_physical_plan::sorts::sort_preserving_merge::SortPreservingMergeExec"><code>SortPreservingMergeExec</code></a> cascade performs
+sorting first on a per-partition basis, thereby parallelizing the sort.</p>
+<p>The outcome is that plans of the form</p>
+<div class="example-wrap"><pre class="language-text"><code>     &quot;SortExec: expr=\[a@0 ASC\]&quot;,
+     &quot;  ...nodes...&quot;
+     &quot;    CoalescePartitionsExec&quot;,
+     &quot;      RepartitionExec: partitioning=RoundRobinBatch(8), input_partitions=1&quot;,</code></pre></div>
+<p>are transformed into</p>
+<div class="example-wrap"><pre class="language-text"><code>     &quot;SortPreservingMergeExec: \[a@0 ASC\]&quot;,
+     &quot;  SortExec: expr=\[a@0 ASC\]&quot;,
+     &quot;    ...nodes...&quot;
+     &quot;      RepartitionExec: partitioning=RoundRobinBatch(8), input_partitions=1&quot;,</code></pre></div>
+<p>by following connections from <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a>s to <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a>s.
+By performing sorting in parallel, we can increase performance in some
+scenarios.</p>
+<p>This optimization requires that there are no nodes between the <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a>
+and the <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a>, which requires single partitioning. Do
+not parallelize when the following scenario occurs:</p>
+<div class="example-wrap"><pre class="language-text"><code>     &quot;SortExec: expr=\[a@0 ASC\]&quot;,
+     &quot;  ...nodes requiring single partitioning...&quot;
+     &quot;    CoalescePartitionsExec&quot;,
+     &quot;      RepartitionExec: partitioning=RoundRobinBatch(8), input_partitions=1&quot;,</code></pre></div>
+<p><strong>Steps</strong></p>
+<ol>
+<li>Checks if the plan is either a <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a>, a <a href="../../datafusion_physical_plan/sorts/sort_preserving_merge/struct.SortPreservingMergeExec.html" title="struct datafusion_physical_plan::sorts::sort_preserving_merge::SortPreservingMergeExec"><code>SortPreservingMergeExec</code></a>,
+or a <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a>. Otherwise, does nothing.</li>
+<li>If the plan is a <a href="../../datafusion_physical_plan/sorts/sort/struct.SortExec.html" title="struct datafusion_physical_plan::sorts::sort::SortExec"><code>SortExec</code></a> or a final <a href="../../datafusion_physical_plan/sorts/sort_preserving_merge/struct.SortPreservingMergeExec.html" title="struct datafusion_physical_plan::sorts::sort_preserving_merge::SortPreservingMergeExec"><code>SortPreservingMergeExec</code></a>
+(i.e. output partitioning is 1):
+<ul>
+<li>Check for <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a> in children. If found, check if
+it can be removed (with possible <a href="../../datafusion_physical_plan/repartition/struct.RepartitionExec.html" title="struct datafusion_physical_plan::repartition::RepartitionExec"><code>RepartitionExec</code></a>s). If so, remove
+(see <code>remove_bottleneck_in_subplan</code>).</li>
+<li>If the plan is satisfying the ordering requirements, add a <code>SortExec</code>.</li>
+<li>Add an SPM above the plan and return.</li>
+</ul>
+</li>
+<li>If the plan is a <a href="../../datafusion_physical_plan/coalesce_partitions/struct.CoalescePartitionsExec.html" title="struct datafusion_physical_plan::coalesce_partitions::CoalescePartitionsExec"><code>CoalescePartitionsExec</code></a>:
+<ul>
+<li>Check if it can be removed (with possible <a href="../../datafusion_physical_plan/repartition/struct.RepartitionExec.html" title="struct datafusion_physical_plan::repartition::RepartitionExec"><code>RepartitionExec</code></a>s).
+If so, remove (see <code>remove_bottleneck_in_subplan</code>).</li>
+</ul>
+</li>
+</ol>
+</div></details></section></div></main></body></html>

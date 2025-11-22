@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["avg","avg_udaf","count","count_udaf","max","max_udaf","min","min_udaf","sum","sum_udaf"],"struct":["Avg","Count","Max","Min","Sum"]};

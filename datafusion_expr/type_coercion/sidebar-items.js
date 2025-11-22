@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_datetime","is_decimal","is_interval","is_null","is_signed_numeric","is_timestamp","is_utf8_or_utf8view_or_large_utf8"],"mod":["aggregates","binary","functions","other"]};

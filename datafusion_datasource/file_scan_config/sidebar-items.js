@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_dict_array","create_output_array","get_projected_output_ordering","wrap_partition_type_in_dict","wrap_partition_value_in_dict"],"struct":["FileScanConfig","FileScanConfigBuilder","PartitionColumnProjector","ZeroBufferGenerator","ZeroBufferGenerators"]};

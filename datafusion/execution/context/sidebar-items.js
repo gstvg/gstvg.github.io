@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["RegisterFunction"],"mod":["avro","csv","json","parquet"],"struct":["BadPlanVisitor","EmptySerializerRegistry","ExecutionProps","SQLOptions","SessionConfig","SessionContext","TaskContext"],"trait":["DataFilePaths","FunctionFactory","QueryPlanner"]};

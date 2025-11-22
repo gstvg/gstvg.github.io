@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["character_length","find_in_set","functions","initcap","left","lpad","reverse","right","rpad","strpos","substr","substr_index","substring","translate"],"mod":["character_length","expr_fn","find_in_set","initcap","left","lpad","planner","reverse","right","rpad","strpos","substr","substrindex","translate"]};

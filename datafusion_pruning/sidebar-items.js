@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_pruning_predicate"],"mod":["file_pruner","pruning_predicate"],"struct":["FilePruner","PredicateRewriter","PruningPredicate","RequiredColumns"],"trait":["PruningStatistics","UnhandledPredicateHook"]};

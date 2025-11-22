@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["functions","map_from_arrays","map_from_entries"],"mod":["expr_fn","map_from_arrays","map_from_entries","utils"]};

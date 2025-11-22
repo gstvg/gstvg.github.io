@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["NON_INLINED_FLAG","VALUE_MASK"],"enum":["Nulls"],"fn":["nulls_equal_to","supported_schema","supported_type"],"macro":["instantiate_primitive"],"mod":["boolean","bytes","bytes_view","primitive"],"struct":["GroupIndexView","GroupValuesColumn","VectorizedOperationBuffers"],"trait":["GroupColumn"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["starts_with"],"struct":["StartsWithFunc"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["count","count_all","count_all_window","count_distinct","count_udaf","get_count_accumulator","null_count_for_multiple_cols"],"struct":["Count","CountAccumulator","CountGroupsAccumulator","DistinctCountAccumulator","SlidingDistinctCountAccumulator"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["check_arg_count"],"static":["INTEGERS","NUMERICS"]};

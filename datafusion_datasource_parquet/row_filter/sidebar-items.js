@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_row_filter","can_expr_be_pushed_down_with_schemas","columns_sorted","pushdown_columns","size_of_columns"],"struct":["DatafusionArrowPredicate","FilterCandidate","FilterCandidateBuilder","PushdownChecker"]};

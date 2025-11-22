@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_join","contains_scalar_subquery"],"struct":["ExtractScalarSubQuery","ScalarSubqueryToJoin"]};

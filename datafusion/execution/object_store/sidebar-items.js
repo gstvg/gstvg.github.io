@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["DefaultObjectStoreRegistry","ObjectStoreUrl"],"trait":["ObjectStoreRegistry"]};

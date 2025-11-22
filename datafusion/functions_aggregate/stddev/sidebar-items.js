@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["stddev","stddev_pop","stddev_pop_udaf","stddev_udaf"],"struct":["Stddev","StddevAccumulator","StddevGroupsAccumulator","StddevPop"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_MAX_SIZE"],"fn":["is_sorted"],"macro":["cast_scalar_f64","cast_scalar_u64","impl_try_ordered_f64"],"struct":["Centroid","TDigest"],"trait":["TryIntoF64"]};

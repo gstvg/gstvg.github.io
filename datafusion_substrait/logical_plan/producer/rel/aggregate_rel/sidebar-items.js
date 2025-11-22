@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_aggregate","from_distinct","parse_flat_grouping_exprs","to_substrait_agg_measure","to_substrait_groupings"]};

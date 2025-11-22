@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["elt"],"struct":["SparkElt"]};

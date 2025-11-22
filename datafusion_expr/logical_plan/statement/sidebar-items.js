@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Statement","TransactionAccessMode","TransactionConclusion","TransactionIsolationLevel"],"struct":["Deallocate","Execute","Prepare","SetVariable","TransactionEnd","TransactionStart"]};

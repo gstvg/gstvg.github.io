@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["max","max_udaf","min","min_udaf"],"struct":["Max","MaxAccumulator","Min","MinAccumulator","MovingMax","MovingMin","SlidingMaxAccumulator","SlidingMinAccumulator"]};

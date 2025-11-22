@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["custom_argument_handler","from_between","from_binary_expr","from_like","from_scalar_function","from_unary_expr","make_binary_op_scalar_func","make_substrait_like_expr","operator_to_name","to_substrait_unary_scalar_fn"]};

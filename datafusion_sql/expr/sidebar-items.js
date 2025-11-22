@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["binary_op","function","grouping_set","identifier","order_by","subquery","substring","unary_op","value"]};

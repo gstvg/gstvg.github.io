@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["LimitExec"],"fn":["pushdown_limit_helper"],"struct":["GlobalRequirements","LimitPushdown"]};

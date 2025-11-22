@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["except_rels","from_set_rel","intersect_rels","union_rels"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cast_column","validate_struct_compatibility"]};

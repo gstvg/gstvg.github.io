@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_reserved_byte_for_record_batch","get_reserved_byte_for_record_batch_size","sort_batch"],"struct":["ExternalSorter","ExternalSorterMetrics","SortExec"]};

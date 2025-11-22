@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_udwf_window_expr","create_window_expr","get_best_fitting_window","get_ordered_partition_by_indices","get_window_mode","schema_add_window_field"],"struct":["BoundedWindowAggExec","PlainAggregateWindowExpr","StandardWindowExpr","WindowAggExec","WindowUDFExpr"],"trait":["WindowExpr"]};

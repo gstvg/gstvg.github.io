@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_interleave","col_stats_union","stats_union","union_schema"],"struct":["CombinedRecordBatchStream","InterleaveExec","UnionExec"]};

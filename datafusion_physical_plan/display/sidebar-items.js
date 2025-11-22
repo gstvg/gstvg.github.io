@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DisplayFormatType","ShowMetrics"],"fn":["display_orderings"],"struct":["DefaultDisplay","DisplayableExecutionPlan","GraphvizVisitor","IndentVisitor","ProjectSchemaDisplay","TreeRenderVisitor","VerboseDisplay"],"trait":["DisplayAs"]};

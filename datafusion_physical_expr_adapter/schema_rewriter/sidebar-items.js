@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["DefaultPhysicalExprAdapter","DefaultPhysicalExprAdapterFactory","DefaultPhysicalExprAdapterRewriter"],"trait":["PhysicalExprAdapter","PhysicalExprAdapterFactory"]};

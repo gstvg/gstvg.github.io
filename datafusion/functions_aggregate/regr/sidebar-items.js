@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["RegrType"],"fn":["regr_avgx","regr_avgx_udaf","regr_avgy","regr_avgy_udaf","regr_count","regr_count_udaf","regr_intercept","regr_intercept_udaf","regr_r2","regr_r2_udaf","regr_slope","regr_slope_udaf","regr_sxx","regr_sxx_udaf","regr_sxy","regr_sxy_udaf","regr_syy","regr_syy_udaf"],"struct":["Regr","RegrAccumulator"]};

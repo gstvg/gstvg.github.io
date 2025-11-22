@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["coerce","evaluate_expr_with_null_column","evaluates_to_null","has_all_column_refs","is_restrict_null_predicate","log_plan","replace_qualified_name"],"struct":["NamePreserver"]};

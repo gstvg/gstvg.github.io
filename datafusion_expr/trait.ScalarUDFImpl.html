@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Trait for implementing user defined scalar functions."><title>ScalarUDFImpl in datafusion_expr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_expr" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">ScalarUDFImpl</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_expr/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_expr/index.html">datafusion_<wbr>expr</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">ScalarUDF<wbr>Impl</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#basic-example" title="Basic Example">Basic Example</a></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.as_any" title="as_any">as_any</a></li><li><a href="#tymethod.invoke_with_args" title="invoke_with_args">invoke_with_args</a></li><li><a href="#tymethod.name" title="name">name</a></li><li><a href="#tymethod.return_type" title="return_type">return_type</a></li><li><a href="#tymethod.signature" title="signature">signature</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.aliases" title="aliases">aliases</a></li><li><a href="#method.coerce_types" title="coerce_types">coerce_types</a></li><li><a href="#method.conditional_arguments" title="conditional_arguments">conditional_arguments</a></li><li><a href="#method.display_name" title="display_name">display_name</a></li><li><a href="#method.documentation" title="documentation">documentation</a></li><li><a href="#method.evaluate_bounds" title="evaluate_bounds">evaluate_bounds</a></li><li><a href="#method.is_nullable" title="is_nullable">is_nullable</a></li><li><a href="#method.lambdas_parameters" title="lambdas_parameters">lambdas_parameters</a></li><li><a href="#method.output_ordering" title="output_ordering">output_ordering</a></li><li><a href="#method.preserves_lex_ordering" title="preserves_lex_ordering">preserves_lex_ordering</a></li><li><a href="#method.propagate_constraints" title="propagate_constraints">propagate_constraints</a></li><li><a href="#method.return_field_from_args" title="return_field_from_args">return_field_from_args</a></li><li><a href="#method.schema_name" title="schema_name">schema_name</a></li><li><a href="#method.short_circuits" title="short_circuits">short_circuits</a></li><li><a href="#method.simplify" title="simplify">simplify</a></li><li><a href="#method.with_updated_config" title="with_updated_config">with_updated_config</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate datafusion_<wbr>expr</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">datafusion_expr</a></div><h1>Trait <span class="trait">ScalarUDF<wbr>Impl</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_expr/udf.rs.html#827-1207">Source</a> </span></div><pre class="rust item-decl"><code>pub trait ScalarUDFImpl:
+    <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a>
+    + DynEq
+    + DynHash
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> {
+<details class="toggle type-contents-toggle"><summary class="hideme"><span>Show 21 methods</span></summary>    // Required methods
+    fn <a href="#tymethod.as_any" class="fn">as_any</a>(&amp;self) -&gt; &amp;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any">Any</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.name" class="fn">name</a>(&amp;self) -&gt; &amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.signature" class="fn">signature</a>(&amp;self) -&gt; &amp;<a class="struct" href="struct.Signature.html" title="struct datafusion_expr::Signature">Signature</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.return_type" class="fn">return_type</a>(&amp;self, arg_types: &amp;[DataType]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;DataType&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.invoke_with_args" class="fn">invoke_with_args</a>(
+        &amp;self,
+        args: <a class="struct" href="struct.ScalarFunctionArgs.html" title="struct datafusion_expr::ScalarFunctionArgs">ScalarFunctionArgs</a>,
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.ColumnarValue.html" title="enum datafusion_expr::ColumnarValue">ColumnarValue</a>&gt;;
+
+    // Provided methods
+    fn <a href="#method.aliases" class="fn">aliases</a>(&amp;self) -&gt; &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>] { ... }
+<span class="item-spacer"></span>    fn <a href="#method.display_name" class="fn">display_name</a>(&amp;self, args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.schema_name" class="fn">schema_name</a>(&amp;self, args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.with_updated_config" class="fn">with_updated_config</a>(&amp;self, _config: &amp;<a class="struct" href="../datafusion_common/config/struct.ConfigOptions.html" title="struct datafusion_common::config::ConfigOptions">ConfigOptions</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="struct.ScalarUDF.html" title="struct datafusion_expr::ScalarUDF">ScalarUDF</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.return_field_from_args" class="fn">return_field_from_args</a>(
+        &amp;self,
+        args: <a class="struct" href="struct.ReturnFieldArgs.html" title="struct datafusion_expr::ReturnFieldArgs">ReturnFieldArgs</a>&lt;'_&gt;,
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;FieldRef&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.is_nullable" class="fn">is_nullable</a>(&amp;self, _args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>], _schema: &amp;dyn <a class="trait" href="../datafusion_common/dfschema/trait.ExprSchema.html" title="trait datafusion_common::dfschema::ExprSchema">ExprSchema</a>) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.simplify" class="fn">simplify</a>(
+        &amp;self,
+        args: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;,
+        _info: &amp;dyn <a class="trait" href="simplify/trait.SimplifyInfo.html" title="trait datafusion_expr::simplify::SimplifyInfo">SimplifyInfo</a>,
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="simplify/enum.ExprSimplifyResult.html" title="enum datafusion_expr::simplify::ExprSimplifyResult">ExprSimplifyResult</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.short_circuits" class="fn">short_circuits</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.conditional_arguments" class="fn">conditional_arguments</a>&lt;'a&gt;(
+        &amp;self,
+        args: &amp;'a [<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>],
+    ) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;(<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;'a <a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;'a <a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;)&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.evaluate_bounds" class="fn">evaluate_bounds</a>(&amp;self, _input: &amp;[&amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.propagate_constraints" class="fn">propagate_constraints</a>(
+        &amp;self,
+        _interval: &amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>,
+        _inputs: &amp;[&amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>],
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>&gt;&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.output_ordering" class="fn">output_ordering</a>(
+        &amp;self,
+        inputs: &amp;[<a class="struct" href="sort_properties/struct.ExprProperties.html" title="struct datafusion_expr::sort_properties::ExprProperties">ExprProperties</a>],
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="sort_properties/enum.SortProperties.html" title="enum datafusion_expr::sort_properties::SortProperties">SortProperties</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.preserves_lex_ordering" class="fn">preserves_lex_ordering</a>(&amp;self, _inputs: &amp;[<a class="struct" href="sort_properties/struct.ExprProperties.html" title="struct datafusion_expr::sort_properties::ExprProperties">ExprProperties</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.coerce_types" class="fn">coerce_types</a>(&amp;self, _arg_types: &amp;[DataType]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;DataType&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.documentation" class="fn">documentation</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="struct.Documentation.html" title="struct datafusion_expr::Documentation">Documentation</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.lambdas_parameters" class="fn">lambdas_parameters</a>(
+        &amp;self,
+        args: &amp;[<a class="enum" href="enum.ValueOrLambdaParameter.html" title="enum datafusion_expr::ValueOrLambdaParameter">ValueOrLambdaParameter</a>&lt;'_&gt;],
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;Field&gt;&gt;&gt;&gt; { ... }
+</details>}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Trait for implementing user defined scalar functions.</p>
+<p>This trait exposes the full API for implementing user defined functions and
+can be used to implement any function.</p>
+<p>See <a href="https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/advanced_udf.rs"><code>advanced_udf.rs</code></a> for a full example with complete implementation and
+<a href="struct.ScalarUDF.html" title="struct datafusion_expr::ScalarUDF"><code>ScalarUDF</code></a> for other available options.</p>
+<h2 id="basic-example"><a class="doc-anchor" href="#basic-example">§</a>Basic Example</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="doccomment">/// This struct for a simple UDF that adds one to an int32
+</span><span class="attr">#[derive(Debug, PartialEq, Eq, Hash)]
+</span><span class="kw">struct </span>AddOne {
+  signature: Signature,
+}
+
+<span class="kw">impl </span>AddOne {
+  <span class="kw">fn </span>new() -&gt; <span class="self">Self </span>{
+    <span class="self">Self </span>{
+      signature: Signature::uniform(<span class="number">1</span>, <span class="macro">vec!</span>[DataType::Int32], Volatility::Immutable),
+     }
+  }
+}
+
+<span class="kw">static </span>DOCUMENTATION: LazyLock&lt;Documentation&gt; = LazyLock::new(|| {
+        Documentation::builder(DOC_SECTION_MATH, <span class="string">"Add one to an int32"</span>, <span class="string">"add_one(2)"</span>)
+            .with_argument(<span class="string">"arg1"</span>, <span class="string">"The int32 number to add one to"</span>)
+            .build()
+    });
+
+<span class="kw">fn </span>get_doc() -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span>Documentation {
+    <span class="kw-2">&amp;</span>DOCUMENTATION
+}
+
+<span class="doccomment">/// Implement the ScalarUDFImpl trait for AddOne
+</span><span class="kw">impl </span>ScalarUDFImpl <span class="kw">for </span>AddOne {
+   <span class="kw">fn </span>as_any(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any { <span class="self">self </span>}
+   <span class="kw">fn </span>name(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>str { <span class="string">"add_one" </span>}
+   <span class="kw">fn </span>signature(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>Signature { <span class="kw-2">&amp;</span><span class="self">self</span>.signature }
+   <span class="kw">fn </span>return_type(<span class="kw-2">&amp;</span><span class="self">self</span>, args: <span class="kw-2">&amp;</span>[DataType]) -&gt; <span class="prelude-ty">Result</span>&lt;DataType&gt; {
+     <span class="kw">if </span>!<span class="macro">matches!</span>(args.get(<span class="number">0</span>), <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>DataType::Int32)) {
+       <span class="kw">return </span><span class="macro">plan_err!</span>(<span class="string">"add_one only accepts Int32 arguments"</span>);
+     }
+     <span class="prelude-val">Ok</span>(DataType::Int32)
+   }
+   <span class="comment">// The actual implementation would add one to the argument
+   </span><span class="kw">fn </span>invoke_with_args(<span class="kw-2">&amp;</span><span class="self">self</span>, args: ScalarFunctionArgs) -&gt; <span class="prelude-ty">Result</span>&lt;ColumnarValue&gt; {
+        <span class="macro">unimplemented!</span>()
+   }
+   <span class="kw">fn </span>documentation(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>Documentation&gt; {
+        <span class="prelude-val">Some</span>(get_doc())
+    }
+}
+
+<span class="comment">// Create a new ScalarUDF from the implementation
+</span><span class="kw">let </span>add_one = ScalarUDF::from(AddOne::new());
+
+<span class="comment">// Call the function `add_one(col)`
+</span><span class="kw">let </span>expr = add_one.call(<span class="macro">vec!</span>[col(<span class="string">"a"</span>)]);</code></pre></div></div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.as_any" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#829">Source</a><h4 class="code-header">fn <a href="#tymethod.as_any" class="fn">as_any</a>(&amp;self) -&gt; &amp;dyn <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any">Any</a></h4></section></summary><div class="docblock"><p>Returns this object as an <a href="https://doc.rust-lang.org/1.91.0/core/any/trait.Any.html" title="trait core::any::Any"><code>Any</code></a> trait object</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.name" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#832">Source</a><h4 class="code-header">fn <a href="#tymethod.name" class="fn">name</a>(&amp;self) -&gt; &amp;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.str.html">str</a></h4></section></summary><div class="docblock"><p>Returns this function’s name</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.signature" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#881">Source</a><h4 class="code-header">fn <a href="#tymethod.signature" class="fn">signature</a>(&amp;self) -&gt; &amp;<a class="struct" href="struct.Signature.html" title="struct datafusion_expr::Signature">Signature</a></h4></section></summary><div class="docblock"><p>Returns a <a href="struct.Signature.html" title="struct datafusion_expr::Signature"><code>Signature</code></a> describing the argument types for which this
+function has an implementation, and the function’s <a href="enum.Volatility.html" title="enum datafusion_expr::Volatility"><code>Volatility</code></a>.</p>
+<p>See <a href="struct.Signature.html" title="struct datafusion_expr::Signature"><code>Signature</code></a> for more details on argument type handling
+and <a href="trait.ScalarUDFImpl.html#tymethod.return_type"><code>Self::return_type</code></a> for computing the return type.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.return_type" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#902">Source</a><h4 class="code-header">fn <a href="#tymethod.return_type" class="fn">return_type</a>(&amp;self, arg_types: &amp;[DataType]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;DataType&gt;</h4></section></summary><div class="docblock"><p>[<code>DataType</code>] returned by this function, given the types of the
+arguments.</p>
+<h5 id="arguments"><a class="doc-anchor" href="#arguments">§</a>Arguments</h5>
+<p><code>arg_types</code> Data types of the arguments. The implementation of
+<code>return_type</code> can assume that some other part of the code has coerced
+the actual argument types to match <a href="trait.ScalarUDFImpl.html#tymethod.signature"><code>Self::signature</code></a>.</p>
+<h5 id="notes"><a class="doc-anchor" href="#notes">§</a>Notes</h5>
+<p>If you provide an implementation for <a href="trait.ScalarUDFImpl.html#method.return_field_from_args"><code>Self::return_field_from_args</code></a>,
+DataFusion will not call <code>return_type</code> (this function). While it is
+valid to to put <a href="https://doc.rust-lang.org/1.91.0/core/macro.unimplemented.html" title="macro core::unimplemented"><code>unimplemented!()</code></a> or <a href="https://doc.rust-lang.org/1.91.0/core/macro.unreachable.html" title="macro core::unreachable"><code>unreachable!()</code></a>, it is
+recommended to return <a href="../datafusion_common/error/enum.DataFusionError.html#variant.Internal" title="variant datafusion_common::error::DataFusionError::Internal"><code>DataFusionError::Internal</code></a> instead, which
+reduces the severity of symptoms if bugs occur (an error rather than a
+panic).</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.invoke_with_args" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1012">Source</a><h4 class="code-header">fn <a href="#tymethod.invoke_with_args" class="fn">invoke_with_args</a>(&amp;self, args: <a class="struct" href="struct.ScalarFunctionArgs.html" title="struct datafusion_expr::ScalarFunctionArgs">ScalarFunctionArgs</a>) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="enum.ColumnarValue.html" title="enum datafusion_expr::ColumnarValue">ColumnarValue</a>&gt;</h4></section></summary><div class="docblock"><p>Invoke the function returning the appropriate result.</p>
+<h5 id="performance"><a class="doc-anchor" href="#performance">§</a>Performance</h5>
+<p>For the best performance, the implementations should handle the common case
+when one or more of their arguments are constant values (aka
+<a href="enum.ColumnarValue.html#variant.Scalar" title="variant datafusion_expr::ColumnarValue::Scalar"><code>ColumnarValue::Scalar</code></a>).</p>
+<p><a href="enum.ColumnarValue.html#method.values_to_arrays" title="associated function datafusion_expr::ColumnarValue::values_to_arrays"><code>ColumnarValue::values_to_arrays</code></a> can be used to convert the arguments
+to arrays, which will likely be simpler code, but be slower.</p>
+</div></details></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.aliases" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#843-845">Source</a><h4 class="code-header">fn <a href="#method.aliases" class="fn">aliases</a>(&amp;self) -&gt; &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>]</h4></section></summary><div class="docblock"><p>Returns any aliases (alternate names) for this function.</p>
+<p>Aliases can be used to invoke the same function using different names.
+For example in some databases <code>now()</code> and <code>current_timestamp()</code> are
+aliases for the same function. This behavior can be obtained by
+returning <code>current_timestamp</code> as an alias for the <code>now</code> function.</p>
+<p>Note: <code>aliases</code> should only include names other than <a href="trait.ScalarUDFImpl.html#tymethod.name"><code>Self::name</code></a>.
+Defaults to <code>[]</code> (no aliases)</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.display_name" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#857-861">Source</a><h4 class="code-header">fn <a href="#method.display_name" class="fn">display_name</a>(&amp;self, args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>&gt;</h4></section><span class="item-info"><div class="stab deprecated"><span class="emoji">👎</span><span>Deprecated since 50.0.0: This method is unused and will be removed in a future release</span></div></span></summary><div class="docblock"><p>Returns the user-defined display name of function, given the arguments</p>
+<p>This can be used to customize the output column name generated by this
+function.</p>
+<p>Defaults to <code>name(args[0], args[1], ...)</code></p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.schema_name" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#866-872">Source</a><h4 class="code-header">fn <a href="#method.schema_name" class="fn">schema_name</a>(&amp;self, args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>&gt;</h4></section></summary><div class="docblock"><p>Returns the name of the column this expression would create</p>
+<p>See <a href="expr/enum.Expr.html#method.schema_name" title="method datafusion_expr::expr::Expr::schema_name"><code>Expr::schema_name</code></a> for details</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.with_updated_config" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#926-928">Source</a><h4 class="code-header">fn <a href="#method.with_updated_config" class="fn">with_updated_config</a>(&amp;self, _config: &amp;<a class="struct" href="../datafusion_common/config/struct.ConfigOptions.html" title="struct datafusion_common::config::ConfigOptions">ConfigOptions</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="struct.ScalarUDF.html" title="struct datafusion_expr::ScalarUDF">ScalarUDF</a>&gt;</h4></section></summary><div class="docblock"><p>Create a new instance of this function with updated configuration.</p>
+<p>This method is called when configuration options change at runtime
+(e.g., via <code>SET</code> statements) to allow functions that depend on
+configuration to update themselves accordingly.</p>
+<p>Note the current <a href="../datafusion_common/config/struct.ConfigOptions.html" title="struct datafusion_common::config::ConfigOptions"><code>ConfigOptions</code></a> are also passed to <a href="trait.ScalarUDFImpl.html#tymethod.invoke_with_args"><code>Self::invoke_with_args</code></a> so
+this API is not needed for functions where the values may
+depend on the current options.</p>
+<p>This API is useful for functions where the return
+<strong>type</strong> depends on the configuration options, such as the <code>now()</code> function
+which depends on the current timezone.</p>
+<h5 id="arguments-1"><a class="doc-anchor" href="#arguments-1">§</a>Arguments</h5>
+<ul>
+<li><code>config</code> - The updated configuration options</li>
+</ul>
+<h5 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h5>
+<ul>
+<li><code>Some(ScalarUDF)</code> - A new instance of this function configured with the new settings</li>
+<li><code>None</code> - If this function does not change with new configuration settings (the default)</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.return_field_from_args" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#983-992">Source</a><h4 class="code-header">fn <a href="#method.return_field_from_args" class="fn">return_field_from_args</a>(&amp;self, args: <a class="struct" href="struct.ReturnFieldArgs.html" title="struct datafusion_expr::ReturnFieldArgs">ReturnFieldArgs</a>&lt;'_&gt;) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;FieldRef&gt;</h4></section></summary><div class="docblock"><p>What type will be returned by this function, given the arguments?</p>
+<p>By default, this function calls <a href="trait.ScalarUDFImpl.html#tymethod.return_type"><code>Self::return_type</code></a> with the
+types of each argument.</p>
+<h5 id="notes-1"><a class="doc-anchor" href="#notes-1">§</a>Notes</h5>
+<p>For the majority of UDFs, implementing <a href="trait.ScalarUDFImpl.html#tymethod.return_type"><code>Self::return_type</code></a> is sufficient,
+as the result type is typically a deterministic function of the input types
+(e.g., <code>sqrt(f32)</code> consistently yields <code>f32</code>). Implementing this method directly
+is generally unnecessary unless the return type depends on runtime values.</p>
+<p>This function can be used for more advanced cases such as:</p>
+<ol>
+<li>specifying nullability</li>
+<li>return types based on the <strong>values</strong> of the arguments (rather than
+their <strong>types</strong>.</li>
+</ol>
+<h5 id="example-creating-field"><a class="doc-anchor" href="#example-creating-field">§</a>Example creating <code>Field</code></h5>
+<p>Note the name of the [<code>Field</code>] is ignored, except for structured types such as
+<code>DataType::Struct</code>.</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">fn </span>return_field_from_args(<span class="kw-2">&amp;</span><span class="self">self</span>, args: ReturnFieldArgs) -&gt; <span class="prelude-ty">Result</span>&lt;FieldRef&gt; {
+    <span class="comment">// report output is only nullable if any one of the arguments are nullable
+    </span><span class="kw">let </span>nullable = args.arg_fields.iter().any(|f| f.is_nullable());
+    <span class="kw">let </span>field = Arc::new(Field::new(<span class="string">"ignored_name"</span>, DataType::Int32, <span class="bool-val">true</span>));
+    <span class="prelude-val">Ok</span>(field)
+}</code></pre></div><h5 id="output-type-based-on-values"><a class="doc-anchor" href="#output-type-based-on-values">§</a>Output Type based on Values</h5>
+<p>For example, the following two function calls get the same argument
+types (something and a <code>Utf8</code> string) but return different types based
+on the value of the second argument:</p>
+<ul>
+<li><code>arrow_cast(x, 'Int16')</code> –&gt; <code>Int16</code></li>
+<li><code>arrow_cast(x, 'Float32')</code> –&gt; <code>Float32</code></li>
+</ul>
+<h5 id="requirements"><a class="doc-anchor" href="#requirements">§</a>Requirements</h5>
+<p>This function <strong>must</strong> consistently return the same type for the same
+logical input even if the input is simplified (e.g. it must return the same
+value for <code>('foo' | 'bar')</code> as it does for (‘foobar’).</p>
+</div></details><section id="method.is_nullable" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#998-1000">Source</a><h4 class="code-header">fn <a href="#method.is_nullable" class="fn">is_nullable</a>(&amp;self, _args: &amp;[<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>], _schema: &amp;dyn <a class="trait" href="../datafusion_common/dfschema/trait.ExprSchema.html" title="trait datafusion_common::dfschema::ExprSchema">ExprSchema</a>) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section><span class="item-info"><div class="stab deprecated"><span class="emoji">👎</span><span>Deprecated since 45.0.0: Use <code>return_field_from_args</code> instead. if you use <code>is_nullable</code> that returns non-nullable with <code>return_type</code>, you would need to switch to <code>return_field_from_args</code>, you might have error</span></div></span><details class="toggle method-toggle" open><summary><section id="method.simplify" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1041-1047">Source</a><h4 class="code-header">fn <a href="#method.simplify" class="fn">simplify</a>(
+    &amp;self,
+    args: <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;,
+    _info: &amp;dyn <a class="trait" href="simplify/trait.SimplifyInfo.html" title="trait datafusion_expr::simplify::SimplifyInfo">SimplifyInfo</a>,
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="simplify/enum.ExprSimplifyResult.html" title="enum datafusion_expr::simplify::ExprSimplifyResult">ExprSimplifyResult</a>&gt;</h4></section></summary><div class="docblock"><p>Optionally apply per-UDF simplification / rewrite rules.</p>
+<p>This can be used to apply function specific simplification rules during
+optimization (e.g. <code>arrow_cast</code> –&gt; <code>Expr::Cast</code>). The default
+implementation does nothing.</p>
+<p>Note that DataFusion handles simplifying arguments and  “constant
+folding” (replacing a function call with constant arguments such as
+<code>my_add(1,2) --&gt; 3</code> ). Thus, there is no need to implement such
+optimizations manually for specific UDFs.</p>
+<h5 id="arguments-2"><a class="doc-anchor" href="#arguments-2">§</a>Arguments</h5>
+<ul>
+<li><code>args</code>: The arguments of the function</li>
+<li><code>info</code>: The necessary information for simplification</li>
+</ul>
+<h5 id="returns-1"><a class="doc-anchor" href="#returns-1">§</a>Returns</h5>
+<p><a href="simplify/enum.ExprSimplifyResult.html" title="enum datafusion_expr::simplify::ExprSimplifyResult"><code>ExprSimplifyResult</code></a> indicating the result of the simplification NOTE
+if the function cannot be simplified, the arguments <em>MUST</em> be returned
+unmodified</p>
+<h5 id="notes-2"><a class="doc-anchor" href="#notes-2">§</a>Notes</h5>
+<p>The returned expression must have the same schema as the original
+expression, including both the data type and nullability. For example,
+if the original expression is nullable, the returned expression must
+also be nullable, otherwise it may lead to schema verification errors
+later in query planning.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.short_circuits" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1058-1060">Source</a><h4 class="code-header">fn <a href="#method.short_circuits" class="fn">short_circuits</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Returns true if some of this <code>exprs</code> subexpressions may not be evaluated
+and thus any side effects (like divide by zero) may not be encountered.</p>
+<p>Setting this to true prevents certain optimizations such as common
+subexpression elimination</p>
+<p>When overriding this function to return <code>true</code>, <a href="trait.ScalarUDFImpl.html#method.conditional_arguments" title="method datafusion_expr::ScalarUDFImpl::conditional_arguments">ScalarUDFImpl::conditional_arguments</a> can also be
+overridden to report more accurately which arguments are eagerly evaluated and which ones
+lazily.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.conditional_arguments" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1079-1088">Source</a><h4 class="code-header">fn <a href="#method.conditional_arguments" class="fn">conditional_arguments</a>&lt;'a&gt;(
+    &amp;self,
+    args: &amp;'a [<a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>],
+) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;(<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;'a <a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;'a <a class="enum" href="expr/enum.Expr.html" title="enum datafusion_expr::expr::Expr">Expr</a>&gt;)&gt;</h4></section></summary><div class="docblock"><p>Determines which of the arguments passed to this function are evaluated eagerly
+and which may be evaluated lazily.</p>
+<p>If this function returns <code>None</code>, all arguments are eagerly evaluated.
+Returning <code>None</code> is a micro optimization that saves a needless <code>Vec</code>
+allocation.</p>
+<p>If the function returns <code>Some</code>, returns (<code>eager</code>, <code>lazy</code>) where <code>eager</code>
+are the arguments that are always evaluated, and <code>lazy</code> are the
+arguments that may be evaluated lazily (i.e. may not be evaluated at all
+in some cases).</p>
+<p>Implementations must ensure that the two returned <code>Vec</code>s are disjunct,
+and that each argument from <code>args</code> is present in one the two <code>Vec</code>s.</p>
+<p>When overriding this function, <a href="trait.ScalarUDFImpl.html#method.short_circuits" title="method datafusion_expr::ScalarUDFImpl::short_circuits">ScalarUDFImpl::short_circuits</a> must
+be overridden to return <code>true</code>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.evaluate_bounds" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1101-1104">Source</a><h4 class="code-header">fn <a href="#method.evaluate_bounds" class="fn">evaluate_bounds</a>(&amp;self, _input: &amp;[&amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>&gt;</h4></section></summary><div class="docblock"><p>Computes the output <a href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval"><code>Interval</code></a> for a <a href="trait.ScalarUDFImpl.html" title="trait datafusion_expr::ScalarUDFImpl"><code>ScalarUDFImpl</code></a>, given the input
+intervals.</p>
+<h5 id="parameters"><a class="doc-anchor" href="#parameters">§</a>Parameters</h5>
+<ul>
+<li><code>children</code> are the intervals for the children (inputs) of this function.</li>
+</ul>
+<h5 id="example"><a class="doc-anchor" href="#example">§</a>Example</h5>
+<p>If the function is <code>ABS(a)</code>, and the input interval is <code>a: [-3, 2]</code>,
+then the output interval would be <code>[0, 3]</code>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.propagate_constraints" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1130-1136">Source</a><h4 class="code-header">fn <a href="#method.propagate_constraints" class="fn">propagate_constraints</a>(
+    &amp;self,
+    _interval: &amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>,
+    _inputs: &amp;[&amp;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>],
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="struct" href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval">Interval</a>&gt;&gt;&gt;</h4></section></summary><div class="docblock"><p>Updates bounds for child expressions, given a known <a href="interval_arithmetic/struct.Interval.html" title="struct datafusion_expr::interval_arithmetic::Interval"><code>Interval</code></a>s for this
+function.</p>
+<p>This function is used to propagate constraints down through an
+expression tree.</p>
+<h5 id="parameters-1"><a class="doc-anchor" href="#parameters-1">§</a>Parameters</h5>
+<ul>
+<li><code>interval</code> is the currently known interval for this function.</li>
+<li><code>inputs</code> are the current intervals for the inputs (children) of this function.</li>
+</ul>
+<h5 id="returns-2"><a class="doc-anchor" href="#returns-2">§</a>Returns</h5>
+<p>A <code>Vec</code> of new intervals for the children, in order.</p>
+<p>If constraint propagation reveals an infeasibility for any child, returns
+<a href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html#variant.None" title="variant core::option::Option::None"><code>None</code></a>. If none of the children intervals change as a result of
+propagation, may return an empty vector instead of cloning <code>children</code>.
+This is the default (and conservative) return value.</p>
+<h5 id="example-1"><a class="doc-anchor" href="#example-1">§</a>Example</h5>
+<p>If the function is <code>ABS(a)</code>, the current <code>interval</code> is <code>[4, 5]</code> and the
+input <code>a</code> is given as <code>[-7, 3]</code>, then propagation would return <code>[-5, 3]</code>.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.output_ordering" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1139-1157">Source</a><h4 class="code-header">fn <a href="#method.output_ordering" class="fn">output_ordering</a>(&amp;self, inputs: &amp;[<a class="struct" href="sort_properties/struct.ExprProperties.html" title="struct datafusion_expr::sort_properties::ExprProperties">ExprProperties</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="sort_properties/enum.SortProperties.html" title="enum datafusion_expr::sort_properties::SortProperties">SortProperties</a>&gt;</h4></section></summary><div class="docblock"><p>Calculates the <a href="sort_properties/enum.SortProperties.html" title="enum datafusion_expr::sort_properties::SortProperties"><code>SortProperties</code></a> of this function based on its children’s properties.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.preserves_lex_ordering" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1163-1165">Source</a><h4 class="code-header">fn <a href="#method.preserves_lex_ordering" class="fn">preserves_lex_ordering</a>(&amp;self, _inputs: &amp;[<a class="struct" href="sort_properties/struct.ExprProperties.html" title="struct datafusion_expr::sort_properties::ExprProperties">ExprProperties</a>]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a>&gt;</h4></section></summary><div class="docblock"><p>Returns true if the function preserves lexicographical ordering based on
+the input ordering.</p>
+<p>For example, <code>concat(a || b)</code> preserves lexicographical ordering, but <code>abs(a)</code> does not.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.coerce_types" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1188-1190">Source</a><h4 class="code-header">fn <a href="#method.coerce_types" class="fn">coerce_types</a>(&amp;self, _arg_types: &amp;[DataType]) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;DataType&gt;&gt;</h4></section></summary><div class="docblock"><p>Coerce arguments of a function call to types that the function can evaluate.</p>
+<p>This function is only called if <a href="trait.ScalarUDFImpl.html#tymethod.signature" title="method datafusion_expr::ScalarUDFImpl::signature"><code>ScalarUDFImpl::signature</code></a> returns
+<a href="enum.TypeSignature.html#variant.UserDefined" title="variant datafusion_expr::TypeSignature::UserDefined"><code>crate::TypeSignature::UserDefined</code></a>. Most UDFs should return one of
+the other variants of <a href="enum.TypeSignature.html" title="enum datafusion_expr::TypeSignature"><code>TypeSignature</code></a> which handle common cases.</p>
+<p>See the <a href="type_coercion/index.html" title="mod datafusion_expr::type_coercion">type coercion module</a>
+documentation for more details on type coercion</p>
+<p>For example, if your function requires a floating point arguments, but the user calls
+it like <code>my_func(1::int)</code> (i.e. with <code>1</code> as an integer), coerce_types can return <code>[DataType::Float64]</code>
+to ensure the argument is converted to <code>1::double</code></p>
+<h5 id="parameters-2"><a class="doc-anchor" href="#parameters-2">§</a>Parameters</h5>
+<ul>
+<li><code>arg_types</code>: The argument types of the arguments  this function with</li>
+</ul>
+<h5 id="return-value"><a class="doc-anchor" href="#return-value">§</a>Return value</h5>
+<p>A Vec the same length as <code>arg_types</code>. DataFusion will <code>CAST</code> the function call
+arguments to these specific types.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.documentation" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1196-1198">Source</a><h4 class="code-header">fn <a href="#method.documentation" class="fn">documentation</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="struct.Documentation.html" title="struct datafusion_expr::Documentation">Documentation</a>&gt;</h4></section></summary><div class="docblock"><p>Returns the documentation for this Scalar UDF.</p>
+<p>Documentation can be accessed programmatically as well as generating
+publicly facing documentation.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.lambdas_parameters" class="method"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1201-1206">Source</a><h4 class="code-header">fn <a href="#method.lambdas_parameters" class="fn">lambdas_parameters</a>(
+    &amp;self,
+    args: &amp;[<a class="enum" href="enum.ValueOrLambdaParameter.html" title="enum datafusion_expr::ValueOrLambdaParameter">ValueOrLambdaParameter</a>&lt;'_&gt;],
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;Field&gt;&gt;&gt;&gt;</h4></section></summary><div class="docblock"><p>Returns the parameters that any lambda supports</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-ScalarUDFImpl-for-AsyncScalarUDF" class="impl"><a class="src rightside" href="../src/datafusion_expr/async_udf.rs.html#104-128">Source</a><a href="#impl-ScalarUDFImpl-for-AsyncScalarUDF" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.ScalarUDFImpl.html" title="trait datafusion_expr::ScalarUDFImpl">ScalarUDFImpl</a> for <a class="struct" href="async_udf/struct.AsyncScalarUDF.html" title="struct datafusion_expr::async_udf::AsyncScalarUDF">AsyncScalarUDF</a></h3></section><section id="impl-ScalarUDFImpl-for-SimpleScalarUDF" class="impl"><a class="src rightside" href="../src/datafusion_expr/expr_fn.rs.html#475-495">Source</a><a href="#impl-ScalarUDFImpl-for-SimpleScalarUDF" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.ScalarUDFImpl.html" title="trait datafusion_expr::ScalarUDFImpl">ScalarUDFImpl</a> for <a class="struct" href="expr_fn/struct.SimpleScalarUDF.html" title="struct datafusion_expr::expr_fn::SimpleScalarUDF">SimpleScalarUDF</a></h3></section><section id="impl-ScalarUDFImpl-for-AliasedScalarUDFImpl" class="impl"><a class="src rightside" href="../src/datafusion_expr/udf.rs.html#1232-1332">Source</a><a href="#impl-ScalarUDFImpl-for-AliasedScalarUDFImpl" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.ScalarUDFImpl.html" title="trait datafusion_expr::ScalarUDFImpl">ScalarUDFImpl</a> for <a class="struct" href="udf/struct.AliasedScalarUDFImpl.html" title="struct datafusion_expr::udf::AliasedScalarUDFImpl">AliasedScalarUDFImpl</a></h3></section></div><script src="../trait.impl/datafusion_expr/udf/trait.ScalarUDFImpl.js" async></script></section></div></main></body></html>

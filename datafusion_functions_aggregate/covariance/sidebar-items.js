@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["covar_pop","covar_pop_udaf","covar_samp","covar_samp_udaf"],"struct":["CovarianceAccumulator","CovariancePopulation","CovarianceSample"]};

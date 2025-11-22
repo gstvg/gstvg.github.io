@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["bit_and","bit_and_udaf","bit_or","bit_or_udaf","bit_xor","bit_xor_udaf"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["map_from_arrays_inner"],"struct":["MapFromArrays"]};

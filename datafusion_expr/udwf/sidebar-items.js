@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["LimitEffect","ReversedUDWF"],"struct":["AliasedWindowUDFImpl","WindowUDF"],"trait":["WindowUDFImpl"]};

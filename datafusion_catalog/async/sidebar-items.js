@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["ResolvedCatalogProvider","ResolvedCatalogProviderBuilder","ResolvedCatalogProviderList","ResolvedSchemaProvider","ResolvedSchemaProviderBuilder"],"trait":["AsyncCatalogProvider","AsyncCatalogProviderList","AsyncSchemaProvider"]};

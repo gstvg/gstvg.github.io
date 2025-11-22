@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["parse_physical_expr","parse_physical_exprs","parse_physical_sort_expr","parse_physical_sort_exprs","parse_physical_window_expr","parse_protobuf_file_scan_config","parse_protobuf_file_scan_schema","parse_protobuf_hash_partitioning","parse_protobuf_partitioning","parse_record_batches","parse_required_physical_expr"]};

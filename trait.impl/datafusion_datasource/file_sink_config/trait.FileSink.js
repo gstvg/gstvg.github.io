@@ -1,0 +1,9 @@
+(function() {
+    var implementors = Object.fromEntries([["datafusion",[]],["datafusion_datasource_arrow",[["impl <a class=\"trait\" href=\"datafusion_datasource/file_sink_config/trait.FileSink.html\" title=\"trait datafusion_datasource::file_sink_config::FileSink\">FileSink</a> for <a class=\"struct\" href=\"datafusion_datasource_arrow/file_format/struct.ArrowFileSink.html\" title=\"struct datafusion_datasource_arrow::file_format::ArrowFileSink\">ArrowFileSink</a>"]]],["datafusion_datasource_csv",[["impl <a class=\"trait\" href=\"datafusion_datasource/file_sink_config/trait.FileSink.html\" title=\"trait datafusion_datasource::file_sink_config::FileSink\">FileSink</a> for <a class=\"struct\" href=\"datafusion_datasource_csv/file_format/struct.CsvSink.html\" title=\"struct datafusion_datasource_csv::file_format::CsvSink\">CsvSink</a>"]]],["datafusion_datasource_json",[["impl <a class=\"trait\" href=\"datafusion_datasource/file_sink_config/trait.FileSink.html\" title=\"trait datafusion_datasource::file_sink_config::FileSink\">FileSink</a> for <a class=\"struct\" href=\"datafusion_datasource_json/file_format/struct.JsonSink.html\" title=\"struct datafusion_datasource_json::file_format::JsonSink\">JsonSink</a>"]]],["datafusion_datasource_parquet",[["impl <a class=\"trait\" href=\"datafusion_datasource/file_sink_config/trait.FileSink.html\" title=\"trait datafusion_datasource::file_sink_config::FileSink\">FileSink</a> for <a class=\"struct\" href=\"datafusion_datasource_parquet/file_format/struct.ParquetSink.html\" title=\"struct datafusion_datasource_parquet::file_format::ParquetSink\">ParquetSink</a>"]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":57,"fragment_lengths":[17,399,375,381,399]}

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_MAX_TEMP_DIRECTORY_SIZE"],"enum":["DiskManagerConfig","DiskManagerMode"],"fn":["create_local_dirs"],"struct":["DiskManager","DiskManagerBuilder","RefCountedTempFile"]};

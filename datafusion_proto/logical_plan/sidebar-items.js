@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_table_reference","from_table_source","to_table_source"],"mod":["file_formats","from_proto","to_proto"],"struct":["DefaultLogicalExtensionCodec"],"trait":["AsLogicalPlan","LogicalExtensionCodec"]};

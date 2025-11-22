@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Example:"><title>build_unmatched_batch in datafusion_physical_plan::joins::nested_loop_join - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion_physical_plan" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">build_unmatched_batch</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion_physical_plan/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion_physical_plan/index.html">datafusion_<wbr>physical_<wbr>plan</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">build_<wbr>unmatched_<wbr>batch</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#example" title="Example:">Example:</a><ul><li><a href="#batcha" title="batch: a">batch: a</a></li><li><a href="#batch_bitmap" title="batch_bitmap:">batch_bitmap:</a></li></ul></li><li><a href="#walkthrough" title="Walkthrough:">Walkthrough:</a><ul><li><a href="#b----------c-----------a" title="b          c           a">b          c           a</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>plan::<wbr>joins::<wbr>nested_<wbr>loop_<wbr>join</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion_physical_plan</a>::<wbr><a href="../index.html">joins</a>::<wbr><a href="index.html">nested_loop_join</a></div><h1>Function <span class="fn">build_<wbr>unmatched_<wbr>batch</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_physical_plan/joins/nested_loop_join.rs.html#1824-1959">Source</a> </span></div><pre class="rust item-decl"><code>fn build_unmatched_batch(
+    output_schema: SchemaRef,
+    batch: &amp;RecordBatch,
+    batch_bitmap: BooleanArray,
+    another_side_schema: SchemaRef,
+    col_indices: &amp;[<a class="struct" href="../utils/struct.ColumnIndex.html" title="struct datafusion_physical_plan::joins::utils::ColumnIndex">ColumnIndex</a>],
+    join_type: <a class="enum" href="../../../datafusion_common/join_type/enum.JoinType.html" title="enum datafusion_common::join_type::JoinType">JoinType</a>,
+    batch_side: <a class="enum" href="../../../datafusion_common/join_type/enum.JoinSide.html" title="enum datafusion_common::join_type::JoinSide">JoinSide</a>,
+) -&gt; <a class="type" href="../../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;RecordBatch&gt;&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="example"><a class="doc-anchor" href="#example">§</a>Example:</h2><h3 id="batcha"><a class="doc-anchor" href="#batcha">§</a>batch:
+a</h3>
+<p>1
+2
+3</p>
+<h3 id="batch_bitmap"><a class="doc-anchor" href="#batch_bitmap">§</a>batch_bitmap:</h3>
+<p>false
+true
+false</p>
+<p>another_side_schema:
+[(b, bool), (c, int32)]</p>
+<p>join_type: JoinType::Left</p>
+<p>col_indices: …(please refer to the comment in `NLJStream::column_indices``)</p>
+<p>batch_side: right</p>
+<h2 id="walkthrough"><a class="doc-anchor" href="#walkthrough">§</a>Walkthrough:</h2>
+<p>This executor is performing a right join, and the currently processed right
+batch is as above. After joining it with all buffered left rows, the joined
+entries are marked by the <code>batch_bitmap</code>.
+This method will keep the unmatched indices on the batch side (right), and pad
+the left side with nulls. The result would be:</p>
+<h3 id="b----------c-----------a"><a class="doc-anchor" href="#b----------c-----------a">§</a>b          c           a</h3>
+<p>Null(bool) Null(Int32) 1
+Null(bool) Null(Int32) 3</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["expr_match","rewrite_in_terms_of_projection","rewrite_sort_col_by_aggs","rewrite_sort_cols_by_aggs"]};

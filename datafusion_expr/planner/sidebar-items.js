@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["PlannerResult"],"struct":["RawAggregateExpr","RawBinaryExpr","RawDictionaryExpr","RawFieldAccessExpr","RawWindowExpr"],"trait":["ContextProvider","ExprPlanner","TypePlanner"]};

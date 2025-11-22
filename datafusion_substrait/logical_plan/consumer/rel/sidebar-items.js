@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["apply_emit_kind","contains_volatile_expr","from_substrait_rel","retrieve_emit_kind","retrieve_rel_common"],"mod":["aggregate_rel","cross_rel","exchange_rel","fetch_rel","filter_rel","join_rel","project_rel","read_rel","set_rel","sort_rel"]};

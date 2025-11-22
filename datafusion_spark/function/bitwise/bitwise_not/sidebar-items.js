@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["spark_bitwise_not"],"struct":["SparkBitwiseNot"]};

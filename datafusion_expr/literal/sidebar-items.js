@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["lit","lit_timestamp_nano","lit_with_metadata"],"macro":["make_literal","make_nonzero_literal","make_timestamp_literal"],"trait":["Literal","TimestampLiteral"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_tree_recursive","fmt_display","get_tree_width_height"],"struct":["Coordinate","RenderTree","RenderTreeNode"]};

@@ -1,0 +1,9 @@
+(function() {
+    var implementors = Object.fromEntries([["datafusion",[["impl <a class=\"trait\" href=\"datafusion/execution/trait.FunctionRegistry.html\" title=\"trait datafusion::execution::FunctionRegistry\">FunctionRegistry</a> for <a class=\"struct\" href=\"datafusion/execution/context/struct.SessionContext.html\" title=\"struct datafusion::execution::context::SessionContext\">SessionContext</a>"],["impl <a class=\"trait\" href=\"datafusion/execution/trait.FunctionRegistry.html\" title=\"trait datafusion::execution::FunctionRegistry\">FunctionRegistry</a> for <a class=\"struct\" href=\"datafusion/execution/session_state/struct.SessionState.html\" title=\"struct datafusion::execution::session_state::SessionState\">SessionState</a>"]]],["datafusion_execution",[["impl <a class=\"trait\" href=\"datafusion_execution/trait.FunctionRegistry.html\" title=\"trait datafusion_execution::FunctionRegistry\">FunctionRegistry</a> for <a class=\"struct\" href=\"datafusion_execution/struct.TaskContext.html\" title=\"struct datafusion_execution::TaskContext\">TaskContext</a>"]]],["datafusion_expr",[]],["datafusion_proto",[["impl <a class=\"trait\" href=\"datafusion_expr/registry/trait.FunctionRegistry.html\" title=\"trait datafusion_expr::registry::FunctionRegistry\">FunctionRegistry</a> for <a class=\"struct\" href=\"datafusion_proto/bytes/registry/struct.NoRegistry.html\" title=\"struct datafusion_proto::bytes::registry::NoRegistry\">NoRegistry</a>"]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":57,"fragment_lengths":[692,334,23,360]}

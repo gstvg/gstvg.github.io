@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["NS_PER_DAY_I128"],"fn":["width_bucket_float64","width_bucket_i32_as_float","width_bucket_i64_as_float","width_bucket_interval_mdn_exact","width_bucket_kern"],"macro":["width_bucket_kernel_impl"],"struct":["SparkWidthBucket"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["allow_pushdown_for_expr","push_down_filters"],"struct":["FilterPushdown","FilteredVec"]};

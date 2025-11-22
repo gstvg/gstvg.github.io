@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["evaluate_fn_wrapper","merge_batch_fn_wrapper","release_fn_wrapper","retract_batch_fn_wrapper","size_fn_wrapper","state_fn_wrapper","update_batch_fn_wrapper"],"struct":["AccumulatorPrivateData","FFI_Accumulator","ForeignAccumulator"]};

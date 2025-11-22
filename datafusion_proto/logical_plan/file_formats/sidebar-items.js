@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["parquet"],"struct":["ArrowLogicalExtensionCodec","AvroLogicalExtensionCodec","CsvLogicalExtensionCodec","JsonLogicalExtensionCodec","ParquetLogicalExtensionCodec"]};

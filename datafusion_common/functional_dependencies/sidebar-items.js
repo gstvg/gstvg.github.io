@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Constraint","Dependency"],"fn":["add_offset_to_vec","aggregate_functional_dependencies","get_required_group_by_exprs_indices","get_target_functional_dependencies","update_elements_with_matching_indices"],"struct":["Constraints","FunctionalDependence","FunctionalDependencies"]};

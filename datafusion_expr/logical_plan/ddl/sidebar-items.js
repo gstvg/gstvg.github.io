@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DdlStatement"],"struct":["CreateCatalog","CreateCatalogSchema","CreateExternalTable","CreateFunction","CreateFunctionBody","CreateIndex","CreateMemoryTable","CreateView","DropCatalogSchema","DropFunction","DropTable","DropView","OperateFunctionArg"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["convert_to_sort_cols","filter_states_according_to_is_set","first_value","first_value_udaf","last_value","last_value_udaf","validate_is_set_flags"],"struct":["FirstPrimitiveGroupsAccumulator","FirstValue","FirstValueAccumulator","LastValue","LastValueAccumulator","TrivialFirstValueAccumulator","TrivialLastValueAccumulator"]};

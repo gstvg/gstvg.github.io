@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["TrimType"],"fn":["case_conversion","case_conversion_array","case_conversion_ascii_array","general_trim","string_trim","string_view_trim","to_lower","to_upper","trim_and_append_str"]};

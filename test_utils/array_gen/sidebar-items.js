@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["binary","boolean","decimal","primitive","random_data","string"],"struct":["BinaryArrayGenerator","BooleanArrayGenerator","DecimalArrayGenerator","PrimitiveArrayGenerator","StringArrayGenerator"]};

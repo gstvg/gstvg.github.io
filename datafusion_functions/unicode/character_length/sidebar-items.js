@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["character_length","character_length_general"],"struct":["CharacterLengthFunc"]};

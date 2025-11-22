@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["make_interval_kernel","make_interval_month_day_nano"],"struct":["SparkMakeInterval"]};

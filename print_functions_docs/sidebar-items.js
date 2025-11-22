@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_names_and_aliases","main","print_aggregate_docs","print_docs","print_scalar_docs","print_window_docs","save_doc_code_text"],"trait":["DocProvider"]};

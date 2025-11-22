@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["SerializedRecordBatchResult"],"fn":["serialize_rb_stream_to_object_store","spawn_writer_tasks_and_join","stateless_serialize_and_write_files"],"type":["FileWriteBundle","SerializerType","WriterType"]};

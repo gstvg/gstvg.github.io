@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["catalog","schema","table"],"struct":["DataSourceExec","MemTable","MemoryCatalogProvider","MemoryCatalogProviderList","MemorySchemaProvider","MemorySourceConfig"],"type":["PartitionData"]};

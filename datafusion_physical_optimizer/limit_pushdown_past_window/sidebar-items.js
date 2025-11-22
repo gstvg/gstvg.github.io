@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Phase"],"fn":["apply_limit","bound_to_usize","get_limit","get_limit_effect","grow_limit"],"struct":["LimitPushPastWindows","TraverseState"]};

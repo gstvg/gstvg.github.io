@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["LazyMemoryExec","LazyMemoryStream","MemoryStream"],"trait":["LazyBatchGenerator"]};

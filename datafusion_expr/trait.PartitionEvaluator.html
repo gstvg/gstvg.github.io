@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Partition evaluator for Window Functions"><title>PartitionEvaluator in datafusion_expr - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_expr" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">PartitionEvaluator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_expr/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_expr/index.html">datafusion_<wbr>expr</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Partition<wbr>Evaluator</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#background" title="Background">Background</a></li><li><a href="#implementation-table" title="Implementation Table">Implementation Table</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.evaluate" title="evaluate">evaluate</a></li><li><a href="#method.evaluate_all" title="evaluate_all">evaluate_all</a></li><li><a href="#method.evaluate_all_with_rank" title="evaluate_all_with_rank">evaluate_all_with_rank</a></li><li><a href="#method.get_range" title="get_range">get_range</a></li><li><a href="#method.include_rank" title="include_rank">include_rank</a></li><li><a href="#method.is_causal" title="is_causal">is_causal</a></li><li><a href="#method.memoize" title="memoize">memoize</a></li><li><a href="#method.supports_bounded_execution" title="supports_bounded_execution">supports_bounded_execution</a></li><li><a href="#method.uses_window_frame" title="uses_window_frame">uses_window_frame</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate datafusion_<wbr>expr</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">datafusion_expr</a></div><h1>Trait <span class="trait">Partition<wbr>Evaluator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_expr/partition_evaluator.rs.html#89-256">Source</a> </span></div><pre class="rust item-decl"><code>pub trait PartitionEvaluator: <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a> + <a class="trait" href="https://doc.rust-lang.org/1.91.0/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> {
+    // Provided methods
+    fn <a href="#method.memoize" class="fn">memoize</a>(&amp;mut self, _state: &amp;mut <a class="struct" href="window_state/struct.WindowAggState.html" title="struct datafusion_expr::window_state::WindowAggState">WindowAggState</a>) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.get_range" class="fn">get_range</a>(&amp;self, idx: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, _n_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.is_causal" class="fn">is_causal</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.evaluate_all" class="fn">evaluate_all</a>(
+        &amp;mut self,
+        values: &amp;[ArrayRef],
+        num_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.evaluate" class="fn">evaluate</a>(
+        &amp;mut self,
+        _values: &amp;[ArrayRef],
+        _range: &amp;<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue">ScalarValue</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.evaluate_all_with_rank" class="fn">evaluate_all_with_rank</a>(
+        &amp;self,
+        _num_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+        _ranks_in_partition: &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;],
+    ) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.supports_bounded_execution" class="fn">supports_bounded_execution</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.uses_window_frame" class="fn">uses_window_frame</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+<span class="item-spacer"></span>    fn <a href="#method.include_rank" class="fn">include_rank</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a> { ... }
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Partition evaluator for Window Functions</p>
+<h2 id="background"><a class="doc-anchor" href="#background">§</a>Background</h2>
+<p>An implementation of this trait is created and used for each
+partition defined by an <code>OVER</code> clause and is instantiated by
+the DataFusion runtime.</p>
+<p>For example, evaluating <code>window_func(val) OVER (PARTITION BY col)</code>
+on the following data:</p>
+<div class="example-wrap"><pre class="language-text"><code>col | val
+--- + ----
+ A  | 10
+ A  | 10
+ C  | 20
+ D  | 30
+ D  | 30</code></pre></div>
+<p>Will instantiate three <code>PartitionEvaluator</code>s, one each for the
+partitions defined by <code>col=A</code>, <code>col=B</code>, and <code>col=C</code>.</p>
+<div class="example-wrap"><pre class="language-text"><code>col | val
+--- + ----
+ A  | 10     &lt;--- partition 1
+ A  | 10
+
+col | val
+--- + ----
+ C  | 20     &lt;--- partition 2
+
+col | val
+--- + ----
+ D  | 30     &lt;--- partition 3
+ D  | 30</code></pre></div>
+<p>Different methods on this trait will be called depending on the
+capabilities described by <a href="trait.PartitionEvaluator.html#method.supports_bounded_execution"><code>supports_bounded_execution</code></a>,
+<a href="trait.PartitionEvaluator.html#method.uses_window_frame"><code>uses_window_frame</code></a>, and <a href="trait.PartitionEvaluator.html#method.include_rank"><code>include_rank</code></a>,</p>
+<p>When implementing a new <code>PartitionEvaluator</code>, implement
+corresponding evaluator according to table below.</p>
+<h2 id="implementation-table"><a class="doc-anchor" href="#implementation-table">§</a>Implementation Table</h2><div><table><thead><tr><th><a href="trait.PartitionEvaluator.html#method.uses_window_frame"><code>uses_window_frame</code></a></th><th><a href="trait.PartitionEvaluator.html#method.supports_bounded_execution"><code>supports_bounded_execution</code></a></th><th><a href="trait.PartitionEvaluator.html#method.include_rank"><code>include_rank</code></a></th><th>function_to_implement</th></tr></thead><tbody>
+<tr><td>false (default)</td><td>false (default)</td><td>false (default)</td><td><a href="trait.PartitionEvaluator.html#method.evaluate_all"><code>evaluate_all</code></a></td></tr>
+<tr><td>false</td><td>true</td><td>false</td><td><a href="trait.PartitionEvaluator.html#method.evaluate"><code>evaluate</code></a></td></tr>
+<tr><td>false</td><td>true/false</td><td>true</td><td><a href="trait.PartitionEvaluator.html#method.evaluate_all_with_rank"><code>evaluate_all_with_rank</code></a></td></tr>
+<tr><td>true</td><td>true/false</td><td>true/false</td><td><a href="trait.PartitionEvaluator.html#method.evaluate"><code>evaluate</code></a></td></tr>
+</tbody></table>
+</div></div></details><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="method.memoize" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#98-100">Source</a><h4 class="code-header">fn <a href="#method.memoize" class="fn">memoize</a>(&amp;mut self, _state: &amp;mut <a class="struct" href="window_state/struct.WindowAggState.html" title="struct datafusion_expr::window_state::WindowAggState">WindowAggState</a>) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;</h4></section></summary><div class="docblock"><p>When the window frame has a fixed beginning (e.g UNBOUNDED
+PRECEDING), some functions such as FIRST_VALUE, LAST_VALUE and
+NTH_VALUE do not need the (unbounded) input once they have
+seen a certain amount of input.</p>
+<p><code>memoize</code> is called after each input batch is processed, and
+such functions can save whatever they need and modify
+<a href="window_state/struct.WindowAggState.html" title="struct datafusion_expr::window_state::WindowAggState"><code>WindowAggState</code></a> appropriately to allow rows to be pruned</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.get_range" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#110-119">Source</a><h4 class="code-header">fn <a href="#method.get_range" class="fn">get_range</a>(&amp;self, idx: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>, _n_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;&gt;</h4></section></summary><div class="docblock"><p>If <code>uses_window_frame</code> flag is <code>false</code>. This method is used to
+calculate required range for the window function during
+stateful execution.</p>
+<p>Generally there is no required range, hence by default this
+returns smallest range(current row). e.g seeing current row is
+enough to calculate window result (such as row_number, rank,
+etc)</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.is_causal" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#122-124">Source</a><h4 class="code-header">fn <a href="#method.is_causal" class="fn">is_causal</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Get whether evaluator needs future data for its result (if so returns <code>false</code>) or not</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.evaluate_all" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#162-175">Source</a><h4 class="code-header">fn <a href="#method.evaluate_all" class="fn">evaluate_all</a>(
+    &amp;mut self,
+    values: &amp;[ArrayRef],
+    num_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt;</h4></section></summary><div class="docblock"><p>Evaluate a window function on an entire input partition.</p>
+<p>This function is called once per input <em>partition</em> for window
+functions that <em>do not use</em> values from the window frame,
+such as <code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>PERCENT_RANK</code>,
+<code>CUME_DIST</code>, <code>LEAD</code>, <code>LAG</code>).</p>
+<p>It produces the result of all rows in a single pass. It
+expects to receive the entire partition as the <code>value</code> and
+must produce an output column with one output row for every
+input row.</p>
+<p><code>num_rows</code> is required to correctly compute the output in case
+<code>values.len() == 0</code></p>
+<p>Implementing this function is an optimization: certain window
+functions are not affected by the window frame definition or
+the query doesn’t have a frame, and <code>evaluate</code> skips the
+(costly) window frame boundary calculation and the overhead of
+calling <code>evaluate</code> for each output row.</p>
+<p>For example, the <code>LAG</code> built in window function does not use
+the values of its window frame (it can be computed in one shot
+on the entire partition with <code>Self::evaluate_all</code> regardless of the
+window defined in the <code>OVER</code> clause)</p>
+<div class="example-wrap"><pre class="language-sql"><code>lag(x, 1) OVER (ORDER BY z ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING)</code></pre></div>
+<p>However, <code>avg()</code> computes the average in the window and thus
+does use its window frame</p>
+<div class="example-wrap"><pre class="language-sql"><code>avg(x) OVER (PARTITION BY y ORDER BY z ROWS BETWEEN 2 PRECEDING AND 3 FOLLOWING)</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.evaluate" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#191-197">Source</a><h4 class="code-header">fn <a href="#method.evaluate" class="fn">evaluate</a>(
+    &amp;mut self,
+    _values: &amp;[ArrayRef],
+    _range: &amp;<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue">ScalarValue</a>&gt;</h4></section></summary><div class="docblock"><p>Evaluate window function on a range of rows in an input
+partition.x</p>
+<p>This is the simplest and most general function to implement
+but also the least performant as it creates output one row at
+a time. It is typically much faster to implement stateful
+evaluation using one of the other specialized methods on this
+trait.</p>
+<p>Returns a <a href="../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue"><code>ScalarValue</code></a> that is the value of the window
+function within <code>range</code> for the entire partition. Argument
+<code>values</code> contains the evaluation result of function arguments
+and evaluation results of ORDER BY expressions. If function has a
+single argument, <code>values[1..]</code> will contain ORDER BY expression results.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.evaluate_all_with_rank" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#226-232">Source</a><h4 class="code-header">fn <a href="#method.evaluate_all_with_rank" class="fn">evaluate_all_with_rank</a>(
+    &amp;self,
+    _num_rows: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    _ranks_in_partition: &amp;[<a class="struct" href="https://doc.rust-lang.org/1.91.0/core/ops/range/struct.Range.html" title="struct core::ops::range::Range">Range</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;],
+) -&gt; <a class="type" href="../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;ArrayRef&gt;</h4></section></summary><div class="docblock"><p><a href="trait.PartitionEvaluator.html#method.evaluate_all_with_rank" title="method datafusion_expr::PartitionEvaluator::evaluate_all_with_rank"><code>PartitionEvaluator::evaluate_all_with_rank</code></a> is called for window
+functions that only need the rank of a row within its window
+frame.</p>
+<p>Evaluate the partition evaluator against the partition using
+the row ranks. For example, <code>RANK(col)</code> produces</p>
+<div class="example-wrap"><pre class="language-text"><code>col | rank
+--- + ----
+ A  | 1
+ A  | 1
+ C  | 3
+ D  | 4
+ D  | 5</code></pre></div>
+<p>For this case, <code>num_rows</code> would be <code>5</code> and the
+<code>ranks_in_partition</code> would be called with</p>
+<div class="example-wrap"><pre class="language-text"><code>[
+  (0,1),
+  (2,2),
+  (3,4),
+]</code></pre></div></div></details><details class="toggle method-toggle" open><summary><section id="method.supports_bounded_execution" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#238-240">Source</a><h4 class="code-header">fn <a href="#method.supports_bounded_execution" class="fn">supports_bounded_execution</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Can the window function be incrementally computed using
+bounded memory?</p>
+<p>See the table on <a href="trait.PartitionEvaluator.html" title="trait datafusion_expr::PartitionEvaluator"><code>Self</code></a> for what functions to implement</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.uses_window_frame" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#246-248">Source</a><h4 class="code-header">fn <a href="#method.uses_window_frame" class="fn">uses_window_frame</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Does the window function use the values from the window frame,
+if one is specified?</p>
+<p>See the table on <a href="trait.PartitionEvaluator.html" title="trait datafusion_expr::PartitionEvaluator"><code>Self</code></a> for what functions to implement</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="method.include_rank" class="method"><a class="src rightside" href="../src/datafusion_expr/partition_evaluator.rs.html#253-255">Source</a><h4 class="code-header">fn <a href="#method.include_rank" class="fn">include_rank</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Can this function be evaluated with (only) rank</p>
+<p>See the table on <a href="trait.PartitionEvaluator.html" title="trait datafusion_expr::PartitionEvaluator"><code>Self</code></a> for what functions to implement</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../trait.impl/datafusion_expr/partition_evaluator/trait.PartitionEvaluator.js" async></script></section></div></main></body></html>

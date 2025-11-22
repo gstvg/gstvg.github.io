@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["add_sort_above","add_sort_above_with_check","is_coalesce_partitions","is_limit","is_repartition","is_sort","is_sort_preserving_merge","is_union","is_window"]};

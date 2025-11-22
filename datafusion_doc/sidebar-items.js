@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["aggregate_doc_sections","scalar_doc_sections","udaf","udf","udwf","window_doc_sections"],"struct":["DocSection","Documentation","DocumentationBuilder"]};

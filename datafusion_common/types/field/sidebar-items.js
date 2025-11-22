@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["LogicalField","LogicalFields","LogicalUnionFields"],"type":["LogicalFieldRef"]};

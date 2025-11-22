@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["replace","replace_view"],"struct":["ReplaceFunc"]};

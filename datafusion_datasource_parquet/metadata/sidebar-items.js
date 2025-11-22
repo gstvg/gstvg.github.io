@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_max_min_accs","get_col_stats","has_any_exact_match","min_max_aggregate_data_type","summarize_min_max_null_counts"],"struct":["CachedParquetMetaData","DFParquetMetadata","StatisticsAccumulators"]};

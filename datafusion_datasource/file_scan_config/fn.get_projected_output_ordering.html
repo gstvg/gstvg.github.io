@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="The various listing tables does not attempt to read all files concurrently, instead they will read files in sequence within a partition.  This is an important property as it allows plans to run against 1000s of files and not try to open them all concurrently."><title>get_projected_output_ordering in datafusion_datasource::file_scan_config - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_datasource" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">get_projected_output_ordering</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_datasource/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_datasource/index.html">datafusion_<wbr>datasource</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>datasource::<wbr>file_<wbr>scan_<wbr>config</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_datasource</a>::<wbr><a href="index.html">file_scan_config</a></div><h1>Function <span class="fn">get_<wbr>projected_<wbr>output_<wbr>ordering</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_datasource/file_scan_config.rs.html#1437-1485">Source</a> </span></div><pre class="rust item-decl"><code>fn get_projected_output_ordering(
+    base_config: &amp;<a class="struct" href="struct.FileScanConfig.html" title="struct datafusion_datasource::file_scan_config::FileScanConfig">FileScanConfig</a>,
+    projected_schema: &amp;SchemaRef,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="struct" href="../../datafusion_physical_expr_common/sort_expr/struct.LexOrdering.html" title="struct datafusion_physical_expr_common::sort_expr::LexOrdering">LexOrdering</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>The various listing tables does not attempt to read all files
+concurrently, instead they will read files in sequence within a
+partition.  This is an important property as it allows plans to
+run against 1000s of files and not try to open them all
+concurrently.</p>
+<p>However, it means if we assign more than one file to a partition
+the output sort order will not be preserved as illustrated in the
+following diagrams:</p>
+<p>When only 1 file is assigned to each partition, each partition is
+correctly sorted on <code>(A, B, C)</code></p>
+<div class="example-wrap"><pre class="language-text"><code>┏ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ┓
+  ┌ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┐ ┌ ─ ─ ─ ─ ─ ─ ─ ─ ─  ┌ ─ ─ ─ ─ ─ ─ ─ ─ ─  ┌ ─ ─ ─ ─ ─ ─ ─ ─ ┐
+┃   ┌───────────────┐     ┌──────────────┐ │   ┌──────────────┐ │   ┌─────────────┐   ┃
+  │ │   1.parquet   │ │ │ │  2.parquet   │   │ │  3.parquet   │   │ │  4.parquet  │ │
+┃   │ Sort: A, B, C │     │Sort: A, B, C │ │   │Sort: A, B, C │ │   │Sort: A, B, C│   ┃
+  │ └───────────────┘ │ │ └──────────────┘   │ └──────────────┘   │ └─────────────┘ │
+┃                                          │                    │                     ┃
+  │                   │ │                    │                    │                 │
+┃                                          │                    │                     ┃
+  │                   │ │                    │                    │                 │
+┃                                          │                    │                     ┃
+  │                   │ │                    │                    │                 │
+┃  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘  ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘  ─ ─ ─ ─ ─ ─ ─ ─ ─  ┃
+     DataFusion           DataFusion           DataFusion           DataFusion
+┃    Partition 1          Partition 2          Partition 3          Partition 4       ┃
+ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
+
+                                     DataSourceExec</code></pre></div>
+<p>However, when more than 1 file is assigned to each partition, each
+partition is NOT correctly sorted on <code>(A, B, C)</code>. Once the second
+file is scanned, the same values for A, B and C can be repeated in
+the same sorted stream</p>
+<div class="example-wrap"><pre class="language-text"><code> ┏ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━
+   ┌ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┐ ┌ ─ ─ ─ ─ ─ ─ ─ ─ ─  ┃
+ ┃   ┌───────────────┐     ┌──────────────┐ │
+   │ │   1.parquet   │ │ │ │  2.parquet   │   ┃
+ ┃   │ Sort: A, B, C │     │Sort: A, B, C │ │
+   │ └───────────────┘ │ │ └──────────────┘   ┃
+ ┃   ┌───────────────┐     ┌──────────────┐ │
+   │ │   3.parquet   │ │ │ │  4.parquet   │   ┃
+ ┃   │ Sort: A, B, C │     │Sort: A, B, C │ │
+   │ └───────────────┘ │ │ └──────────────┘   ┃
+ ┃                                          │
+   │                   │ │                    ┃
+ ┃  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘
+      DataFusion           DataFusion         ┃
+ ┃    Partition 1          Partition 2
+  ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ┛
+
+              DataSourceExec</code></pre></div></div></details></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compute_cot32","compute_cot64","cot"],"struct":["CotFunc"]};

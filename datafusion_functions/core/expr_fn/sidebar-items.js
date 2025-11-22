@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["arrow_cast","arrow_typeof","coalesce","get_field","greatest","least","named_struct","nullif","nvl","nvl2","overlay","struct","union_extract","union_tag"]};

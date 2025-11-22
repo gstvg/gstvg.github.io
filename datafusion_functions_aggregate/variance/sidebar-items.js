@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["merge","update","var_pop","var_pop_udaf","var_samp_udaf","var_sample"],"struct":["VarianceAccumulator","VarianceGroupsAccumulator","VariancePopulation","VarianceSample"]};

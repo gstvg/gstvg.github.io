@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_substrait_named_struct","from_substrait_struct_type","from_substrait_type","from_substrait_type_without_names"]};

@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="This procedural macro is intended to parse a rust custom attribute and create user documentation from it by constructing a `DocumentBuilder()` automatically. The `Documentation` can be retrieved from the `documentation()` method declared on `AggregateUDF`, `WindowUDFImpl`, `ScalarUDFImpl` traits. For `doc_section`, this macro will try to find corresponding predefined `DocSection` by label field Predefined `DocSection` can be found in datafusion/expr/src/udf.rs Example:"><title>user_doc in datafusion_macros - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_macros" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc attr"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">user_doc</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_macros/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_macros/index.html">datafusion_<wbr>macros</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">datafusion_macros</a></div><h1>Attribute Macro <span class="attr">user_<wbr>doc</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_macros/user_doc.rs.html#106-283">Source</a> </span></div><pre class="rust item-decl"><code>#[user_doc]</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>This procedural macro is intended to parse a rust custom attribute and create user documentation
+from it by constructing a <code>DocumentBuilder()</code> automatically. The <code>Documentation</code> can be
+retrieved from the <code>documentation()</code> method
+declared on <code>AggregateUDF</code>, <code>WindowUDFImpl</code>, <code>ScalarUDFImpl</code> traits.
+For <code>doc_section</code>, this macro will try to find corresponding predefined <code>DocSection</code> by label field
+Predefined <code>DocSection</code> can be found in datafusion/expr/src/udf.rs
+Example:</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#[user_doc(
+    doc_section(label = <span class="string">"Time and Date Functions"</span>),
+    description = <span class="string">r"Converts a value to a date (`YYYY-MM-DD`)."</span>,
+    syntax_example = <span class="string">"to_date('2017-05-31', '%Y-%m-%d')"</span>,
+    sql_example = <span class="string">r#"```sql
+&gt; select to_date('2023-01-31');
++-----------------------------+
+| to_date(Utf8(\"2023-01-31\")) |
++-----------------------------+
+| 2023-01-31                  |
++-----------------------------+
+```"#</span>,
+    standard_argument(name = <span class="string">"expression"</span>, prefix = <span class="string">"String"</span>),
+    argument(
+        name = <span class="string">"format_n"</span>,
+        description = <span class="string">r"Optional [Chrono format](https://docs.rs/chrono/latest/chrono/format/strftime/index.html) strings to use to parse the expression. Formats will be tried in the order
+  they appear with the first successful one being returned. If none of the formats successfully parse the expression
+  an error will be returned."
+   </span>)
+)]
+#[derive(Debug)]
+</span><span class="kw">pub struct </span>ToDateFunc {
+    signature: Signature,
+}</code></pre></div>
+<p>will generate the following code</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">pub struct </span>ToDateFunc {
+    signature: Signature,
+}
+<span class="kw">impl </span>ToDateFunc {
+    <span class="kw">fn </span>doc(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>datafusion_doc::Documentation&gt; {
+        <span class="kw">static </span>DOCUMENTATION: std::sync::LazyLock&lt;
+            datafusion_doc::Documentation,
+        &gt; = std::sync::LazyLock::new(|| {
+            datafusion_doc::Documentation::builder(
+                    datafusion_doc::DocSection {
+                        include: <span class="bool-val">true</span>,
+                        label: <span class="string">"Time and Date Functions"</span>,
+                        description: <span class="prelude-val">None</span>,
+                    },
+                    <span class="string">r"Converts a value to a date (`YYYY-MM-DD`)."</span>.to_string(),
+                    <span class="string">"to_date('2017-05-31', '%Y-%m-%d')"</span>.to_string(),
+                )
+                .with_sql_example(
+                    <span class="string">r#"```sql
+&gt; select to_date('2023-01-31');
++-----------------------------+
+| to_date(Utf8(\"2023-01-31\")) |
++-----------------------------+
+| 2023-01-31                  |
++-----------------------------+
+```"#</span>,
+                )
+                .with_standard_argument(<span class="string">"expression"</span>, <span class="string">"String"</span>.into())
+                .with_argument(
+                    <span class="string">"format_n"</span>,
+                    <span class="string">r"Optional [Chrono format](https://docs.rs/chrono/latest/chrono/format/strftime/index.html) strings to use to parse the expression. Formats will be tried in the order
+they appear with the first successful one being returned. If none of the formats successfully parse the expression
+an error will be returned."</span>,
+                )
+                .build()
+        });
+        <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>DOCUMENTATION)
+    }
+}</code></pre></div></div></details></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["data_type_satisfied_by","field_satisfied_by","fields_satisfied_by","schema_satisfied_by"]};

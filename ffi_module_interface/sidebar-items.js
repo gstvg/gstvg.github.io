@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["TableProviderModule","TableProviderModuleRef","TableProviderModule_Prefix"]};

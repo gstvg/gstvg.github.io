@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["accumulate","accumulate_indices","accumulate_multiple","initialize_builder"],"struct":["NullState"]};

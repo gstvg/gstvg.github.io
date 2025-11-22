@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FromProtoError","JoinSide","ToProtoError"],"fn":["proto_error"],"struct":["ArrowFormat","ArrowOptions","ArrowType","AvroFormat","AvroOptions","CsvFormat","DfSchema","EmptyMessage","Field","NdJsonFormat","ParquetFormat","ScalarValue","Schema"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FILTER_EXEC_DEFAULT_SELECTIVITY"],"fn":["batch_filter","collect_columns_from_predicate","collect_columns_from_predicate_inner","collect_new_statistics","filter_and_project"],"struct":["FilterExec","FilterExecMetrics","FilterExecStream"],"type":["EqualAndNonEqual","PhysicalExprPairRef"]};

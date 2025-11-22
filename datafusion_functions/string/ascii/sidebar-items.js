@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["ascii","calculate_ascii"],"struct":["AsciiFunc"]};

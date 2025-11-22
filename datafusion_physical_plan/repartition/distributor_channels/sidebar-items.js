@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["channels","partition_aware_channels"],"struct":["Channel","ChannelState","DistributionReceiver","DistributionSender","Gate","RecvFuture","SendError","SendFuture"],"type":["PartitionAwareReceivers","PartitionAwareSenders","SharedChannel","SharedGate"]};

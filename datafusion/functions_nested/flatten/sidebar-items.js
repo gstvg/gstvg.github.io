@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["flatten","flatten_inner","flatten_udf"],"struct":["Flatten"]};

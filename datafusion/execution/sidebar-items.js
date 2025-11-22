@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["cache","config","context","disk_manager","memory_pool","object_store","parquet_encryption","registry","runtime_env","session_state","session_state_defaults"],"struct":["DiskManager","SessionStateDefaults","TaskContext"],"trait":["FunctionRegistry","RecordBatchStream"],"type":["SendableRecordBatchStream"]};

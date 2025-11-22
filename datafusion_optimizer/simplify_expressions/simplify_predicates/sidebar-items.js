@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["extract_column_from_expr","find_most_restrictive_predicate","simplify_column_predicates","simplify_predicates"]};

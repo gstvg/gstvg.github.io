@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["reverse","reverse_impl"],"struct":["ReverseFunc"]};

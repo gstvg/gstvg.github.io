@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ConversionType","FormatElement","NumericParam","TimeFormat"],"fn":["take_conversion_specifier","take_numeric_param","trim_trailing_0s","trim_trailing_0s_hex","try_to_scalar"],"struct":["ConversionSpecifier","FormatStringFunc","Formatter"],"trait":["FloatBits","FloatFormattable"]};

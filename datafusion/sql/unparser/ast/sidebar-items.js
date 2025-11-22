@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BuilderError"],"struct":["DerivedRelationBuilder","QueryBuilder","RelationBuilder","SelectBuilder","TableRelationBuilder","TableWithJoinsBuilder","UninitializedFieldError","UnnestRelationBuilder"]};

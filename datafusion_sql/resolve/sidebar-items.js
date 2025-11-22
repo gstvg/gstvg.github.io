@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COLUMNS","DF_SETTINGS","INFORMATION_SCHEMA","INFORMATION_SCHEMA_TABLES","PARAMETERS","ROUTINES","SCHEMATA","TABLES","VIEWS"],"fn":["resolve_table_references","visit_statement"],"struct":["RelationVisitor"]};

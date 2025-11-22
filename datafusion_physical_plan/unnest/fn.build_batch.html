@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="For each row in a `RecordBatch`, some list/struct columns need to be unnested."><title>build_batch in datafusion_physical_plan::unnest - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_physical_plan" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">build_batch</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_physical_plan/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_physical_plan/index.html">datafusion_<wbr>physical_<wbr>plan</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>plan::<wbr>unnest</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_physical_plan</a>::<wbr><a href="index.html">unnest</a></div><h1>Function <span class="fn">build_<wbr>batch</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_physical_plan/unnest.rs.html#618-740">Source</a> </span></div><pre class="rust item-decl"><code>fn build_batch(
+    batch: &amp;RecordBatch,
+    schema: &amp;SchemaRef,
+    list_type_columns: &amp;[<a class="struct" href="struct.ListUnnest.html" title="struct datafusion_physical_plan::unnest::ListUnnest">ListUnnest</a>],
+    struct_column_indices: &amp;<a class="type" href="../../datafusion_common/type.HashSet.html" title="type datafusion_common::HashSet">HashSet</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>&gt;,
+    options: &amp;<a class="struct" href="../../datafusion_common/unnest/struct.UnnestOptions.html" title="struct datafusion_common::unnest::UnnestOptions">UnnestOptions</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;RecordBatch&gt;&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>For each row in a <code>RecordBatch</code>, some list/struct columns need to be unnested.</p>
+<ul>
+<li>For list columns: We will expand the values in each list into multiple rows,
+taking the longest length among these lists, and shorter lists are padded with NULLs.</li>
+<li>For struct columns: We will expand the struct columns into multiple subfield columns.</li>
+</ul>
+<p>For columns that don’t need to be unnested, repeat their values until reaching the longest length.</p>
+<p>Note: unnest has a big difference in behavior between Postgres and DuckDB</p>
+<p>Take this example</p>
+<ol>
+<li>Postgres</li>
+</ol>
+<div class="example-wrap"><pre class="language-ignored"><code>create table temp (
+    i integer[][][], j integer[]
+)
+insert into temp values (&#39;{{{1,2},{3,4}},{{5,6},{7,8}}}&#39;, &#39;{1,2}&#39;);
+select unnest(i), unnest(j) from temp;</code></pre></div>
+<p>Result</p>
+<div class="example-wrap"><pre class="language-text"><code>    1   1
+    2   2
+    3
+    4
+    5
+    6
+    7
+    8</code></pre></div>
+<ol start="2">
+<li>DuckDB</li>
+</ol>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code>    create table temp (i integer[][][], j integer[]);
+    insert into temp values ([[[<span class="number">1</span>,<span class="number">2</span>],[<span class="number">3</span>,<span class="number">4</span>]],[[<span class="number">5</span>,<span class="number">6</span>],[<span class="number">7</span>,<span class="number">8</span>]]], [<span class="number">1</span>,<span class="number">2</span>]);
+    select unnest(i,recursive:=<span class="bool-val">true</span>), unnest(j,recursive:=<span class="bool-val">true</span>) from temp;</code></pre></div>
+<p>Result:</p>
+<div class="example-wrap"><pre class="language-text"><code>
+    ┌────────────────────────────────────────────────┬────────────────────────────────────────────────┐
+    │ unnest(i, &quot;recursive&quot; := CAST(&#39;t&#39; AS BOOLEAN)) │ unnest(j, &quot;recursive&quot; := CAST(&#39;t&#39; AS BOOLEAN)) │
+    │                     int32                      │                     int32                      │
+    ├────────────────────────────────────────────────┼────────────────────────────────────────────────┤
+    │                                              1 │                                              1 │
+    │                                              2 │                                              2 │
+    │                                              3 │                                              1 │
+    │                                              4 │                                              2 │
+    │                                              5 │                                              1 │
+    │                                              6 │                                              2 │
+    │                                              7 │                                              1 │
+    │                                              8 │                                              2 │
+    └────────────────────────────────────────────────┴────────────────────────────────────────────────┘</code></pre></div>
+<p>The following implementation refer to DuckDB’s implementation</p>
+</div></details></section></div></main></body></html>

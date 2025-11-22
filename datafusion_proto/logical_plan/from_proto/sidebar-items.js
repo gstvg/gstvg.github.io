@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_proto_binary_op","parse_escape_char","parse_expr","parse_exprs","parse_optional_expr","parse_required_expr","parse_sort","parse_sorts","proto_error"]};

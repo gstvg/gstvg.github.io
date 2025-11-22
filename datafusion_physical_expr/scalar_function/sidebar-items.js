@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["lambdas_schemas_from_args","map_children_with_lambdas_params","map_children_with_schema","sorted_config_entries"],"struct":["ScalarFunctionExpr"],"trait":["PhysicalExprExt"]};

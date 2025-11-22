@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_map_values_field_as_list_field","map_values","map_values_inner","map_values_udf"],"struct":["MapValuesFunc"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DOC_SECTION_APPROXIMATE","DOC_SECTION_GENERAL","DOC_SECTION_STATISTICAL"],"fn":["doc_sections"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["bit_shift_coerce_types","shift_left","shift_right","shift_right_unsigned"],"struct":["SparkShiftLeft","SparkShiftRight","SparkShiftRightUnsigned"],"trait":["BitShiftUDF","UShr"]};

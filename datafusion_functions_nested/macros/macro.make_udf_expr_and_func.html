@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Creates external API functions for an array UDF. Specifically, creates"><title>make_udf_expr_and_func in datafusion_functions_nested::macros - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_functions_nested" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc macro"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">make_udf_expr_and_func</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_functions_nested/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_functions_nested/index.html">datafusion_<wbr>functions_<wbr>nested</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">make_<wbr>udf_<wbr>expr_<wbr>and_<wbr>func</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#2-expr_fn-style-function" title="2. `expr_fn` style function">2. <code>expr_fn</code> style function</a></li><li><a href="#arguments" title="Arguments">Arguments</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>functions_<wbr>nested::<wbr>macros</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_functions_nested</a>::<wbr><a href="index.html">macros</a></div><h1>Macro <span class="macro">make_<wbr>udf_<wbr>expr_<wbr>and_<wbr>func</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_functions_nested/macros.rs.html#48-81">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! make_udf_expr_and_func {
+    ($UDF:ident, $EXPR_FN:ident, $($arg:ident)*, $DOC:expr, $SCALAR_UDF_FN:ident) =&gt; { ... };
+    ($UDF:ident, $EXPR_FN:ident, $($arg:ident)*, $DOC:expr, $SCALAR_UDF_FN:ident, $CTOR:path) =&gt; { ... };
+    ($UDF:ident, $EXPR_FN:ident, $DOC:expr, $SCALAR_UDF_FN:ident) =&gt; { ... };
+    ($UDF:ident, $EXPR_FN:ident, $DOC:expr, $SCALAR_UDF_FN:ident, $CTOR:path) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Creates external API functions for an array UDF. Specifically, creates</p>
+<ol>
+<li>Single <code>ScalarUDF</code> instance</li>
+</ol>
+<p>Creates a singleton <code>ScalarUDF</code> of the <code>$UDF</code> function named <code>STATIC_$(UDF)</code> and a
+function named <code>$SCALAR_UDF_FUNC</code> which returns that function named <code>STATIC_$(UDF)</code>.</p>
+<p>This is used to ensure creating the list of <code>ScalarUDF</code> only happens once.</p>
+<h2 id="2-expr_fn-style-function"><a class="doc-anchor" href="#2-expr_fn-style-function">§</a>2. <code>expr_fn</code> style function</h2>
+<p>These are functions that create an <code>Expr</code> that invokes the UDF, used
+primarily to programmatically create expressions.</p>
+<p>For example:</p>
+<div class="example-wrap"><pre class="language-text"><code>pub fn array_to_string(delimiter: Expr) -&gt; Expr {
+...
+}</code></pre></div><h2 id="arguments"><a class="doc-anchor" href="#arguments">§</a>Arguments</h2>
+<ul>
+<li><code>UDF</code>: name of the <a href="../../datafusion_expr/udf/trait.ScalarUDFImpl.html" title="trait datafusion_expr::udf::ScalarUDFImpl"><code>ScalarUDFImpl</code></a></li>
+<li><code>EXPR_FN</code>: name of the expr_fn function to be created</li>
+<li><code>arg</code>: 0 or more named arguments for the function</li>
+<li><code>DOC</code>: documentation string for the function</li>
+<li><code>SCALAR_UDF_FUNC</code>: name of the function to create (just) the <code>ScalarUDF</code></li>
+<li>(optional) <code>$CTOR</code>: Pass a custom constructor. When omitted it
+automatically resolves to <code>$UDF::new()</code>.</li>
+</ul>
+</div></details></section></div></main></body></html>

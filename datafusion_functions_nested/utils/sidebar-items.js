@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["align_array_dimensions","check_datatypes","compare_element_to_list","compute_array_dims","get_map_entry_field","make_scalar_function"]};

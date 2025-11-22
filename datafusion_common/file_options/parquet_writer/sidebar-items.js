@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["check_level_is_none","parse_compression_string","parse_encoding_string","parse_statistics_string","parse_version_string","require_level","split_compression_string"],"struct":["ParquetWriterOptions"]};

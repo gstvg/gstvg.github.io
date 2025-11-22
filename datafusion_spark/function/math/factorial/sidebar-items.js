@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FACTORIALS"],"fn":["compute_factorial","spark_factorial"],"struct":["SparkFactorial"]};

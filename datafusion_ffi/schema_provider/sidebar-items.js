@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","deregister_table_fn_wrapper","register_table_fn_wrapper","release_fn_wrapper","table_exist_fn_wrapper","table_fn_wrapper","table_names_fn_wrapper"],"struct":["FFI_SchemaProvider","ForeignSchemaProvider","ProviderPrivateData"]};

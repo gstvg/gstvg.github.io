@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["check_metadata_with_storage_equal","format_type_and_metadata"],"struct":["FieldMetadata","ScalarAndMetadata"]};

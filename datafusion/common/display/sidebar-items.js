@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["PlanType"],"struct":["GraphvizBuilder","StringifiedPlan"],"trait":["ToStringifiedPlan"]};

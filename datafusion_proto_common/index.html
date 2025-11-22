@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Serialize / Deserialize DataFusion Primitive Types to bytes"><title>datafusion_proto_common - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_proto_common" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc mod crate"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate datafusion_proto_common</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_proto_common/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_proto_common/index.html">datafusion_<wbr>proto_<wbr>common</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#version-compatibility" title="Version Compatibility">Version Compatibility</a></li><li><a href="#see-also" title="See Also">See Also</a></li><li><a href="#example-serializing-scalarvalues" title="Example: Serializing `ScalarValue`s">Example: Serializing <code>ScalarValue</code>s</a></li></ul><h3><a href="#reexports">Crate Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><h1>Crate <span>datafusion_<wbr>proto_<wbr>common</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_proto_common/lib.rs.html#18-107">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Serialize / Deserialize DataFusion Primitive Types to bytes</p>
+<p>This crate provides support for serializing and deserializing the
+following structures to and from bytes:</p>
+<ol>
+<li><a href="../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue"><code>ScalarValue</code></a>’s</li>
+</ol>
+<p>Internally, this crate is implemented by converting the common types to <a href="https://developers.google.com/protocol-buffers">protocol
+buffers</a> using <a href="https://docs.rs/prost/latest/prost/">prost</a>.</p>
+<h2 id="version-compatibility"><a class="doc-anchor" href="#version-compatibility">§</a>Version Compatibility</h2>
+<p>The serialized form are not guaranteed to be compatible across
+DataFusion versions. A plan serialized with one version of DataFusion
+may not be able to deserialized with a different version.</p>
+<h2 id="see-also"><a class="doc-anchor" href="#see-also">§</a>See Also</h2>
+<p>The binary format created by this crate supports the full range of DataFusion
+plans, but is DataFusion specific. See <a href="https://docs.rs/datafusion-substrait/latest/datafusion_substrait">datafusion-substrait</a> for a crate
+which can encode many DataFusion plans using the <a href="https://substrait.io">substrait.io</a> standard.</p>
+<h2 id="example-serializing-scalarvalues"><a class="doc-anchor" href="#example-serializing-scalarvalues">§</a>Example: Serializing <a href="../datafusion_common/scalar/enum.ScalarValue.html" title="enum datafusion_common::scalar::ScalarValue"><code>ScalarValue</code></a>s</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="comment">// Create a new ScalarValue
+</span><span class="kw">let </span>val = ScalarValue::UInt64(<span class="prelude-val">Some</span>(<span class="number">3</span>));
+<span class="kw">let </span><span class="kw-2">mut </span>buffer = BytesMut::new();
+<span class="kw">let </span>protobuf: protobuf_common::ScalarValue = <span class="kw">match </span>val {
+    ScalarValue::UInt64(<span class="prelude-val">Some</span>(val)) =&gt; protobuf_common::ScalarValue {
+        value: <span class="prelude-val">Some</span>(protobuf_common::scalar_value::Value::Uint64Value(val)),
+    },
+    <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
+};
+
+protobuf
+    .encode(<span class="kw-2">&amp;mut </span>buffer)
+    .map_err(|e| <span class="macro">plan_datafusion_err!</span>(<span class="string">"Error encoding protobuf as bytes: {e}"</span>))<span class="question-mark">?</span>;
+<span class="comment">// Convert it to bytes (for sending over the network, etc.)
+</span><span class="kw">let </span>bytes: Bytes = buffer.into();
+
+<span class="kw">let </span>protobuf = protobuf_common::ScalarValue::decode(bytes).map_err(|e| {
+    <span class="macro">plan_datafusion_err!</span>(<span class="string">"Error decoding ScalarValue as protobuf: {e}"</span>)
+})<span class="question-mark">?</span>;
+<span class="comment">// Decode bytes from somewhere (over network, etc.) back to ScalarValue
+</span><span class="kw">let </span>decoded_val: ScalarValue = <span class="kw">match </span>protobuf.value {
+    <span class="prelude-val">Some</span>(protobuf_common::scalar_value::Value::Uint64Value(val)) =&gt; {
+        ScalarValue::UInt64(<span class="prelude-val">Some</span>(val))
+    }
+    <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
+};
+<span class="macro">assert_eq!</span>(val, decoded_val);</code></pre></div></div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.FromProtoError"><code>pub use from_proto::<a class="enum" href="from_proto/enum.Error.html" title="enum datafusion_proto_common::from_proto::Error">Error</a> as FromProtoError;</code></dt><dt id="reexport.protobuf_common"><code>pub use generated::<a class="mod" href="generated/datafusion_proto_common/index.html" title="mod datafusion_proto_common::generated::datafusion_proto_common">datafusion_proto_common</a> as protobuf_common;</code></dt><dt id="reexport.ToProtoError"><code>pub use to_proto::<a class="enum" href="to_proto/enum.Error.html" title="enum datafusion_proto_common::to_proto::Error">Error</a> as ToProtoError;</code></dt><dt><code>pub use generated::<a class="mod" href="generated/datafusion_proto_common/index.html" title="mod datafusion_proto_common::generated::datafusion_proto_common">datafusion_proto_common</a>::*;</code></dt></dl><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="common/index.html" title="mod datafusion_proto_common::common">common</a></dt><dt><a class="mod" href="from_proto/index.html" title="mod datafusion_proto_common::from_proto">from_<wbr>proto</a></dt><dt><a class="mod" href="generated/index.html" title="mod datafusion_proto_common::generated">generated</a></dt><dt><a class="mod" href="to_proto/index.html" title="mod datafusion_proto_common::to_proto">to_<wbr>proto</a></dt></dl></section></div></main></body></html>

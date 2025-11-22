@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_like_type","like"],"struct":["LikeExpr"]};

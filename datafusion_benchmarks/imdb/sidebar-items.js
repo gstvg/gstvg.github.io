@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["IMDB_QUERY_END_ID","IMDB_QUERY_START_ID","IMDB_TABLES"],"fn":["get_imdb_table_schema","get_query_sql"],"mod":["convert","run"],"struct":["ConvertOpt","RunOpt"]};

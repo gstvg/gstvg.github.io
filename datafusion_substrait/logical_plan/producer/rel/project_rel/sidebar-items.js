@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_project_remapping","from_projection","from_window"]};

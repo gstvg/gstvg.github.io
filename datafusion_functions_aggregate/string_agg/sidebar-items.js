@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["filter_index","string_agg","string_agg_udaf"],"struct":["SimpleStringAggAccumulator","StringAgg","StringAggAccumulator"]};

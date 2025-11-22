@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["coerce_union_schema"],"struct":["TypeCoercion","TypeCoercionRewriter"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["right","right_impl"],"struct":["RightFunc"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ScalarValue"],"fn":["copy_array_data","dict_from_values","get_dict_value","partial_cmp_struct"],"struct":["ScalarStructBuilder"],"trait":["ScalarType"]};

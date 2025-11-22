@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_TIMEZONE"],"enum":["NameTrackerStatus"],"fn":["compatible_nullabilities","ensure_field_compatibility","ensure_schema_compatibility","from_substrait_precision","from_substrait_sorts","make_renamed_schema","next_struct_field_name","rename_data_type","rename_expressions","rename_field","rename_fields_data_type"],"struct":["NameTracker"]};

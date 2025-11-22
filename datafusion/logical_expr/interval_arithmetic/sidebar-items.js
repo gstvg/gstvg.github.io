@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NullableInterval"],"fn":["apply_operator","cardinality_ratio","satisfy_greater"],"struct":["Interval"]};

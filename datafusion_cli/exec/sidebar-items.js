@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["config_file_type_from_str","create_plan","exec_and_print","exec_from_commands","exec_from_files","exec_from_lines","exec_from_repl","register_object_store_and_config_extensions"],"struct":["AdjustedPrintOptions","StatementExecutor"]};

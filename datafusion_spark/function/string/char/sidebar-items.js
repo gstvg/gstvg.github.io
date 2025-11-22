@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["chr","spark_chr"],"struct":["CharFunc"]};

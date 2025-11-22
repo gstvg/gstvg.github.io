@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Convenience macro to create `ExtensionsOptions`."><title>extensions_options in datafusion_common - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="datafusion_common" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc macro"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">extensions_options</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../datafusion_common/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../datafusion_common/index.html">datafusion_<wbr>common</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">extensions_<wbr>options</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#usage" title="Usage">Usage</a></li><li><a href="#example" title="Example">Example</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate datafusion_<wbr>common</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">datafusion_common</a></div><h1>Macro <span class="macro">extensions_<wbr>options</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/datafusion_common/config.rs.html#1627-1737">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! extensions_options {
+    (
+     $(#[doc = $struct_d:tt])*
+     $vis:vis struct $struct_name:ident {
+        $(
+        $(#[doc = $d:tt])*
+        $field_vis:vis $field_name:ident : $field_type:ty, default = $default:expr
+        )*$(,)*
+    }
+    ) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Convenience macro to create <a href="config/trait.ExtensionOptions.html" title="trait datafusion_common::config::ExtensionOptions"><code>ExtensionsOptions</code></a>.</p>
+<p>The created structure implements the following traits:</p>
+<ul>
+<li><a href="https://doc.rust-lang.org/1.91.0/core/clone/trait.Clone.html" title="trait core::clone::Clone"><code>Clone</code></a></li>
+<li><a href="https://doc.rust-lang.org/1.91.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug"><code>Debug</code></a></li>
+<li><a href="https://doc.rust-lang.org/1.91.0/core/default/trait.Default.html" title="trait core::default::Default"><code>Default</code></a></li>
+<li><a href="config/trait.ExtensionOptions.html" title="trait datafusion_common::config::ExtensionOptions"><code>ExtensionOptions</code></a></li>
+</ul>
+<h2 id="usage"><a class="doc-anchor" href="#usage">§</a>Usage</h2>
+<p>The syntax is:</p>
+<div class="example-wrap"><pre class="language-text"><code>extensions_options! {
+     /// Struct docs (optional).
+    [&lt;vis&gt;] struct &lt;StructName&gt; {
+        /// Field docs (optional)
+        [&lt;vis&gt;] &lt;field_name&gt;: &lt;field_type&gt;, default = &lt;default_value&gt;
+
+        ... more fields
+    }
+}</code></pre></div>
+<p>The placeholders are:</p>
+<ul>
+<li><code>[&lt;vis&gt;]</code>: Optional visibility modifier like <code>pub</code> or <code>pub(crate)</code>.</li>
+<li><code>&lt;StructName&gt;</code>: Struct name like <code>MyStruct</code>.</li>
+<li><code>&lt;field_name&gt;</code>: Field name like <code>my_field</code>.</li>
+<li><code>&lt;field_type&gt;</code>: Field type like <code>u8</code>.</li>
+<li><code>&lt;default_value&gt;</code>: Default value matching the field type like <code>42</code>.</li>
+</ul>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2>
+<p>See also a full example on the <a href="config/trait.ConfigExtension.html" title="trait datafusion_common::config::ConfigExtension"><code>ConfigExtension</code></a> documentation</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>datafusion_common::extensions_options;
+
+<span class="macro">extensions_options!</span> {
+    <span class="doccomment">/// My own config options.
+    </span><span class="kw">pub struct </span>MyConfig {
+        <span class="doccomment">/// Should "foo" be replaced by "bar"?
+        </span><span class="kw">pub </span>foo_to_bar: bool, default = <span class="bool-val">true
+
+        </span><span class="doccomment">/// How many "baz" should be created?
+        </span><span class="kw">pub </span>baz_count: usize, default = <span class="number">1337
+    </span>}
+}</code></pre></div></div></details></section></div></main></body></html>

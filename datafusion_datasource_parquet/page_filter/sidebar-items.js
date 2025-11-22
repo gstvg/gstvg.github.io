@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["prune_pages_in_one_row_group","update_selection"],"struct":["PagePruningAccessPlanFilter","PagesPruningStatistics"]};

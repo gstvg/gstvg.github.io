@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_substrait_extended_expr","from_substrait_rex","from_substrait_rex_vec"],"mod":["aggregate_function","cast","field_reference","function_arguments","if_then","literal","scalar_function","singular_or_list","subquery","window_function"],"struct":["ExprContainer"]};

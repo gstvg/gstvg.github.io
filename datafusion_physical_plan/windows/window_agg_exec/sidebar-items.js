@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compute_window_aggregates"],"struct":["WindowAggExec","WindowAggStream"]};

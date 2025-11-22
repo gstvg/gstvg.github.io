@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="macro that exports a list of function names as:"><title>export_functions in datafusion::functions - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc macro"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">export_functions</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion/index.html">datafusion</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion::<wbr>functions</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion</a>::<wbr><a href="index.html">functions</a></div><h1>Macro <span class="macro">export_<wbr>functions</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_functions/macros.rs.html#45">Source</a> </span></div><pre class="rust item-decl"><code>macro_rules! export_functions {
+    ($(($FUNC:ident, $DOC:expr, $($arg:tt)*)),*) =&gt; { ... };
+    (single $FUNC:ident, $DOC:expr, @config) =&gt; { ... };
+    (single $FUNC:ident, $DOC:expr, $arg:ident,) =&gt; { ... };
+    (single $FUNC:ident, $DOC:expr, $($arg:ident)*) =&gt; { ... };
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>macro that exports a list of function names as:</p>
+<ol>
+<li>individual functions in an <code>expr_fn</code> module</li>
+<li>a single function that returns a list of all functions</li>
+</ol>
+<p>Equivalent to</p>
+<div class="example-wrap"><pre class="language-text"><code>pub mod expr_fn {
+    use super::*;
+    /// Return encode(arg)
+    pub fn encode(args: Vec&lt;Expr&gt;) -&gt; Expr {
+        super::encode().call(args)
+    }
+ ...
+/// Return a list of all functions in this package
+pub(crate) fn functions() -&gt; Vec&lt;Arc&lt;ScalarUDF&gt;&gt; {
+    vec![
+      encode(),
+      decode()
+   ]
+}</code></pre></div>
+<p>Exported functions accept:</p>
+<ul>
+<li><code>Vec&lt;Expr&gt;</code> argument (single argument followed by a comma)</li>
+<li>Variable number of <code>Expr</code> arguments (zero or more arguments, must be without commas)</li>
+<li>Functions that require config (marked with <code>@config</code> prefix)</li>
+</ul>
+</div></details></section></div></main></body></html>

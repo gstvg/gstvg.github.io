@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["adjust_input_keys_ordering","ensure_distribution","reorder_aggregate_keys","reorder_join_keys_to_inputs","reorder_partitioned_join_keys","replace_order_preserving_variants"],"struct":["EnforceDistribution"],"type":["DistributionContext","PlanWithKeyRequirements"]};

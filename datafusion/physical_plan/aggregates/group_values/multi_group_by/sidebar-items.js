@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["nulls_equal_to","supported_schema"],"mod":["bytes_view","primitive"],"struct":["GroupValuesColumn"],"trait":["GroupColumn"]};

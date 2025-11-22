@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["describe_partition","evaluate_partition_prefix","expr_applicable_for_cols","list_partitions","parse_partitions_for_path","pruned_partition_list","split_files"],"struct":["Partition"]};

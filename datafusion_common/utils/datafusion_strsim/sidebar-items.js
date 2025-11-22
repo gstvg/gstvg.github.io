@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["generic_levenshtein","levenshtein","normalized_levenshtein"],"struct":["StringWrapper"]};

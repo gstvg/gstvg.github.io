@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["CompareByRowCount","MemSink","MemorySourceConfig","RePartition"],"type":["PartitionData"]};

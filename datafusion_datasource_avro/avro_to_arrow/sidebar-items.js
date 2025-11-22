@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["read_avro_schema_from_reader","to_arrow_schema"],"mod":["arrow_array_reader","reader","schema"],"struct":["Reader","ReaderBuilder"]};

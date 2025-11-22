@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["InsertOp","WriteOp"],"fn":["make_count_schema"],"struct":["CopyTo","DmlStatement"]};

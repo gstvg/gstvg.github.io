@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_max","array_max_inner","array_max_udf","array_min","array_min_inner","array_min_max_helper","array_min_udf"],"struct":["ArrayMax","ArrayMin"]};

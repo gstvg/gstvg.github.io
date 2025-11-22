@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["UNNEST_PLACEHOLDER"],"fn":["window_expr_common_partition_keys"]};

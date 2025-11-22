@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["find_projection","find_unnest_column_alias","inject_column_aliases","inject_column_aliases_into_subquery","normalize_union_schema","rewrite_plan_for_sort_on_non_projected_fields","rewrite_qualify","rewrite_sort_expr_for_union","subquery_alias_inner_query_and_columns"],"struct":["TableAliasRewriter"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_join_rel","from_substrait_jointype","split_eq_and_noneq_join_predicate_with_nulls_equality"]};

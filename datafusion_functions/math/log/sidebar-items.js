@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_pow","log_decimal128","log_decimal256"],"struct":["LogFunc"]};

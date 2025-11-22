@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["accumulator","casts","columnar_value","dyn_eq","groups_accumulator","interval_arithmetic","operator","signature","sort_properties","statistics","type_coercion"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["JsonDecoder","JsonFormat","JsonFormatFactory","JsonSerializer","JsonSink"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_projection_unnecessary"],"struct":["OptimizeProjections"]};

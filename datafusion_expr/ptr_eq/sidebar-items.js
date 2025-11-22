@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["arc_ptr_eq","arc_ptr_hash"],"struct":["PtrEq"],"trait":["PointerType"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["SetOp"],"fn":["array_distinct","array_distinct_inner","array_distinct_udf","array_intersect","array_intersect_inner","array_intersect_udf","array_union","array_union_inner","array_union_udf","general_array_distinct","general_set_op","generic_set_lists"],"struct":["ArrayDistinct","ArrayIntersect","ArrayUnion"]};

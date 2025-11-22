@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_index","get_nth_match","handle_subexp","regexp_instr","regexp_instr_func","regexp_instr_inner"],"struct":["RegexpInstrFunc"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["StreamEncoding"],"struct":["FileStreamProvider","StreamConfig","StreamRead","StreamTable","StreamTableFactory","StreamWrite"],"trait":["StreamProvider"]};

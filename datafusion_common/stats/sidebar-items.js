@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Precision"],"fn":["check_num_rows"],"struct":["ColumnStatistics","Statistics"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["partial_sort","sort","sort_preserving_merge","streaming_merge"]};

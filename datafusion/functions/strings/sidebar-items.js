@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ColumnarValueRef"],"fn":["make_and_append_view"],"struct":["LargeStringArrayBuilder","StringArrayBuilder","StringViewArrayBuilder"]};

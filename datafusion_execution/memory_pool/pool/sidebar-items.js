@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["insufficient_capacity_err","provide_top_memory_consumers_to_error_msg"],"struct":["FairSpillPool","FairSpillPoolState","GreedyMemoryPool","TrackConsumersPool","TrackedConsumer","UnboundedMemoryPool"]};

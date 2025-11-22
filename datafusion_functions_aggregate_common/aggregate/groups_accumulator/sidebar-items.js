@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["get_filter_at_indices","slice_and_maybe_filter"],"mod":["accumulate","bool_op","nulls","prim_op"],"struct":["AccumulatorState","GroupsAccumulatorAdapter"],"trait":["VecAllocExt"]};

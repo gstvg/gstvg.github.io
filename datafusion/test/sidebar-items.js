@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["assert_fields_eq","columns","create_table_dual","make_decimal","make_partition","partitioned_file_groups","scan_partitioned_csv","table_with_decimal","table_with_sequence"],"mod":["object_store","variable"]};

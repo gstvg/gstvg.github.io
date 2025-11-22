@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["invoke_translate","translate"],"struct":["TranslateFunc"]};

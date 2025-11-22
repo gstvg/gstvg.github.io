@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_abs_function"],"macro":["make_abs_function","make_decimal_abs_function","make_try_abs_function"],"struct":["AbsFunc"],"type":["MathArrayFunction"]};

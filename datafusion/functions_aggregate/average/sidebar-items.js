@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["avg","avg_distinct","avg_udaf"],"struct":["Avg","AvgAccumulator"]};

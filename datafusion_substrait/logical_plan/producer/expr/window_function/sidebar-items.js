@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_window_function","make_substrait_window_function","to_substrait_bound","to_substrait_bound_offset","to_substrait_bound_type","to_substrait_bounds"]};

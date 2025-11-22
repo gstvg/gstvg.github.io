@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["flatten_string_values","flatten_values","maybe_resolve_union","resolve_boolean","resolve_bytes","resolve_fixed","resolve_item","resolve_string","resolve_u8"],"struct":["AvroArrowArrayReader"],"trait":["Resolver"],"type":["RecordSlice"]};

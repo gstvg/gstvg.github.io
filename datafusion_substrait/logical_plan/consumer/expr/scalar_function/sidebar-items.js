@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["arg_list_to_binary_op_tree","arg_list_to_binary_op_tree_inner","from_scalar_function","name_to_op","substrait_fun_name","substrait_to_df_name"],"struct":["BuiltinExprBuilder"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["nullif_func"],"struct":["NullIfFunc"]};

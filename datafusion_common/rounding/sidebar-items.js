@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FE_DOWNWARD","FE_UPWARD"],"fn":["alter_fp_rounding_mode","fegetround","fesetround","next_down","next_up"],"trait":["FloatBits"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["eliminate_outer","extract_non_nullable_columns"],"struct":["EliminateOuterJoin"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["logical_plan_from_bytes","logical_plan_from_bytes_with_extension_codec","logical_plan_to_bytes","logical_plan_to_bytes_with_extension_codec","physical_plan_from_bytes","physical_plan_from_bytes_with_extension_codec","physical_plan_to_bytes","physical_plan_to_bytes_with_extension_codec"],"mod":["registry"],"trait":["Serializeable"]};

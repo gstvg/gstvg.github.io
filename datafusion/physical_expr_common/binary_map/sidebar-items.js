@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INITIAL_BUFFER_CAPACITY"],"enum":["OutputType"],"struct":["ArrowBytesMap","ArrowBytesSet"]};

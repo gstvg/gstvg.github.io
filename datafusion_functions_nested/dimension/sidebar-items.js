@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_dims","array_dims_inner","array_dims_udf","array_ndims","array_ndims_inner","array_ndims_udf"],"struct":["ArrayDims","ArrayNdims"]};

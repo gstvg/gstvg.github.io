@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["apply_subrules","hash_join_convert_symmetric_subrule","hash_join_swap_subrule","partitioned_hash_join","should_swap_join_order","statistical_join_selection_subrule","supports_collect_by_thresholds","swap_join_according_to_unboundedness","try_collect_left"],"struct":["JoinSelection"],"type":["PipelineFixerSubrule"]};

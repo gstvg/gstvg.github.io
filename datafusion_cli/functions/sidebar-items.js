@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ALL_FUNCTIONS"],"enum":["Function"],"fn":["byte_array_to_string","convert_parquet_statistics","display_all_functions","fixed_len_byte_array_to_string"],"struct":["MetadataCacheFunc","MetadataCacheTable","ParquetMetadataFunc","ParquetMetadataTable"]};

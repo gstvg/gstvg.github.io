@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["rewrite_extension_inputs"],"macro":["handle_transform_recursion"]};

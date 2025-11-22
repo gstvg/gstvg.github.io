@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["as_bool_lit","can_reduce_to_equal_statement","delete_xor_in_complex_expr","distribute_negation","expr_contains","expr_contains_inner","into_case","is_bool_lit","is_case_with_literal_outputs","is_false","is_lit","is_negative_of","is_not_of","is_null","is_one","is_op_with","is_true","is_zero","lit_bool_null","negate_clause"],"static":["POWS_OF_TEN"]};

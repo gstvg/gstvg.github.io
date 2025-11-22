@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["is_lateral","is_lateral_join"]};

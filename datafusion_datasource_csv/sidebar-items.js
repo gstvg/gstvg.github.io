@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["partitioned_csv_config"],"mod":["file_format","source"]};

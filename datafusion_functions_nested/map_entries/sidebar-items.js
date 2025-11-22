@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["map_entries","map_entries_inner","map_entries_udf"],"struct":["MapEntriesFunc"]};

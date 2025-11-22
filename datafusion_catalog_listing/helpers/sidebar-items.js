@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CONCURRENCY_LIMIT"],"enum":["PartitionValue"],"fn":["describe_partition","evaluate_partition_prefix","expr_applicable_for_cols","list_partitions","parse_partitions_for_path","populate_partition_values","prune_partitions","pruned_partition_list","split_files"],"struct":["Partition"]};

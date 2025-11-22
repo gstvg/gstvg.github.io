@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["CachedParquetFileReader","CachedParquetFileReaderFactory","CachedParquetMetaData","DefaultParquetFileReaderFactory","ParquetFileReader"],"trait":["ParquetFileReaderFactory"]};

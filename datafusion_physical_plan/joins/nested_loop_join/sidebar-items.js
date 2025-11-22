@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NLJState"],"fn":["apply_filter_to_row_join_batch","build_row_join_batch","build_unmatched_batch","build_unmatched_batch_empty_schema","collect_left_input","create_record_batch_with_empty_schema"],"struct":["JoinLeftData","NestedLoopJoinExec","NestedLoopJoinMetrics","NestedLoopJoinStream"]};

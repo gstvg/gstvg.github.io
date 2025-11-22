@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["run_query_substrait_round_trip"],"struct":["DataFusionSubstraitRoundTrip"]};

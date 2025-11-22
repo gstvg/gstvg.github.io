@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["general_map_extract_inner","map_extract","map_extract_inner","map_extract_udf"],"struct":["MapExtract"]};

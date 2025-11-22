@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["GenSeriesArgs"],"fn":["reach_end_int64","validate_interval_step"],"struct":["Empty","GenerateSeriesFunc","GenerateSeriesFuncImpl","GenerateSeriesTable","GenericSeriesState","RangeFunc","TimestampValue"],"trait":["SeriesValue"]};

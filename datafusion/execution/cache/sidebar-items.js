@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["cache_manager","cache_unit","lru_queue"],"trait":["CacheAccessor"]};

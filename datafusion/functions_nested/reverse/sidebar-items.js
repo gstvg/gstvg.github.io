@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["array_reverse","array_reverse_inner","array_reverse_udf"],"struct":["ArrayReverse"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["can_flatten_join_inputs","extract_possible_join_keys","find_inner_join","flatten_join_inputs","remove_join_expressions","rewrite_children"],"struct":["EliminateCrossJoin"]};

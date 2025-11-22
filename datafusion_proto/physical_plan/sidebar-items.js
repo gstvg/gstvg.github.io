@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["into_physical_plan"],"mod":["from_proto","to_proto"],"struct":["ComposedPhysicalExtensionCodec","DataEncoderTuple","DefaultPhysicalExtensionCodec"],"trait":["AsExecutionPlan","PhysicalExtensionCodec"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["call_fn_wrapper","clone_fn_wrapper","release_fn_wrapper"],"struct":["FFI_TableFunction","ForeignTableFunction","TableFunctionPrivateData"]};

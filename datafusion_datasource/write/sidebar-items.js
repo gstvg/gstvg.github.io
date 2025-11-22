@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_writer","get_writer_schema"],"mod":["demux","orchestration"],"struct":["ObjectWriterBuilder","SharedBuffer"],"trait":["BatchSerializer"]};

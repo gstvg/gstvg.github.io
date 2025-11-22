@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["current_date","current_time","date_bin","date_part","date_trunc","from_unixtime","make_date","now","to_char","to_date","to_local_time","to_timestamp","to_timestamp_micros","to_timestamp_millis","to_timestamp_nanos","to_timestamp_seconds","to_unixtime"]};

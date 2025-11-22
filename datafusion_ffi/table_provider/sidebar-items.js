@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","insert_into_fn_wrapper","release_fn_wrapper","scan_fn_wrapper","schema_fn_wrapper","supports_filters_pushdown_fn_wrapper","supports_filters_pushdown_internal","table_type_fn_wrapper"],"struct":["FFI_TableProvider","ForeignTableProvider","ProviderPrivateData"]};

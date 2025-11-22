@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Calculate the filter expression intervals."><title>calculate_filter_expr_intervals in datafusion_physical_plan::joins::stream_join_utils - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion_physical_plan" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">calculate_filter_expr_intervals</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion_physical_plan/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion_physical_plan/index.html">datafusion_<wbr>physical_<wbr>plan</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">calculate_<wbr>filter_<wbr>expr_<wbr>intervals</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#parameters" title="Parameters">Parameters</a><ul><li><a href="#note" title="Note">Note</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>plan::<wbr>joins::<wbr>stream_<wbr>join_<wbr>utils</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion_physical_plan</a>::<wbr><a href="../index.html">joins</a>::<wbr><a href="index.html">stream_join_utils</a></div><h1>Function <span class="fn">calculate_<wbr>filter_<wbr>expr_<wbr>intervals</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_physical_plan/joins/stream_join_utils.rs.html#511-531">Source</a> </span></div><pre class="rust item-decl"><code>pub fn calculate_filter_expr_intervals(
+    build_input_buffer: &amp;RecordBatch,
+    build_sorted_filter_expr: &amp;mut <a class="struct" href="struct.SortedFilterExpr.html" title="struct datafusion_physical_plan::joins::stream_join_utils::SortedFilterExpr">SortedFilterExpr</a>,
+    probe_batch: &amp;RecordBatch,
+    probe_sorted_filter_expr: &amp;mut <a class="struct" href="struct.SortedFilterExpr.html" title="struct datafusion_physical_plan::joins::stream_join_utils::SortedFilterExpr">SortedFilterExpr</a>,
+) -&gt; <a class="type" href="../../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Calculate the filter expression intervals.</p>
+<p>This function updates the <code>interval</code> field of each <code>SortedFilterExpr</code> based
+on the first or the last value of the expression in <code>build_input_buffer</code>
+and <code>probe_batch</code>.</p>
+<h2 id="parameters"><a class="doc-anchor" href="#parameters">§</a>Parameters</h2>
+<ul>
+<li><code>build_input_buffer</code> - The [RecordBatch] on the build side of the join.</li>
+<li><code>build_sorted_filter_expr</code> - Build side <a href="struct.SortedFilterExpr.html" title="struct datafusion_physical_plan::joins::stream_join_utils::SortedFilterExpr">SortedFilterExpr</a> to update.</li>
+<li><code>probe_batch</code> - The <code>RecordBatch</code> on the probe side of the join.</li>
+<li><code>probe_sorted_filter_expr</code> - Probe side <code>SortedFilterExpr</code> to update.</li>
+</ul>
+<h3 id="note"><a class="doc-anchor" href="#note">§</a>Note</h3>
+<p>Utilizing interval arithmetic, this function computes feasible join intervals
+on the pruning side by evaluating the prospective value ranges that might
+emerge in subsequent data batches from the enforcer side. This is done by
+first creating an interval for join filter values in the pruning side of the
+join, which spans <code>[-∞, FV]</code> or <code>[FV, ∞]</code> depending on the ordering (descending/
+ascending) of the filter expression. Here, <code>FV</code> denotes the first value on the
+pruning side. This range is then compared with the enforcer side interval,
+which either spans <code>[-∞, LV]</code> or <code>[LV, ∞]</code> depending on the ordering (ascending/
+descending) of the probe side. Here, <code>LV</code> denotes the last value on the enforcer
+side.</p>
+<p>As a concrete example, consider the following query:</p>
+<div class="example-wrap"><pre class="language-text"><code>  SELECT * FROM left_table, right_table
+  WHERE
+    left_key = right_key AND
+    a &gt; b - 3 AND
+    a &lt; b + 10</code></pre></div>
+<p>where columns <code>a</code> and <code>b</code> come from tables <code>left_table</code> and <code>right_table</code>,
+respectively. When a new <code>RecordBatch</code> arrives at the right side, the
+condition <code>a &gt; b - 3</code> will possibly indicate a prunable range for the left
+side. Conversely, when a new <code>RecordBatch</code> arrives at the left side, the
+condition <code>a &lt; b + 10</code> will possibly indicate prunability for the right side.
+Let’s inspect what happens when a new <code>RecordBatch</code> arrives at the right
+side (i.e. when the left side is the build side):</p>
+<div class="example-wrap"><pre class="language-text"><code>        Build      Probe
+      +-------+  +-------+
+      | a | z |  | b | y |
+      |+--|--+|  |+--|--+|
+      | 1 | 2 |  | 4 | 3 |
+      |+--|--+|  |+--|--+|
+      | 3 | 1 |  | 4 | 3 |
+      |+--|--+|  |+--|--+|
+      | 5 | 7 |  | 6 | 1 |
+      |+--|--+|  |+--|--+|
+      | 7 | 1 |  | 6 | 3 |
+      +-------+  +-------+</code></pre></div>
+<p>In this case, the interval representing viable (i.e. joinable) values for
+column <code>a</code> is <code>[1, ∞]</code>, and the interval representing possible future values
+for column <code>b</code> is <code>[6, ∞]</code>. With these intervals at hand, we next calculate
+intervals for the whole filter expression and propagate join constraint by
+traversing the expression graph.</p>
+</div></details></section></div></main></body></html>

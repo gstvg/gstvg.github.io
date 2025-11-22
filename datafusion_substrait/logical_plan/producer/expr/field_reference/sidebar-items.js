@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_column","substrait_field_ref","try_to_substrait_field_reference"]};

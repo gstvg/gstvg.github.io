@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cell_to_string","convert_batches","convert_schema_to_types","expand_row","normalize_paths"],"macro":["get_row_value"],"static":["WORKSPACE_ROOT"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["abs","acos","acosh","asin","asinh","atan","atan2","atanh","cbrt","ceil","cos","cosh","cot","degrees","exp","factorial","floor","gcd","isnan","iszero","lcm","ln","log","log10","log2","nanvl","pi","power","radians","random","round","signum","sin","sinh","sqrt","tan","tanh","trunc"]};

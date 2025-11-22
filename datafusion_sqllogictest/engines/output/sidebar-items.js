@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DFColumnType"],"type":["DFOutput"]};

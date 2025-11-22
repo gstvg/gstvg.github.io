@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Splits a single SendableRecordBatchStream into a dynamically determined number of partitions at execution time."><title>start_demuxer_task in datafusion_datasource::write::demux - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="datafusion_datasource" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">start_demuxer_task</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../../datafusion_datasource/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../../datafusion_datasource/index.html">datafusion_<wbr>datasource</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>datasource::<wbr>write::<wbr>demux</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">datafusion_datasource</a>::<wbr><a href="../index.html">write</a>::<wbr><a href="index.html">demux</a></div><h1>Function <span class="fn">start_<wbr>demuxer_<wbr>task</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/datafusion_datasource/write/demux.rs.html#99-142">Source</a> </span></div><pre class="rust item-decl"><code>pub(crate) fn start_demuxer_task(
+    config: &amp;<a class="struct" href="../../file_sink_config/struct.FileSinkConfig.html" title="struct datafusion_datasource::file_sink_config::FileSinkConfig">FileSinkConfig</a>,
+    data: SendableRecordBatchStream,
+    context: &amp;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;TaskContext&gt;,
+) -&gt; (SpawnedTask&lt;<a class="type" href="../../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.unit.html">()</a>&gt;&gt;, <a class="type" href="type.DemuxedStreamReceiver.html" title="type datafusion_datasource::write::demux::DemuxedStreamReceiver">DemuxedStreamReceiver</a>)</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Splits a single [SendableRecordBatchStream] into a dynamically determined
+number of partitions at execution time.</p>
+<p>The partitions are determined by factors known only at execution time, such
+as total number of rows and partition column values. The demuxer task
+communicates to the caller by sending channels over a channel. The inner
+channels send RecordBatches which should be contained within the same output
+file. The outer channel is used to send a dynamic number of inner channels,
+representing a dynamic number of total output files.</p>
+<p>The caller is also responsible to monitor the demux task for errors and
+abort accordingly.</p>
+<p>A path with an extension will force only a single file to
+be written with the extension from the path. Otherwise the default extension
+will be used and the output will be split into multiple files.</p>
+<p>Output file guarantees:</p>
+<ul>
+<li>Partitioned files: Files are created only for non-empty partitions.</li>
+<li>Single-file output: 1 file is always written, even when the stream is empty.</li>
+<li>Multi-file output: Depending on the number of record batches, 0 or more files are written.</li>
+</ul>
+<p>Examples of <code>base_output_path</code></p>
+<ul>
+<li><code>tmp/dataset/</code> -&gt; is a folder since it ends in <code>/</code></li>
+<li><code>tmp/dataset</code> -&gt; is still a folder since it does not end in <code>/</code> but has no valid file extension</li>
+<li><code>tmp/file.parquet</code> -&gt; is a file since it does not end in <code>/</code> and has a valid file extension <code>.parquet</code></li>
+<li><code>tmp/file.parquet/</code> -&gt; is a folder since it ends in <code>/</code></li>
+</ul>
+<p>The <code>partition_by</code> parameter will additionally split the input based on the
+unique values of a specific column, see
+<a href="https://github.com/apache/datafusion/issues/7744">https://github.com/apache/datafusion/issues/7744</a></p>
+<div class="example-wrap"><pre class="language-text"><code>                                                                             ┌───────────┐               ┌────────────┐    ┌─────────────┐
+                                                                    ┌──────▶ │  batch 1  ├────▶...──────▶│   Batch a  │    │ Output File1│
+                                                                    │        └───────────┘               └────────────┘    └─────────────┘
+                                                                    │
+                                                ┌──────────┐        │        ┌───────────┐               ┌────────────┐    ┌─────────────┐
+┌───────────┐               ┌────────────┐      │          │        ├──────▶ │  batch a+1├────▶...──────▶│   Batch b  │    │ Output File2│
+│  batch 1  ├────▶...──────▶│   Batch N  ├─────▶│  Demux   ├────────┤ ...    └───────────┘               └────────────┘    └─────────────┘
+└───────────┘               └────────────┘      │          │        │
+                                                └──────────┘        │        ┌───────────┐               ┌────────────┐    ┌─────────────┐
+                                                                    └──────▶ │  batch d  ├────▶...──────▶│   Batch n  │    │ Output FileN│
+                                                                             └───────────┘               └────────────┘    └─────────────┘</code></pre></div></div></details></section></div></main></body></html>

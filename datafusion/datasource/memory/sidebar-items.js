@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["DataSourceExec","MemTable","MemoryCatalogProvider","MemoryCatalogProviderList","MemorySchemaProvider","MemorySourceConfig"],"type":["PartitionData"]};

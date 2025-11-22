@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["expm1","factorial","functions","hex","modulus","pmod","rint","width_bucket"],"mod":["expm1","expr_fn","factorial","hex","modulus","rint","width_bucket"]};

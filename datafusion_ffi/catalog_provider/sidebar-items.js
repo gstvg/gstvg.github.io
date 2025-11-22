@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["clone_fn_wrapper","deregister_schema_fn_wrapper","register_schema_fn_wrapper","release_fn_wrapper","schema_fn_wrapper","schema_names_fn_wrapper"],"struct":["FFI_CatalogProvider","ForeignCatalogProvider","ProviderPrivateData"]};

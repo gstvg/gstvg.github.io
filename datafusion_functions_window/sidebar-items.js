@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["all_default_window_functions","register_all"],"macro":["create_udwf_expr","define_udwf_and_expr","get_or_init_udwf"],"mod":["cume_dist","expr_fn","lead_lag","macros","nth_value","ntile","planner","rank","row_number","utils"]};

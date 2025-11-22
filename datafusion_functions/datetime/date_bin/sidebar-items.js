@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Interval"],"fn":["compute_distance","date_bin_impl","date_bin_months_interval","date_bin_nanos_interval","to_utc_date_time"],"struct":["DateBinFunc"]};

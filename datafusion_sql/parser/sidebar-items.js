@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_DIALECT","DEFAULT_RECURSION_LIMIT"],"enum":["CopyToSource","Statement"],"fn":["ensure_not_set","parse_file_type"],"macro":["parser_err"],"struct":["CopyToStatement","CreateExternalTable","DFParser","DFParserBuilder","ExplainStatement"],"type":["LexOrdering"]};

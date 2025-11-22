@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["initcap","initcap_string","initcap_utf8view"],"struct":["InitcapFunc"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["sum","sum_distinct","sum_udaf"],"struct":["SlidingDistinctSumAccumulator","Sum"]};

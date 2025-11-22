@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["count_matches","regexp_count","regexp_count_func","regexp_count_inner"],"struct":["RegexpCountFunc"]};

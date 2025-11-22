@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"macro":["make_math_binary_udf","make_math_unary_udf","make_stub_package"]};

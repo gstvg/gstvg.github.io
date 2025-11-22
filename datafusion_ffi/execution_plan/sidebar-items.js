@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["children_fn_wrapper","clone_fn_wrapper","execute_fn_wrapper","name_fn_wrapper","properties_fn_wrapper","release_fn_wrapper"],"struct":["ExecutionPlanPrivateData","FFI_ExecutionPlan","ForeignExecutionPlan"]};

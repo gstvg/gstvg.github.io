@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["cancellation","clickbench","h2o","hj","imdb","nlj","sort_tpch","tpch","util"]};

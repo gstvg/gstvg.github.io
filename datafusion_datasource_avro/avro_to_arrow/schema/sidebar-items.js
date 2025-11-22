@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["aliased","default_field_name","external_props","schema_to_field","schema_to_field_with_props","to_arrow_schema"]};

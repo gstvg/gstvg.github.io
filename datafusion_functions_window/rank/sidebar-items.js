@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["RankType"],"fn":["dense_rank","dense_rank_udwf","get_dense_rank_doc","get_percent_rank_doc","get_rank_doc","percent_rank","percent_rank_udwf","rank","rank_udwf"],"static":["DENSE_RANK_DOCUMENTATION","PERCENT_RANK_DOCUMENTATION","RANK_DOCUMENTATION"],"struct":["Rank","RankEvaluator","RankState"]};

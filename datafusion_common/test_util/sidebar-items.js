@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["arrow_test_data","batches_to_sort_string","batches_to_string","datafusion_test_data","format_batches","get_data_dir","parquet_test_data"],"mod":["array_conversion"],"trait":["IntoArrayRef"]};

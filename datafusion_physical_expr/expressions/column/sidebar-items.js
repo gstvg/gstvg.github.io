@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["col","with_new_schema"],"struct":["Column"]};

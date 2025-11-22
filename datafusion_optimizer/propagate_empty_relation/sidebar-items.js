@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["binary_plan_children_is_empty","empty_child"],"struct":["PropagateEmptyRelation"]};

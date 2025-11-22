@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["from_substrait_plan","from_substrait_plan_with_consumer"]};

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="This function is used to execute the unnesting on multiple columns all at once, but one level at a time, and is called n times, where n is the highest recursion level among the unnest exprs in the query."><title>list_unnest_at_level in datafusion_physical_plan::unnest - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-e56847b5.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="datafusion_physical_plan" data-themes="" data-resource-suffix="" data-rustdoc-version="1.91.0 (f8297e351 2025-10-28)" data-channel="1.91.0" data-search-js="search-e256b49e.js" data-stringdex-js="stringdex-c3e638e9.js" data-settings-js="settings-c38705f0.js" ><script src="../../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-6dc2a7f3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-263c88ec.css"></noscript><link rel="icon" href="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg"></head><body class="rustdoc fn"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">list_unnest_at_level</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../../datafusion_physical_plan/index.html"><img src="https://raw.githubusercontent.com/apache/datafusion/19fe44cf2f30cbdd63d4a4f52c74055163c6cc38/docs/logos/standalone_logo/logo_original.svg" alt="logo"></a><h2><a href="../../datafusion_physical_plan/index.html">datafusion_<wbr>physical_<wbr>plan</a><span class="version">50.3.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In datafusion_<wbr>physical_<wbr>plan::<wbr>unnest</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">datafusion_physical_plan</a>::<wbr><a href="index.html">unnest</a></div><h1>Function <span class="fn">list_<wbr>unnest_<wbr>at_<wbr>level</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/datafusion_physical_plan/unnest.rs.html#474-556">Source</a> </span></div><pre class="rust item-decl"><code>fn list_unnest_at_level(
+    batch: &amp;[ArrayRef],
+    list_type_unnests: &amp;[<a class="struct" href="struct.ListUnnest.html" title="struct datafusion_physical_plan::unnest::ListUnnest">ListUnnest</a>],
+    temp_unnested_arrs: &amp;mut <a class="type" href="../../datafusion_common/type.HashMap.html" title="type datafusion_common::HashMap">HashMap</a>&lt;<a class="struct" href="struct.ListUnnest.html" title="struct datafusion_physical_plan::unnest::ListUnnest">ListUnnest</a>, ArrayRef&gt;,
+    level_to_unnest: <a class="primitive" href="https://doc.rust-lang.org/1.91.0/std/primitive.usize.html">usize</a>,
+    options: &amp;<a class="struct" href="../../datafusion_common/unnest/struct.UnnestOptions.html" title="struct datafusion_common::unnest::UnnestOptions">UnnestOptions</a>,
+) -&gt; <a class="type" href="../../datafusion_common/error/type.Result.html" title="type datafusion_common::error::Result">Result</a>&lt;<a class="enum" href="https://doc.rust-lang.org/1.91.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.91.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;ArrayRef&gt;&gt;&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>This function is used to execute the unnesting on multiple columns all at once, but
+one level at a time, and is called n times, where n is the highest recursion level among
+the unnest exprs in the query.</p>
+<p>For example giving the following query:</p>
+<div class="example-wrap"><pre class="language-sql"><code>select unnest(colA, max_depth:=3) as P1, unnest(colA,max_depth:=2) as P2, unnest(colB, max_depth:=1) as P3 from temp;</code></pre></div>
+<p>Then the total times this function being called is 3</p>
+<p>It needs to be aware of which level the current unnesting is, because if there exists
+multiple unnesting on the same column, but with different recursion levels, say
+<strong>unnest(colA, max_depth:=3)</strong> and <strong>unnest(colA, max_depth:=2)</strong>, then the unnesting
+of expr <strong>unnest(colA, max_depth:=3)</strong> will start at level 3, while unnesting for expr
+<strong>unnest(colA, max_depth:=2)</strong> has to start at level 2</p>
+<p>Set <em>colA</em> as a 3-dimension columns and <em>colB</em> as an array (1-dimension). As stated,
+this function is called with the descending order of recursion depth</p>
+<p>Depth = 3</p>
+<ul>
+<li>colA(3-dimension) unnest into temp column temp_P1(2_dimension) (unnesting of P1 starts
+from this level)</li>
+<li>colA(3-dimension) having indices repeated by the unnesting operation above</li>
+<li>colB(1-dimension) having indices repeated by the unnesting operation above</li>
+</ul>
+<p>Depth = 2</p>
+<ul>
+<li>temp_P1(2-dimension) unnest into temp column temp_P1(1-dimension)</li>
+<li>colA(3-dimension) unnest into temp column temp_P2(2-dimension) (unnesting of P2 starts
+from this level)</li>
+<li>colB(1-dimension) having indices repeated by the unnesting operation above</li>
+</ul>
+<p>Depth = 1</p>
+<ul>
+<li>temp_P1(1-dimension) unnest into P1</li>
+<li>temp_P2(2-dimension) unnest into P2</li>
+<li>colB(1-dimension) unnest into P3 (unnesting of P3 starts from this level)</li>
+</ul>
+<p>The returned array will has the same size as the input batch
+and only contains original columns that are not being unnested.</p>
+</div></details></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ARROW_MAGIC","BUFFER_FLUSH_BYTES","CONTINUATION_MARKER","INITIAL_BUFFER_BYTES"],"fn":["collect_at_least_n_bytes","infer_schema_from_file_stream"],"struct":["ArrowFileSink","ArrowFormat","ArrowFormatFactory"]};
